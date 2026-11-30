@@ -30,7 +30,7 @@ RRULE:FREQ=DAILY
 SUMMARY:Aktivwoche: Vorschläge für heute
 DESCRIPTION:Guten Morgen! In der Aktivwoche-App stehen die Vorschläge für heute.
 TRANSP:TRANSPARENT
-URL:https://jangoebel1893.github.io/opa-app/
+URL:https://jangoebel1893.github.io/Senioren_App/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Aktivwoche: Vorschläge für heute
@@ -46,7 +46,7 @@ RRULE:FREQ=DAILY
 SUMMARY:Aktivwoche: Heute schon aktiv gewesen?
 DESCRIPTION:Bitte in der Aktivwoche-App abhaken\, was Sie heute gemacht haben.
 TRANSP:TRANSPARENT
-URL:https://jangoebel1893.github.io/opa-app/
+URL:https://jangoebel1893.github.io/Senioren_App/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Aktivwoche: Heute schon aktiv gewesen?

@@ -1,5 +1,5 @@
 """Erzeugt erinnerungen.ics: jeden Tag 9:00 und 18:00 Uhr eine Erinnerung.
-Aufruf: python3 make_ics.py https://<name>.github.io/opa-app/"""
+Aufruf: python3 make_ics.py https://<name>.github.io/Senioren_App/"""
 import sys
 url = sys.argv[1] if len(sys.argv) > 1 else ''
 tz = """BEGIN:VTIMEZONE
