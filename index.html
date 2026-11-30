@@ -97,6 +97,16 @@ nav .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(
 nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;text-decoration:none;color:var(--faint);font-size:12px;font-weight:600}
 nav a svg.i{width:26px;height:26px}
 nav a[aria-current]{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.seg{display:inline-flex;background:#eceef1;border-radius:10px;padding:3px}
+.seg button{min-height:38px;border:0;background:none;font-size:15px;padding:0 12px;border-radius:8px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ib{width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--soft)}
+.ib[aria-pressed=true]{color:var(--accent)}
+.ib[aria-pressed=true] svg{fill:currentColor}
+.state{padding:18px 16px;color:var(--soft);font-size:16px;text-align:center}
+.osm{font-size:12px;color:var(--faint);margin:6px 4px 0}
+.osm a{color:inherit}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#16181d;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;font-weight:600;z-index:10;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 </style>
 </head>
@@ -105,7 +115,6 @@ nav a[aria-current]{color:var(--accent)}
   <section id="v-heute">
     <div class="eyebrow" id="today"></div>
     <h1 id="greet">Guten Tag</h1>
-    <div id="setup"></div>
     <div class="card progress">
       <div class="top"><span class="soft" id="pmonth">November</span><span class="soft" id="pleft"></span></div>
       <div class="num"><span id="ppts">0</span> <small id="pgoal">von 250 Punkten</small></div>
@@ -145,7 +154,20 @@ nav a[aria-current]{color:var(--accent)}
 
   <section id="v-ausfluege" hidden>
     <h1>Ausflüge</h1>
-    <h2 style="margin-top:0">Passend zur Jahreszeit</h2>
+    <div class="card" style="display:grid;gap:12px">
+      <form id="sf" style="grid-template-columns:1fr auto;gap:8px" role="search">
+        <label for="sq" class="sr">Ort suchen</label>
+        <input id="sq" type="search" placeholder="Ort suchen, z. B. Kassel" autocomplete="off" enterkeyhint="search">
+        <button class="pri" type="submit" aria-label="Suchen" style="width:50px;padding:0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+      </form>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <button class="ghost" id="loc" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Mein Standort</button>
+        <div class="seg" id="radius" role="group" aria-label="Umkreis"><button type="button" data-r="10">10 km</button><button type="button" data-r="25" aria-pressed="true">25 km</button><button type="button" data-r="50">50 km</button></div>
+      </div>
+    </div>
+    <div id="results"></div>
+    <div id="savedwrap"></div>
+    <h2>Rund um Basdorf</h2>
     <div class="group" id="places"></div>
     <h2>Meine Termine</h2>
     <div class="group" id="events"></div>
@@ -162,9 +184,7 @@ nav a[aria-current]{color:var(--accent)}
 
   <section id="v-mehr" hidden>
     <h1>Einstellungen</h1>
-    <h2 style="margin-top:0">Mitteilungen</h2>
-    <div class="card" id="pushcard"></div>
-    <h2>Monatsziel</h2>
+    <h2 style="margin-top:0">Monatsziel</h2>
     <div class="card">
       <form id="gform" style="grid-template-columns:1fr auto;align-items:end"><label for="goal">Punkte pro Monat<input id="goal" type="number" min="80" max="800" step="10" inputmode="numeric"></label><button type="submit">Speichern</button></form>
     </div>
@@ -180,10 +200,6 @@ nav a[aria-current]{color:var(--accent)}
 
 <script type="module">
 import {ACT, LEGACY, PLACES, plan, iso, season, kw} from './shared.js';
-
-// ---- Konfiguration Push ----
-const VAPID_PUBLIC = 'BMJp5TM2qAuPyOe_zlQZ5GZ_06Na797pgBuZD_Ff5EBKfdVa3CqeBrw9Cr-qhqk9--XBHmgU7rXyVtCq6J0aPwA';
-const PUSH_API = '';   // wird nach dem Einrichten des Servers eingetragen
 
 // ---- Symbole (Strichgrafik, 24×24) ----
 const I = {
@@ -216,6 +232,12 @@ const I = {
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
   chev:'<path d="m9 18 6-6-6-6"/>',
+  landmark:'<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/>',
+  castle:'<path d="M3 22h18M5 22V9h2V6h2v3h2V6h2v3h2V6h2v3h2v13"/><path d="M10 22v-4a2 2 0 0 1 4 0v4"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  paw:'<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="8" r="2"/><path d="M8 14c0-2 2-4 4-4s4 2 4 4c0 2 2 3 2 5 0 1.5-1.5 2-3 2-1 0-2-.5-3-.5s-2 .5-3 .5c-1.5 0-3-.5-3-2 0-2 2-3 2-5z"/>',
+  church:'<path d="M12 2v4M10 4h4M6 22V11l6-5 6 5v11M2 22h20M10 22v-4h4v4"/>',
+  bookmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
   home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
   plus:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/>',
   chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
@@ -241,7 +263,7 @@ const label = e => e.txt || info(e.act).n;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
-let S = {log: [], events: [], goal: 250, swap: {}};
+let S = {log: [], events: [], saved: [], goal: 250, swap: {}};
 
 const todayPlan = d => plan(d, S.swap[iso(d)] || [0, 0]);
 const found = (date, slot) => S.log.find(e => e.date === date && e.slot === slot);
@@ -249,7 +271,7 @@ const monthPts = () => { const mk = iso(now()).slice(0, 7); return S.log.filter(
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Speichern fehlgeschlagen'); }
-  render(); reportDone();
+  render();
 }
 let tt; function toast(t) { document.querySelector('.toast')?.remove(); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.append(d); clearTimeout(tt); tt = setTimeout(() => d.remove(), 2200); }
 
@@ -320,69 +342,90 @@ function renderPlaces() {
 $('links').innerHTML = [['Gemeinde Vöhl', 'https://www.voehl.de'], ['Edersee Touristic', 'https://www.edersee.com'], ['Nationalpark Kellerwald-Edersee', 'https://www.nationalpark-kellerwald-edersee.de']]
   .map(([n, u]) => `<a class="row" href="${u}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><div class="main">${n}</div><span style="color:var(--faint)">${ic('chev')}</span></a>`).join('');
 
-// ---- Mitteilungen (Web Push) ----
-const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
-async function api(path, body) {
-  const r = await fetch(PUSH_API + path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
-  if (!r.ok) throw new Error('Server ' + r.status);
-  return r.json();
+// ---- Ortssuche (OpenStreetMap) ----
+const NOMINATIM = 'https://nominatim.openstreetmap.org/search', OVERPASS = 'https://overpass-api.de/api/interpreter';
+let radius = 25, found_ = [], where = null;
+function kind(t) {
+  if (t.historic === 'castle') return ['Burg / Schloss', 'castle'];
+  if (t.historic === 'ruins') return ['Ruine', 'castle'];
+  if (t.historic === 'monastery') return ['Kloster', 'church'];
+  const T = {museum: ['Museum', 'landmark'], gallery: ['Galerie', 'image'], zoo: ['Tierpark', 'paw'], theme_park: ['Freizeitpark', 'star'], viewpoint: ['Aussichtspunkt', 'eye'], attraction: ['Sehenswürdigkeit', 'star']};
+  if (T[t.tourism]) return T[t.tourism];
+  if (t.leisure === 'nature_reserve') return ['Naturschutzgebiet', 'tree'];
+  if (t.leisure) return ['Park', 'tree'];
+  if (t.natural === 'peak') return ['Berg', 'mountain'];
+  return ['Ausflugsziel', 'pin'];
 }
-async function currentSub() { if (!('serviceWorker' in navigator)) return null; const reg = await navigator.serviceWorker.ready; return reg.pushManager ? reg.pushManager.getSubscription() : null; }
-async function pushState() {
-  if (!PUSH_API) return 'notready';
-  if (isIOS && !standalone) return 'install';
-  if (!('PushManager' in window) || !('Notification' in window)) return 'unsupported';
-  if (Notification.permission === 'denied') return 'denied';
-  const sub = await currentSub();
-  return sub && Notification.permission === 'granted' ? 'on' : 'off';
-}
-const doneToday = () => S.log.some(e => e.date === iso(now()));
-async function enablePush(btn) {
-  btn.disabled = true;
+const dist = (a, b, c, d) => { const R = 6371, r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
+const kmTxt = km => km < 1 ? 'unter 1 km' : Math.round(km) + ' km';
+const mapUrl = x => 'https://maps.apple.com/?q=' + encodeURIComponent(x.n) + '&ll=' + x.lat + ',' + x.lon;
+const isSaved = x => S.saved.some(s => s.key === x.key);
+function state(t) { $('results').innerHTML = `<h2>${esc(where?.label || 'Suche')}</h2><div class="group"><div class="state">${t}</div></div>`; }
+
+async function searchAround(lat, lon, label) {
+  where = {lat, lon, label: 'Rund um ' + label + ' · ' + radius + ' km'};
+  state('Suche läuft …');
+  const R = radius * 1000, A = `(around:${R},${lat},${lon})`;
+  const q = `[out:json][timeout:25];(nwr["tourism"~"^(museum|gallery|zoo|theme_park|viewpoint|attraction)$"]["name"]${A};nwr["historic"~"^(castle|ruins|monastery)$"]["name"]${A};nwr["leisure"~"^(park|garden|nature_reserve)$"]["name"]["wikidata"]${A};node["natural"="peak"]["name"]["wikidata"]${A};);out center tags 400;`;
   try {
-    const perm = await Notification.requestPermission();   // muss direkt nach dem Tippen kommen
-    if (perm !== 'granted') { toast('Mitteilungen wurden nicht erlaubt'); return; }
-    const reg = await navigator.serviceWorker.ready;
-    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: unb64(VAPID_PUBLIC)});
-    await api('/subscribe', {sub: sub.toJSON(), done: doneToday() ? iso(now()) : ''});
-    localStorage.setItem('push-sync', iso(now()));
-    toast('Mitteilungen sind eingeschaltet');
-  } catch (e) { toast('Hat nicht geklappt. Bitte später nochmal.'); console.error(e); }
-  finally { btn.disabled = false; renderPush(); }
+    const r = await fetch(OVERPASS + '?data=' + encodeURIComponent(q));
+    if (!r.ok) throw new Error(r.status);
+    const seen = new Set();
+    found_ = (await r.json()).elements.map(e => {
+      const la = e.lat ?? e.center?.lat, lo = e.lon ?? e.center?.lon, t = e.tags || {}, [k, i] = kind(t);
+      return {key: e.type + e.id, n: t['name:de'] || t.name, k, i, lat: la, lon: lo, km: dist(lat, lon, la, lo), web: /^https?:\/\//.test(t.website || '') ? t.website : ''};
+    }).filter(x => x.n && isFinite(x.lat) && !seen.has(x.n) && seen.add(x.n)).sort((a, b) => a.km - b.km).slice(0, 40);
+    renderResults();
+  } catch (e) { state('Die Suche hat gerade nicht geklappt. Bitte gleich nochmal versuchen.'); }
 }
-async function disablePush() {
-  const sub = await currentSub(); if (sub) await sub.unsubscribe();
-  toast('Mitteilungen ausgeschaltet'); renderPush();
+function row(x, saved) {
+  return `<div class="row"><div class="tile a">${ic(x.i)}</div><div class="main"><h3 style="font-size:17px">${esc(x.n)}</h3><div class="soft">${esc(x.k)} · ${kmTxt(x.km)}${saved && x.from ? ' von ' + esc(x.from) : ''}</div></div>
+    <a class="btn ib" href="${mapUrl(x)}" target="_blank" rel="noopener" aria-label="In Karten öffnen">${ic('pin')}</a>${saved
+      ? `<button class="ib" data-done="${esc(x.key)}" aria-label="Als Ausflug eintragen">${ic('check')}</button><button class="ib" data-unsave="${esc(x.key)}" aria-label="Von Merkliste entfernen">${ic('x')}</button>`
+      : `<button class="ib" data-save="${esc(x.key)}" aria-pressed="${isSaved(x)}" aria-label="Merken">${ic('bookmark')}</button>`}</div>`;
 }
-async function reportDone() {
-  if (!PUSH_API || !doneToday() || localStorage.getItem('push-done') === iso(now())) return;
-  const sub = await currentSub(); if (!sub) return;
-  try { await api('/done', {endpoint: sub.endpoint, date: iso(now())}); localStorage.setItem('push-done', iso(now())); } catch (e) {}
+function renderResults() {
+  if (!where) return;
+  $('results').innerHTML = `<h2>${esc(where.label)}</h2><div class="group">${found_.length ? found_.map(x => row(x)).join('') : '<div class="state">Nichts gefunden. Versuch einen größeren Umkreis.</div>'}</div><p class="osm">Daten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende</p>`;
 }
-async function syncSub() {  // einmal am Tag beim Server melden, falls er das Abo verloren hat
-  if (!PUSH_API || localStorage.getItem('push-sync') === iso(now())) return;
-  const sub = await currentSub(); if (!sub || Notification.permission !== 'granted') return;
-  try { await api('/subscribe', {sub: sub.toJSON(), done: doneToday() ? iso(now()) : ''}); localStorage.setItem('push-sync', iso(now())); } catch (e) {}
+function renderSaved() {
+  $('savedwrap').innerHTML = S.saved.length ? '<h2>Merkliste</h2><div class="group">' + S.saved.map(x => row(x, true)).join('') + '</div>' : '';
 }
-const PUSH_TEXT = {
-  install: ['Erst zum Home-Bildschirm hinzufügen', `Tippe in Safari auf ${ic('share')} <b>Teilen</b> und dann auf <b>„Zum Home-Bildschirm“</b>. Öffne die App danach über das neue Symbol.`],
-  off: ['Tägliche Erinnerung', 'Um 9 Uhr kommen die Vorschläge für den Tag, um 18 Uhr eine Erinnerung, falls du noch nichts abgehakt hast.'],
-  on: ['Mitteilungen sind an', 'Jeden Tag um 9 und 18 Uhr.'],
-  denied: ['Mitteilungen sind blockiert', 'Erlaube sie in den iPhone-Einstellungen unter Mitteilungen › Aktivwoche.'],
-  unsupported: ['Nicht verfügbar', 'Dieses Gerät unterstützt keine Mitteilungen. iOS 16.4 oder neuer wird benötigt.'],
-  notready: ['Noch nicht eingerichtet', 'Die Mitteilungen werden gerade vorbereitet.']
+$('sf').onsubmit = async ev => {
+  ev.preventDefault(); $('sq').blur();
+  const q = $('sq').value.trim(); if (!q) return;
+  where = {label: q}; state('Suche läuft …');
+  try {
+    const r = await fetch(NOMINATIM + '?format=jsonv2&limit=1&accept-language=de&q=' + encodeURIComponent(q));
+    const [hit] = await r.json();
+    if (!hit) { state('Ort „' + esc(q) + '“ nicht gefunden.'); return; }
+    searchAround(+hit.lat, +hit.lon, hit.name || q);
+  } catch (e) { state('Die Suche hat gerade nicht geklappt. Ist das Internet an?'); }
 };
-async function renderPush() {
-  const st = await pushState(), [t, d] = PUSH_TEXT[st];
-  const btn = st === 'off' ? '<button class="pri" data-push="on">Mitteilungen einschalten</button>' : st === 'on' ? '<div class="two"><button data-push="test">Test senden</button><button data-push="off">Ausschalten</button></div>' : '';
-  $('pushcard').innerHTML = `<div style="display:grid;gap:12px"><div class="head" style="display:flex;gap:14px;align-items:flex-start"><div class="tile b">${ic('bell')}</div><div><h3>${t}</h3><p class="soft" style="margin-top:4px">${d}</p></div></div>${btn}</div>`;
-  $('setup').innerHTML = st === 'off' || st === 'install' ? `<div class="card setup" style="margin-bottom:12px"><div style="display:flex;gap:14px;align-items:flex-start"><div class="tile b">${ic('bell')}</div><div><h3>${t}</h3><p class="soft" style="margin-top:4px">${d}</p></div></div>${st === 'off' ? '<button class="pri" data-push="on">Mitteilungen einschalten</button>' : ''}</div>` : '';
-}
-document.addEventListener('click', async ev => {
-  const b = ev.target.closest('[data-push]'); if (!b) return;
-  if (b.dataset.push === 'on') enablePush(b);
-  else if (b.dataset.push === 'off') disablePush();
-  else { const sub = await currentSub(); try { await api('/test', {endpoint: sub.endpoint}); toast('Testmitteilung gesendet'); } catch (e) { toast('Test fehlgeschlagen'); } }
+$('loc').onclick = () => {
+  if (!navigator.geolocation) return toast('Standort nicht verfügbar');
+  where = {label: 'Dein Standort'}; state('Standort wird ermittelt …');
+  navigator.geolocation.getCurrentPosition(p => searchAround(p.coords.latitude, p.coords.longitude, 'deinen Standort'),
+    () => state('Standort nicht freigegeben. Du kannst stattdessen einen Ort eingeben.'), {timeout: 15000, maximumAge: 600000});
+};
+$('radius').onclick = ev => {
+  const b = ev.target.closest('[data-r]'); if (!b) return;
+  radius = +b.dataset.r; $('radius').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (where?.lat) searchAround(where.lat, where.lon, where.label.replace(/^Rund um /, '').replace(/ · \d+ km$/, ''));
+};
+document.getElementById('v-ausfluege').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-save],[data-unsave],[data-done]'); if (!b) return;
+  if (b.dataset.save) {
+    const x = found_.find(y => y.key === b.dataset.save);
+    if (isSaved(x)) S.saved = S.saved.filter(s => s.key !== x.key);
+    else { S.saved.push({...x, from: where.label.replace(/^Rund um /, '').replace(/ · \d+ km$/, '')}); toast('Auf die Merkliste gesetzt'); }
+    save(); renderResults();
+  } else if (b.dataset.unsave) { S.saved = S.saved.filter(s => s.key !== b.dataset.unsave); save(); renderResults(); }
+  else {
+    const x = S.saved.find(s => s.key === b.dataset.done), a = ACT.ausflug;
+    S.log.push({id: uid(), date: iso(now()), act: 'ausflug', txt: 'Ausflug: ' + x.n, min: a.m, pts: a.p});
+    S.saved = S.saved.filter(s => s.key !== x.key); save(); renderResults(); toast('Ausflug eingetragen: +' + a.p + ' Punkte');
+  }
 });
 
 // ---- Navigation ----
@@ -393,7 +436,7 @@ function route() {
   document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== 'v-' + v);
   document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v));
 }
-function render() { renderToday(); renderRecent(); renderStats(); renderPlaces(); }
+function render() { renderToday(); renderRecent(); renderStats(); renderPlaces(); renderSaved(); }
 
 // ---- Ereignisse ----
 $('acts').addEventListener('click', ev => {
@@ -435,14 +478,14 @@ $('imp').onchange = async ev => {
 const clean = o => ({
   log: Array.isArray(o.log) ? o.log.filter(e => e && typeof e.date === 'string' && /^\d{4}-\d\d-\d\d$/.test(e.date)).map(e => ({...e, pts: +e.pts || 0, min: +e.min || 0})) : [],
   events: Array.isArray(o.events) ? o.events.filter(e => e && /^\d{4}-\d\d-\d\d$/.test(e.date)) : [],
+  saved: Array.isArray(o.saved) ? o.saved.filter(x => x && typeof x.n === 'string' && isFinite(x.lat) && isFinite(x.lon)) : [],
   goal: +o.goal || 250, swap: o.swap && typeof o.swap === 'object' ? o.swap : {}
 });
 try { const l = localStorage.getItem(KEY); if (l) S = clean(JSON.parse(l)); } catch (e) {}
 try { navigator.storage?.persist?.(); } catch (e) {}
 renderPicks(); route(); render();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-renderPush(); syncSub(); reportDone();
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); renderPush(); syncSub(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 </script>
 </body>
 </html>
