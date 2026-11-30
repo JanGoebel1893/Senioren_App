@@ -343,7 +343,47 @@ $('links').innerHTML = [['Gemeinde Vöhl', 'https://www.voehl.de'], ['Edersee To
   .map(([n, u]) => `<a class="row" href="${u}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><div class="main">${n}</div><span style="color:var(--faint)">${ic('chev')}</span></a>`).join('');
 
 // ---- Ortssuche (OpenStreetMap) ----
-const NOMINATIM = 'https://nominatim.openstreetmap.org/search', OVERPASS = 'https://overpass-api.de/api/interpreter';
+// Mehrere Server, weil einzelne OpenStreetMap-Server oft überlastet sind
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+async function getJSON(url, opt = {}, ms = 20000) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(url, {...opt, signal: ctl.signal}); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+  catch (e) { throw new Error(e.name === 'AbortError' ? 'Zeitüberschreitung' : e.message || 'Netzwerk'); }
+  finally { clearTimeout(t); }
+}
+async function geocode(q) {
+  const errs = [];
+  try {
+    const j = await getJSON('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=de&q=' + encodeURIComponent(q), {}, 10000);
+    if (j[0]) return {lat: +j[0].lat, lon: +j[0].lon, name: j[0].name || q};
+    errs.push('N leer');
+  } catch (e) { errs.push('N ' + e.message); }
+  try {
+    const j = await getJSON('https://photon.komoot.io/api/?limit=1&lang=de&q=' + encodeURIComponent(q), {}, 10000);
+    const f = j.features?.[0];
+    if (f) return {lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], name: f.properties.name || q};
+    return null;
+  } catch (e) { errs.push('P ' + e.message); }
+  throw new Error(errs.join(', '));
+}
+async function overpass(q) {
+  const errs = [];
+  for (const url of OVERPASS) {
+    try {
+      const j = await getJSON(url, {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'data=' + encodeURIComponent(q)}, 25000);
+      if (!Array.isArray(j.elements) || (j.remark && !j.elements.length)) throw new Error('Server ausgelastet');
+      return j.elements;
+    } catch (e) { errs.push(new URL(url).hostname.split('.')[0] + ' ' + e.message); }
+  }
+  throw new Error(errs.join(', '));
+}
+// Rückfallebene: Wikipedia-Artikel in der Nähe (max. 10 km), ohne Orte, Straßen und Gewässer
+async function wikipedia(lat, lon) {
+  const j = await getJSON(`https://de.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch&ggscoord=${lat}|${lon}&ggsradius=10000&ggslimit=50&prop=coordinates|description`, {}, 15000);
+  const skip = /Ortsteil|Ortschaft|Gemeinde|Stadtteil|Stadt in|Dorf|Straße|Platz in|Fluss|Bach|Landkreis|Wüstung|Gemarkung|Bahnhof|Haltepunkt|Unternehmen|Schule|Person/i;
+  return Object.values(j.query?.pages || {}).filter(p => p.coordinates && !skip.test(p.description || '')).map(p => ({
+    key: 'wp' + p.pageid, n: p.title, k: p.description ? p.description.slice(0, 40) : 'Sehenswert', i: 'star', lat: p.coordinates[0].lat, lon: p.coordinates[0].lon}));
+}
 let radius = 25, found_ = [], where = null;
 function kind(t) {
   if (t.historic === 'castle') return ['Burg / Schloss', 'castle'];
@@ -366,17 +406,22 @@ async function searchAround(lat, lon, label) {
   where = {lat, lon, label: 'Rund um ' + label + ' · ' + radius + ' km'};
   state('Suche läuft …');
   const R = radius * 1000, A = `(around:${R},${lat},${lon})`;
-  const q = `[out:json][timeout:25];(nwr["tourism"~"^(museum|gallery|zoo|theme_park|viewpoint|attraction)$"]["name"]${A};nwr["historic"~"^(castle|ruins|monastery)$"]["name"]${A};nwr["leisure"~"^(park|garden|nature_reserve)$"]["name"]["wikidata"]${A};node["natural"="peak"]["name"]["wikidata"]${A};);out center tags 400;`;
+  const q = `[out:json][timeout:25];(nwr["tourism"~"^(museum|gallery|zoo|theme_park|viewpoint|attraction)$"]["name"]${A};nwr["historic"~"^(castle|ruins|monastery)$"]["name"]${A};nwr["leisure"~"^(park|garden|nature_reserve)$"]["name"]["wikidata"]${A};node["natural"="peak"]["name"]["wikidata"]${A};);out center tags qt 400;`;
+  let list, src = 'osm';
   try {
-    const r = await fetch(OVERPASS + '?data=' + encodeURIComponent(q));
-    if (!r.ok) throw new Error(r.status);
-    const seen = new Set();
-    found_ = (await r.json()).elements.map(e => {
-      const la = e.lat ?? e.center?.lat, lo = e.lon ?? e.center?.lon, t = e.tags || {}, [k, i] = kind(t);
-      return {key: e.type + e.id, n: t['name:de'] || t.name, k, i, lat: la, lon: lo, km: dist(lat, lon, la, lo), web: /^https?:\/\//.test(t.website || '') ? t.website : ''};
-    }).filter(x => x.n && isFinite(x.lat) && !seen.has(x.n) && seen.add(x.n)).sort((a, b) => a.km - b.km).slice(0, 40);
-    renderResults();
-  } catch (e) { state('Die Suche hat gerade nicht geklappt. Bitte gleich nochmal versuchen.'); }
+    list = (await overpass(q)).map(e => {
+      const t = e.tags || {}, [k, i] = kind(t);
+      return {key: e.type + e.id, n: t['name:de'] || t.name, k, i, lat: e.lat ?? e.center?.lat, lon: e.lon ?? e.center?.lon};
+    });
+  } catch (e1) {
+    try { list = await wikipedia(lat, lon); src = 'wp'; }
+    catch (e2) { state('Die Suche hat gerade nicht geklappt. Bitte in ein paar Minuten nochmal versuchen.<br><small>Fehler: ' + esc(e1.message + '; Wikipedia ' + e2.message) + '</small>'); return; }
+  }
+  const seen = new Set();
+  found_ = list.filter(x => x.n && isFinite(x.lat) && isFinite(x.lon) && !seen.has(x.n) && seen.add(x.n))
+    .map(x => ({...x, km: dist(lat, lon, x.lat, x.lon)})).sort((a, b) => a.km - b.km).slice(0, 40);
+  where.src = src;
+  renderResults();
 }
 function row(x, saved) {
   return `<div class="row"><div class="tile a">${ic(x.i)}</div><div class="main"><h3 style="font-size:17px">${esc(x.n)}</h3><div class="soft">${esc(x.k)} · ${kmTxt(x.km)}${saved && x.from ? ' von ' + esc(x.from) : ''}</div></div>
@@ -386,7 +431,7 @@ function row(x, saved) {
 }
 function renderResults() {
   if (!where) return;
-  $('results').innerHTML = `<h2>${esc(where.label)}</h2><div class="group">${found_.length ? found_.map(x => row(x)).join('') : '<div class="state">Nichts gefunden. Versuch einen größeren Umkreis.</div>'}</div><p class="osm">Daten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende</p>`;
+  $('results').innerHTML = `<h2>${esc(where.label)}</h2><div class="group">${found_.length ? found_.map(x => row(x)).join('') : '<div class="state">Nichts gefunden. Versuch einen größeren Umkreis.</div>'}</div><p class="osm">${where.src === 'wp' ? 'Daten: Wikipedia (Umkreis 10 km, OpenStreetMap war nicht erreichbar)' : 'Daten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende'}</p>`;
 }
 function renderSaved() {
   $('savedwrap').innerHTML = S.saved.length ? '<h2>Merkliste</h2><div class="group">' + S.saved.map(x => row(x, true)).join('') + '</div>' : '';
@@ -394,13 +439,12 @@ function renderSaved() {
 $('sf').onsubmit = async ev => {
   ev.preventDefault(); $('sq').blur();
   const q = $('sq').value.trim(); if (!q) return;
-  where = {label: q}; state('Suche läuft …');
+  where = {label: q}; state('Ort wird gesucht …');
   try {
-    const r = await fetch(NOMINATIM + '?format=jsonv2&limit=1&accept-language=de&q=' + encodeURIComponent(q));
-    const [hit] = await r.json();
-    if (!hit) { state('Ort „' + esc(q) + '“ nicht gefunden.'); return; }
-    searchAround(+hit.lat, +hit.lon, hit.name || q);
-  } catch (e) { state('Die Suche hat gerade nicht geklappt. Ist das Internet an?'); }
+    const hit = await geocode(q);
+    if (!hit) { state('Ort „' + esc(q) + '“ nicht gefunden. Stimmt die Schreibweise?'); return; }
+    searchAround(hit.lat, hit.lon, hit.name);
+  } catch (e) { state('Der Ort konnte gerade nicht gesucht werden. Ist das Internet an?<br><small>Fehler: ' + esc(e.message) + '</small>'); }
 };
 $('loc').onclick = () => {
   if (!navigator.geolocation) return toast('Standort nicht verfügbar');
