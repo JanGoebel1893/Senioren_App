@@ -1,0 +1,17 @@
+name = "aktivwoche-push"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# 9:00 und 18:00 Uhr deutscher Zeit. Cron läuft in UTC, darum beide möglichen Stunden;
+# der Code prüft, ob es in Berlin gerade 9 bzw. 18 Uhr ist (Sommer- und Winterzeit).
+[triggers]
+crons = ["0 7,8,16,17 * * *"]
+
+[vars]
+APP_URL = "https://jangoebel1893.github.io/Senioren_App/"
+ALLOWED_ORIGINS = "https://jangoebel1893.github.io,http://localhost:8765"
+VAPID_PUBLIC = "BMJp5TM2qAuPyOe_zlQZ5GZ_06Na797pgBuZD_Ff5EBKfdVa3CqeBrw9Cr-qhqk9--XBHmgU7rXyVtCq6J0aPwA"
+
+# KV-Speicher für die Abos (wird beim ersten Deploy automatisch angelegt)
+[[kv_namespaces]]
+binding = "STORE"
