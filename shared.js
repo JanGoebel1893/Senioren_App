@@ -58,7 +58,6 @@ export const PLACES = [
   {n: 'Residenzschloss Bad Arolsen', in: 1,      km: 35, s: 'wfsh', q: 'Residenzschloss Bad Arolsen',          d: 'Barockschloss mit Park und Allee.'},
   {n: 'Dom und Altstadt Fritzlar', in: 1,        km: 35, s: 'wfsh', q: 'Dom Fritzlar',                         d: 'Fachwerkstadt mit Dom und Marktplatz.'},
   {n: 'Diemelsee',                        km: 40, s: 'fsh',  q: 'Diemelsee Heringhausen',               d: 'Stausee im Sauerland mit Uferweg.'},
-  {n: 'Kloster Haina', in: 1,                    km: 40, s: 'wfsh', q: 'Kloster Haina',                        d: 'Ehemaliges Zisterzienserkloster mit großer Kirche.'},
   {n: 'Ettelsberg in Willingen',          km: 40, s: 'wfsh', q: 'Ettelsberg Seilbahn Willingen',        d: 'Mit der Seilbahn hinauf zum Hochheideturm.'},
   // Tagesausflüge über 40 km
   {n: 'Kahler Asten',                     km: 55, s: 'wfsh', q: 'Kahler Asten Winterberg',              d: 'Aussichtsturm, im Winter oft Schnee.'},

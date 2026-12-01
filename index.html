@@ -118,14 +118,25 @@ nav a[aria-current]{color:var(--accent)}
 .hint.warn svg.i{color:#b8641a}
 .tip{display:flex;gap:8px;align-items:flex-start;color:#2c5aa8;background:var(--f-tint);border-radius:10px;padding:8px 10px;font-size:15px}
 .tip svg.i{width:18px;height:18px;margin-top:1px}
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.speak{flex:none;width:56px;height:56px;min-height:56px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--accent);margin-top:4px}
+.speak svg.i{width:28px;height:28px}
+.speak[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.switch{flex:none;width:60px;min-height:36px;height:36px;padding:0;border-radius:18px;border:0;background:#d5d9de;position:relative;transition:background .2s}
+.switch span{position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.switch[aria-checked=true]{background:var(--accent)}
+.switch[aria-checked=true] span{left:27px}
+html.big body{zoom:1.22}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#16181d;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;font-weight:600;z-index:10;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
 <main>
   <section id="v-heute">
-    <div class="eyebrow" id="today"></div>
-    <h1 id="greet">Guten Tag</h1>
+    <div class="hdr">
+      <div><div class="eyebrow" id="today"></div><h1 id="greet">Guten Tag</h1></div>
+      <button class="speak" id="speak" aria-label="Vorschläge vorlesen"></button>
+    </div>
     <div id="wx"></div>
     <div class="card progress">
       <div class="top"><span class="soft" id="pmonth">November</span><span class="soft" id="pleft"></span></div>
@@ -195,7 +206,14 @@ nav a[aria-current]{color:var(--accent)}
 
   <section id="v-mehr" hidden>
     <h1>Einstellungen</h1>
-    <h2 style="margin-top:0">Monatsziel</h2>
+    <h2 style="margin-top:0">Darstellung</h2>
+    <div class="group">
+      <div class="row"><div class="main"><h3 style="font-size:17px">Große Schrift</h3><div class="soft">Alles wird größer angezeigt.</div></div>
+        <button class="switch" id="bigfont" role="switch" aria-checked="false" aria-label="Große Schrift"><span></span></button></div>
+      <div class="row"><div class="main"><h3 style="font-size:17px">Vorlesen</h3><div class="soft">Lautsprecher-Knopf auf der Startseite antippen.</div></div>
+        <button id="speaktest" type="button" style="min-height:44px">Probieren</button></div>
+    </div>
+    <h2>Monatsziel</h2>
     <div class="card">
       <form id="gform" style="grid-template-columns:1fr auto;align-items:end"><label for="goal">Punkte pro Monat<input id="goal" type="number" min="80" max="800" step="10" inputmode="numeric"></label><button type="submit">Speichern</button></form>
     </div>
@@ -204,7 +222,7 @@ nav a[aria-current]{color:var(--accent)}
       <p class="soft">Deine Einträge sind nur auf diesem iPhone gespeichert.</p>
       <div class="two"><button id="exp">Sichern</button><label class="btn" for="imp" style="color:var(--ink);font-size:17px">Wiederherstellen<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
     </div>
-    <p class="osm" style="text-align:center;margin-top:24px">Version 10</p>
+    <p class="osm" style="text-align:center;margin-top:24px">Version 11</p>
   </section>
 </main>
 
@@ -261,6 +279,8 @@ const I = {
   wind:'<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/>',
   alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
   pause:'<circle cx="12" cy="12" r="10"/><path d="M10 15V9M14 15V9"/>',
+  volume:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+  stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
   home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
   plus:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/>',
   chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
@@ -493,7 +513,6 @@ let radius = 25, found_ = [], where = null;
 function kind(t) {
   if (t.historic === 'castle') return ['Burg / Schloss', 'castle'];
   if (t.historic === 'ruins') return ['Ruine', 'castle'];
-  if (t.historic === 'monastery') return ['Kloster', 'church'];
   const T = {museum: ['Museum', 'landmark'], gallery: ['Galerie', 'image'], zoo: ['Tierpark', 'paw'], theme_park: ['Freizeitpark', 'star'], viewpoint: ['Aussichtspunkt', 'eye'], attraction: ['Sehenswürdigkeit', 'star']};
   if (T[t.tourism]) return T[t.tourism];
   if (t.leisure === 'nature_reserve') return ['Naturschutzgebiet', 'tree'];
@@ -518,7 +537,7 @@ async function searchAround(lat, lon, label) {
   // Rechteck statt Kreis: für die Server viel schneller; die Entfernung wird danach hier berechnet
   const dLat = radius / 111, dLon = radius / (111 * Math.cos(lat * Math.PI / 180));
   const bb = [lat - dLat, lon - dLon, lat + dLat, lon + dLon].map(v => v.toFixed(4)).join(',');
-  const q = `[out:json][timeout:15][bbox:${bb}];(nwr["tourism"~"^(museum|zoo|theme_park|viewpoint|attraction)$"]["name"];nwr["historic"~"^(castle|ruins|monastery)$"]["name"];nwr["leisure"~"^(park|nature_reserve)$"]["name"]["wikidata"];node["natural"="peak"]["name"]["wikidata"];);out center tags qt 1500;`;
+  const q = `[out:json][timeout:15][bbox:${bb}];(nwr["tourism"~"^(museum|zoo|theme_park|viewpoint|attraction)$"]["name"];nwr["historic"~"^(castle|ruins)$"]["name"];nwr["leisure"~"^(park|nature_reserve)$"]["name"]["wikidata"];node["natural"="peak"]["name"]["wikidata"];);out center tags qt 1500;`;
   let list, src = 'osm';
   try {
     list = (await overpass(q, status)).map(e => {
@@ -587,6 +606,61 @@ document.getElementById('v-ausfluege').addEventListener('click', ev => {
     S.saved = S.saved.filter(s => s.key !== x.key); save(); renderResults(); toast('Ausflug eingetragen: +' + a.p + ' Punkte');
   }
 });
+
+// ---- Große Schrift ----
+const setBig = on => { document.documentElement.classList.toggle('big', on); $('bigfont').setAttribute('aria-checked', on); localStorage.setItem('big-font', on ? '1' : ''); };
+setBig(localStorage.getItem('big-font') === '1');
+$('bigfont').onclick = () => setBig($('bigfont').getAttribute('aria-checked') !== 'true');
+
+// ---- Vorlesen (Sprachausgabe des iPhones, ohne Server) ----
+const synth = window.speechSynthesis;
+const sayDeg = t => (Math.round(t) < 0 ? 'minus ' : '') + Math.abs(Math.round(t)) + ' Grad';
+function speechText() {
+  const n = now(), k = iso(n), P = todayPlan(n), parts = [];
+  parts.push($('greet').textContent + '.', 'Heute ist ' + DN[n.getDay()] + ', der ' + n.getDate() + '. ' + MN[n.getMonth()] + '.');
+  if (live && live.date === k) {
+    const w = live.w;
+    parts.push('Das Wetter in Basdorf: ' + WXL(live.cur.code)[0] + ', ' + sayDeg(live.cur.temp) + '. Heute zwischen ' + sayDeg(w.tmin) + ' und ' + sayDeg(w.tmax) + '.');
+    wxHints(w, wxClass(w)).forEach(h => parts.push(h[1]));
+  }
+  const open = P.map((p, j) => ({p, j})).filter(x => !found(k, 's' + x.j));
+  if (!open.length) parts.push('Du hast heute schon beide Vorschläge erledigt. Stark!');
+  else {
+    parts.push(open.length === 2 ? 'Deine Vorschläge für heute:' : 'Noch offen für heute:');
+    open.forEach(({p}, i) => {
+      const a = ACT[p.id], name = p.place ? 'Ausflug mit dem Auto zum Ziel ' + p.place.n : a.n;
+      const desc = p.place ? p.place.d + ' Etwa ' + p.place.km + ' Kilometer.' : a.d;
+      const tip = actTip(a, p.place);
+      parts.push((open.length > 1 ? (i ? 'Zweitens: ' : 'Erstens: ') : '') + name + '. ' + desc + (tip ? ' ' + tip : '') + ' Dafür gibt es ' + a.p + ' Punkte.');
+    });
+  }
+  const pts = monthPts();
+  parts.push('Diesen Monat hast du ' + pts + ' von ' + S.goal + ' Punkten.' + (pts >= S.goal ? ' Das Monatsziel ist geschafft!' : ''));
+  return parts.join(' ').replace(/z\. B\./g, 'zum Beispiel').replace(/ca\./g, 'circa').replace(/Min\./g, 'Minuten').replace(/°/g, ' Grad').replace(/ %/g, ' Prozent');
+}
+function germanVoice() {
+  const v = synth.getVoices().filter(v => /^de/i.test(v.lang));
+  return v.find(x => /de-DE/i.test(x.lang) && /Anna|Helena|Petra|Markus|Yannick/i.test(x.name)) || v.find(x => /de-DE/i.test(x.lang)) || v[0] || null;
+}
+const speakBtn = (on) => { $('speak').setAttribute('aria-pressed', on); $('speak').innerHTML = ic(on ? 'stop' : 'volume'); $('speak').setAttribute('aria-label', on ? 'Vorlesen stoppen' : 'Vorschläge vorlesen'); };
+function speak(text) {
+  if (!synth) { toast('Vorlesen wird auf diesem Gerät nicht unterstützt'); return; }
+  if (synth.speaking || synth.pending) { synth.cancel(); speakBtn(false); return; }
+  // In kurze Sätze teilen: Safari bricht lange Texte sonst manchmal ab
+  const chunks = text.match(/[^.!?:]+[.!?:]+|[^.!?:]+$/g) || [text];
+  chunks.forEach((c, i) => {
+    const u = new SpeechSynthesisUtterance(c.trim());
+    u.lang = 'de-DE'; u.rate = 0.9; const v = germanVoice(); if (v) u.voice = v;
+    if (i === chunks.length - 1) { u.onend = () => speakBtn(false); u.onerror = () => speakBtn(false); }
+    synth.speak(u);
+  });
+  speakBtn(true);
+}
+speakBtn(false);
+if (synth) synth.getVoices();   // Stimmen vorladen
+$('speak').onclick = () => speak(speechText());
+$('speaktest').onclick = () => speak('Hallo! So klingt die Vorlese-Stimme.');
+window.addEventListener('hashchange', () => { if (synth && synth.speaking) { synth.cancel(); speakBtn(false); } });
 
 // ---- Navigation ----
 const TABS = [['heute', 'home', 'Heute'], ['eintragen', 'plus', 'Eintragen'], ['statistik', 'chart', 'Statistik'], ['ausfluege', 'map', 'Ausflüge'], ['mehr', 'sliders', 'Mehr']];
