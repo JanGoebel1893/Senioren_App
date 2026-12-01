@@ -167,8 +167,7 @@ nav a[aria-current]{color:var(--accent)}
     </div>
     <div id="results"></div>
     <div id="savedwrap"></div>
-    <h2>Rund um Basdorf</h2>
-    <div class="group" id="places"></div>
+    <div id="places"></div>
     <h2>Meine Termine</h2>
     <div class="group" id="events"></div>
     <div class="card" style="margin-top:12px">
@@ -193,7 +192,7 @@ nav a[aria-current]{color:var(--accent)}
       <p class="soft">Deine Einträge sind nur auf diesem iPhone gespeichert.</p>
       <div class="two"><button id="exp">Sichern</button><label class="btn" for="imp" style="color:var(--ink);font-size:17px">Wiederherstellen<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
     </div>
-    <p class="osm" style="text-align:center;margin-top:24px">Version 8</p>
+    <p class="osm" style="text-align:center;margin-top:24px">Version 9</p>
   </section>
 </main>
 
@@ -336,7 +335,11 @@ function renderStats() {
 // ---- Ausflüge ----
 function renderPlaces() {
   const se = season(now());
-  $('places').innerHTML = PLACES.filter(p => p.s.includes(se)).map(p => `<div class="row"><div class="tile a">${ic('pin')}</div><div class="main"><h3 style="font-size:17px">${esc(p.n)}</h3><div class="soft">${esc(p.d)}</div></div><span class="meta">${p.km ? p.km + ' km' : 'im Ort'}</span></div>`).join('');
+  const drive = km => Math.max(10, Math.round(km / 50 * 60 / 5) * 5);
+  const item = p => `<div class="row"><div class="tile a">${ic(p.km <= 2 ? 'footprints' : 'car')}</div><div class="main"><h3 style="font-size:17px">${esc(p.n)}</h3><div class="soft">${esc(p.d)}</div><div class="soft" style="font-size:14px;margin-top:2px">${p.km <= 2 ? (p.km ? p.km + ' km zu Fuß' : 'im Ort') : p.km + ' km · ca. ' + drive(p.km) + ' Min. mit dem Auto'}</div></div><a class="btn ib" href="https://maps.apple.com/?q=${encodeURIComponent(p.q || p.n)}" target="_blank" rel="noopener" aria-label="${esc(p.n)} in Karten öffnen">${ic('pin')}</a></div>`;
+  const list = PLACES.filter(p => p.s.includes(se));
+  const groups = [['Zu Fuß ab Basdorf', p => p.km <= 2], ['Mit dem Auto · bis 20 km', p => p.km > 2 && p.km <= 20], ['Mit dem Auto · 20 bis 40 km', p => p.km > 20 && p.km <= 40], ['Tagesausflüge · über 40 km', p => p.km > 40]];
+  $('places').innerHTML = groups.map(([t, f]) => { const g = list.filter(f); return g.length ? `<h2>${t}</h2><div class="group">${g.map(item).join('')}</div>` : ''; }).join('');
   const t = iso(now()), ev = S.events.filter(e => e.date >= t).sort((a, b) => a.date.localeCompare(b.date));
   $('events').innerHTML = ev.length ? ev.map(e => `<div class="row"><div class="tile f">${ic('cal')}</div><div class="main">${esc(e.t)}<div class="soft">${fmtD(parse(e.date))}${e.p ? ' · ' + esc(e.p) : ''}</div></div><button class="del" data-id="${esc(e.id)}" aria-label="Termin löschen">${ic('x')}</button></div>`).join('') : '<div class="row soft">Keine Termine eingetragen.</div>';
 }

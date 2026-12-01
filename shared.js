@@ -31,19 +31,39 @@ export const ACT = {
 // Nicht mehr vorgeschlagen, aber alte Einträge sollen weiter richtig angezeigt werden
 export const LEGACY = {schwimm: {n: 'Schwimmen', i: 'activity'}};
 
+// km: ungefähre Strecke mit dem Auto ab Basdorf. q: Suchbegriff für Apple Karten.
 export const PLACES = [
-  {n: 'Planetenweg Basdorf',            km: 0,  s: 'wfsh', d: 'Lehrpfad mit Seeblick, gut in Etappen.'},
-  {n: 'Seeuferweg Edersee',             km: 1,  s: 'fsh',  d: 'Flach am Wasser entlang.'},
-  {n: 'Synagoge Vöhl',                  km: 7,  s: 'wfsh', d: 'Vorträge und Konzerte.'},
-  {n: 'Nationalpark-Zentrum Herzhausen',km: 8,  s: 'wfsh', d: 'Ausstellung, auch bei Regen.'},
-  {n: 'Schloss Waldeck',                km: 14, s: 'wfsh', d: 'Burg mit Café und Aussicht.'},
-  {n: 'Altstadt Korbach',               km: 16, s: 'wfsh', d: 'Fachwerk und Cafés.'},
-  {n: 'Wildtierpark Edersee',           km: 18, s: 'fsh',  d: 'Wildtiere und Greifvögel.'},
-  {n: 'Baumkronenweg',                  km: 18, s: 'fsh',  d: 'Holzsteg fast ohne Stufen.'},
-  {n: 'Staumauer Hemfurth',             km: 22, s: 'fsh',  d: 'Über die Mauer spazieren.'},
-  {n: 'Frankenberg (Eder)',             km: 24, s: 'wfsh', d: 'Rathaus mit zehn Türmen.'},
-  {n: 'Twistesee',                      km: 30, s: 'fs',   d: 'Rundweg um den See.'},
-  {n: 'Kurpark Bad Wildungen',          km: 32, s: 'wfsh', d: 'Großer, ebener Park.'}
+  // Zu Fuß ab Basdorf
+  {n: 'Planetenweg Basdorf',              km: 0,  s: 'wfsh', q: 'Planetenweg Basdorf Vöhl',            d: 'Lehrpfad mit Seeblick, gut in Etappen.'},
+  {n: 'Seeuferweg Edersee',               km: 1,  s: 'fsh',  q: 'Basdorf Edersee',                      d: 'Flach am Wasser entlang.'},
+  // Mit dem Auto, bis ca. 20 km
+  {n: 'Burgruine Itter',                  km: 6,  s: 'fsh',  q: 'Burgruine Itter Thalitter',            d: 'Reste einer mittelalterlichen Burg, kurzer Aufstieg.'},
+  {n: 'Synagoge Vöhl',                    km: 7,  s: 'wfsh', q: 'Ehemalige Synagoge Vöhl',              d: 'Gedenkort mit Vorträgen und Konzerten.'},
+  {n: 'Nationalpark-Zentrum Herzhausen',  km: 8,  s: 'wfsh', q: 'Nationalparkzentrum Kellerwald-Edersee Herzhausen', d: 'Ausstellung zum Buchenwald, auch bei Regen.'},
+  {n: 'Schloss Waldeck',                  km: 14, s: 'wfsh', q: 'Schloss Waldeck',                      d: 'Burg hoch über dem See mit Café und Aussicht.'},
+  {n: 'Waldecker Bergbahn',               km: 14, s: 'fsh',  q: 'Waldecker Bergbahn',                   d: 'Mit der Bahn vom Seeufer hinauf zum Schloss.'},
+  {n: 'Schifffahrt auf dem Edersee',      km: 14, s: 'fsh',  q: 'Personenschifffahrt Edersee Waldeck',  d: 'Rundfahrt über den See, im Winter Pause.'},
+  {n: 'Altstadt Korbach',                 km: 16, s: 'wfsh', q: 'Altstadt Korbach',                     d: 'Fachwerk, Kilianskirche und Cafés.'},
+  {n: 'Museum Korbach',                   km: 16, s: 'wfsh', q: 'Wolfgang-Bonhage-Museum Korbach',      d: 'Stadtgeschichte und Gold vom Eisenberg.'},
+  {n: 'Wildtierpark Edersee',             km: 18, s: 'fsh',  q: 'Wildtierpark Edersee',                 d: 'Wildtiere und Greifvögel. Wege teils hügelig.'},
+  {n: 'Baumkronenweg Edersee',            km: 18, s: 'fsh',  q: 'Baumkronenweg Edersee',                d: 'Holzsteg in den Baumkronen, fast ohne Stufen.'},
+  {n: 'Halbinsel Scheid',                 km: 20, s: 'fsh',  q: 'Halbinsel Scheid Edersee',             d: 'Ruhige Halbinsel mit Wegen am Wasser.'},
+  // 20 bis 40 km
+  {n: 'Staumauer Hemfurth',               km: 22, s: 'fsh',  q: 'Edersee Staumauer',                    d: 'Über die Mauer spazieren, Blick über den See.'},
+  {n: 'Frankenberg (Eder)',               km: 24, s: 'wfsh', q: 'Rathaus Frankenberg Eder',             d: 'Rathaus mit zehn Türmen und Altstadt.'},
+  {n: 'Twistesee',                        km: 30, s: 'fs',   q: 'Twistesee Bad Arolsen',                d: 'Rundweg um den See, gut mit dem Fahrrad.'},
+  {n: 'Kurpark Bad Wildungen',            km: 32, s: 'wfsh', q: 'Kurpark Bad Wildungen',                d: 'Großer, ebener Park mit Wandelhalle.'},
+  {n: 'Schloss Friedrichstein',           km: 32, s: 'wfsh', q: 'Schloss Friedrichstein Bad Wildungen', d: 'Barockschloss über Bad Wildungen mit Museum.'},
+  {n: 'Residenzschloss Bad Arolsen',      km: 35, s: 'wfsh', q: 'Residenzschloss Bad Arolsen',          d: 'Barockschloss mit Park und Allee.'},
+  {n: 'Dom und Altstadt Fritzlar',        km: 35, s: 'wfsh', q: 'Dom Fritzlar',                         d: 'Fachwerkstadt mit Dom und Marktplatz.'},
+  {n: 'Diemelsee',                        km: 40, s: 'fsh',  q: 'Diemelsee Heringhausen',               d: 'Stausee im Sauerland mit Uferweg.'},
+  {n: 'Kloster Haina',                    km: 40, s: 'wfsh', q: 'Kloster Haina',                        d: 'Ehemaliges Zisterzienserkloster mit großer Kirche.'},
+  {n: 'Ettelsberg in Willingen',          km: 40, s: 'wfsh', q: 'Ettelsberg Seilbahn Willingen',        d: 'Mit der Seilbahn hinauf zum Hochheideturm.'},
+  // Tagesausflüge über 40 km
+  {n: 'Kahler Asten',                     km: 55, s: 'wfsh', q: 'Kahler Asten Winterberg',              d: 'Aussichtsturm, im Winter oft Schnee.'},
+  {n: 'Bergpark Wilhelmshöhe Kassel',     km: 55, s: 'wfsh', q: 'Bergpark Wilhelmshöhe',                d: 'Welterbe mit Herkules, Schloss und Wasserspielen (Mai–Okt.).'},
+  {n: 'Grimmwelt Kassel',                 km: 55, s: 'wfsh', q: 'Grimmwelt Kassel',                     d: 'Museum über die Brüder Grimm und ihre Märchen.'},
+  {n: 'Altstadt Marburg',                 km: 65, s: 'wfsh', q: 'Landgrafenschloss Marburg',            d: 'Elisabethkirche, Altstadt und Schloss.'}
 ];
 
 const pad = n => String(n).padStart(2, '0');
@@ -61,7 +81,7 @@ export function plan(d, swap = [0, 0]) {
   const wkR = rnd(kw(d) * 97 + d.getFullYear()), outDay = 5 + Math.floor(wkR() * 2);
   const a1 = pick('b', 0);
   if (wd === outDay) {
-    const pl = PLACES.filter(p => p.s.includes(season(d))), p = pl[(Math.floor(wkR() * pl.length) + swap[1]) % pl.length];
+    const pl = PLACES.filter(p => p.km > 2 && p.s.includes(season(d))), p = pl[(Math.floor(wkR() * pl.length) + swap[1]) % pl.length];
     return [{id: a1}, {id: 'ausflug', place: p}];
   }
   return [{id: a1}, {id: pick('f', 1)}];
