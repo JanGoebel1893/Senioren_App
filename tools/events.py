@@ -23,10 +23,10 @@ ICONS = [(r'Weihnacht|Advent|Nikolaus|Krippe|Christkind|Silvester', 'tree'), (r'
          (r'Vortrag|Lesung|Seminar|Kurs', 'book'), (r'Senior|Kaffee|Café|Frühstück|Stammtisch|Nachmittag', 'coffee'),
          (r'Kirche|Gottesdienst|Andacht', 'church'), (r'Fest|Feier|Kirmes|Party|Tanz|Ball', 'users'), (r'Theater|Kino|Film|Kabarett', 'tv')]
 
-def get(url, enc=None):
+def get(url, enc=None, timeout=30):
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 raw = r.read()
                 return raw.decode(enc or r.headers.get_content_charset() or 'utf-8', errors='replace')
         except Exception as e:
@@ -37,7 +37,7 @@ clean = lambda s: re.sub(r'\s+', ' ', html.unescape(s or '')).strip()
 icon = lambda t: next((i for p, i in ICONS if re.search(p, t, re.I)), 'cal')
 
 def voehl():
-    raw = get('https://www.voehl.de/index.php/veranstaltungskalender?format=raw&layout=ics')
+    raw = get('https://www.voehl.de/index.php/veranstaltungskalender?format=raw&layout=ics', timeout=90)
     raw = re.sub(r'\r?\n[ \t]', '', raw)  # gefaltete Zeilen zusammenfügen
     out = []
     for ev in raw.split('BEGIN:VEVENT')[1:]:
@@ -98,19 +98,26 @@ def badwildungen():
 def main(path='events.json'):
     today = dt.datetime.now(TZ).date(); until = today + dt.timedelta(days=DAYS_AHEAD)
     found, errors = [], []
-    for name, fn in [('Vöhl', voehl), ('Korbach', korbach), ('Bad Wildungen', badwildungen)]:
-        try:
-            ev = fn(); print(f'{name}: {len(ev)} Termine'); found += ev
-            if not ev: errors.append(name)
-        except Exception as e:
-            print(f'{name}: Fehler {e}', file=sys.stderr); errors.append(name)
+    try: old = json.load(open(path, encoding='utf-8')).get('events', [])
+    except Exception: old = []
+    for name, src, fn in [('Vöhl', 'Gemeinde Vöhl', voehl), ('Korbach', 'Stadt Korbach', korbach), ('Bad Wildungen', 'Stadt Bad Wildungen', badwildungen)]:
+        try: ev = fn()
+        except Exception as e: print(f'{name}: Fehler {e}', file=sys.stderr); ev = []
+        print(f'{name}: {len(ev)} Termine')
+        if not ev:
+            # Quelle nicht erreichbar: die zuletzt bekannten Termine dieser Quelle behalten
+            errors.append(name)
+            keep = [{k: v for k, v in e.items() if k != 'i'} for e in old if e.get('src') == src and (e.get('end') or e['date']) >= today.isoformat()]
+            for e in keep: e['date'] = max(e['date'], today.isoformat())
+            print(f'  {name}: {len(keep)} ältere Termine übernommen'); ev = keep
+        found += ev
     ev = [e for e in found if e['t'] and today.isoformat() <= e['date'] <= until.isoformat() and not SKIP.search(e['t'])]
     # Mehrtägige Veranstaltungen (z. B. Ausstellungen) nur einmal zeigen, mit Enddatum
     groups = {}
     for e in sorted(ev, key=lambda e: (e['date'], e['time'])):
         k = (e['t'].lower(), e['town'])
         if k in groups: groups[k]['end'] = e['date']
-        else: groups[k] = {**e, 'end': '', 'i': icon(e['t'])}
+        else: groups[k] = {**e, 'end': e.get('end', ''), 'i': icon(e['t'])}
     events = sorted(groups.values(), key=lambda e: (e['date'], e['time'] or '99', e['km']))[:200]
     # Wenn alle Quellen ausfallen, alte Datei behalten
     if not events:
