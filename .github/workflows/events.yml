@@ -27,7 +27,8 @@ jobs:
           git add events.json
           if git diff --cached --quiet; then echo "Keine Änderungen"; exit 0; fi
           git commit -m "Veranstaltungen aktualisiert"
-          git push
+          # Falls inzwischen jemand anderes etwas hochgeladen hat: erst nachziehen, dann speichern
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
           # Seite neu veröffentlichen (Pushes dieses Ablaufs lösen das sonst nicht immer aus)
           curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "Accept: application/vnd.github+json" \
