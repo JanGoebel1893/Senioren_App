@@ -140,6 +140,10 @@ html.big body{zoom:1.22}
 .badge.off b{color:var(--soft)}
 .mini{width:72%;height:4px;background:#edf0f2;border-radius:2px;overflow:hidden}
 .mini div{height:100%;background:var(--accent)}
+.evday{font-size:15px;font-weight:700;color:var(--ink);padding:12px 16px 4px;background:#fafbfc;border-bottom:1px solid var(--line)}
+.evrow .main a{color:inherit;text-decoration:none}
+.evmeta{font-size:15px;color:var(--soft);margin-top:2px}
+.more{width:100%;margin-top:10px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#16181d;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;font-weight:600;z-index:10;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 </style>
 </head>
@@ -160,6 +164,7 @@ html.big body{zoom:1.22}
     <div id="cheer"></div>
     <div id="acts"></div>
     <div id="also"></div>
+    <div id="nearby"></div>
   </section>
 
   <section id="v-eintragen" hidden>
@@ -205,6 +210,7 @@ html.big body{zoom:1.22}
     </div>
     <div id="results"></div>
     <div id="savedwrap"></div>
+    <div id="eventsSec"></div>
     <div id="places"></div>
     <h2>Meine Termine</h2>
     <div class="group" id="events"></div>
@@ -237,7 +243,7 @@ html.big body{zoom:1.22}
       <p class="soft">Deine Einträge sind nur auf diesem iPhone gespeichert.</p>
       <div class="two"><button id="exp">Sichern</button><label class="btn" for="imp" style="color:var(--ink);font-size:17px">Wiederherstellen<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
     </div>
-    <p class="osm" style="text-align:center;margin-top:24px">Version 12</p>
+    <p class="osm" style="text-align:center;margin-top:24px">Version 13</p>
   </section>
 </main>
 
@@ -716,6 +722,10 @@ function speechText() {
       parts.push((open.length > 1 ? (i ? 'Zweitens: ' : 'Erstens: ') : '') + name + '. ' + desc + (tip ? ' ' + tip : '') + ' Dafür gibt es ' + a.p + ' Punkte.');
     });
   }
+  if (EV) {
+    const today = EV.events.filter(e => runsOn(e, k) && !e.end).slice(0, 2);
+    if (today.length) parts.push('Heute in der Nähe: ' + today.map(e => e.t + (e.time ? ' um ' + e.time + ' Uhr' : '') + ' in ' + e.town).join('. Und ') + '.');
+  }
   const pts = monthPts();
   parts.push('Diesen Monat hast du ' + pts + ' von ' + S.goal + ' Punkten.' + (pts >= S.goal ? ' Das Monatsziel ist geschafft!' : ''));
   return parts.join(' ').replace(/z\. B\./g, 'zum Beispiel').replace(/ca\./g, 'circa').replace(/Min\./g, 'Minuten').replace(/°/g, ' Grad').replace(/ %/g, ' Prozent');
@@ -729,7 +739,7 @@ function speak(text) {
   if (!synth) { toast('Vorlesen wird auf diesem Gerät nicht unterstützt'); return; }
   if (synth.speaking || synth.pending) { synth.cancel(); speakBtn(false); return; }
   // In kurze Sätze teilen: Safari bricht lange Texte sonst manchmal ab
-  const chunks = text.match(/[^.!?:]+[.!?:]+|[^.!?:]+$/g) || [text];
+  const chunks = text.split(/(?<=[.!?:])\s+/).filter(Boolean);   // nur nach Satzzeichen mit Leerzeichen teilen (nicht bei 19:00)
   chunks.forEach((c, i) => {
     const u = new SpeechSynthesisUtterance(c.trim());
     u.lang = 'de-DE'; u.rate = 0.9; const v = germanVoice(); if (v) u.voice = v;
@@ -752,7 +762,52 @@ function route() {
   document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== 'v-' + v);
   document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v));
 }
-function render() { renderToday(); renderRecent(); renderStats(); renderBadges(); renderPlaces(); renderSaved(); }
+// ---- Veranstaltungen (events.json wird jede Nacht von GitHub aktualisiert) ----
+let EV = null, evDays = 7;
+const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const evKey = e => e.date + '|' + e.t;
+const evSaved = e => S.events.some(x => x.key === evKey(e));
+const dayLabel = d => { const t = iso(now()), m = iso(addD(now(), 1)); return d === t ? 'Heute' : d === m ? 'Morgen' : WD[parse(d).getDay()] + ', ' + fmtD(parse(d)); };
+const evWhere = e => [e.time ? e.time + ' Uhr' : '', [e.place, e.town].filter(Boolean).filter((x, i, a) => !(i && a[0].includes(x))).join(', ')].filter(Boolean).join(' · ');
+const evRow = e => `<div class="row evrow"><div class="tile f">${ic(e.i || 'cal')}</div><div class="main"><a href="${esc(e.url)}" target="_blank" rel="noopener"><h3 style="font-size:17px">${esc(e.t)}</h3></a>
+  <div class="evmeta">${esc(evWhere(e))}${e.end ? ' · bis ' + fmtD(parse(e.end)) : ''}${e.km ? ' · ' + e.km + ' km' : ''}</div></div>
+  <button class="ib" data-evsave="${esc(evKey(e))}" aria-pressed="${evSaved(e)}" aria-label="In Meine Termine übernehmen">${ic('bookmark')}</button></div>`;
+const runsOn = (e, d) => e.date === d || (e.end && e.date <= d && d <= e.end);
+async function loadEvents() {
+  try { const r = await fetch('events.json', {cache: 'no-cache'}); if (r.ok) { EV = await r.json(); renderEvents(); renderNearby(); } } catch (e) {}
+}
+function renderEvents() {
+  if (!EV) return;
+  const t = iso(now()), until = iso(addD(now(), evDays - 1));
+  const all = EV.events.filter(e => e.date <= until && (e.date >= t || (e.end && e.end >= t)));
+  const list = all.filter(e => !e.end), multi = all.filter(e => e.end);   // mehrtägige Termine gesammelt am Ende
+  const days = [...new Set(list.map(e => e.date))];
+  const more = EV.events.some(e => e.date > until);
+  const upd = EV.updated ? parse(EV.updated.slice(0, 10)) : null;
+  $('eventsSec').innerHTML = '<h2>Veranstaltungen in der Nähe</h2>' + (list.length
+    ? '<div class="group">' + days.map(d => `<div class="evday">${dayLabel(d)}</div>` + list.filter(e => e.date === d).map(evRow).join('')).join('') + '</div>'
+    : '<div class="group"><div class="state">In den nächsten Tagen sind keine Termine eingetragen.</div></div>')
+    + (multi.length ? '<h2>Läuft über mehrere Tage</h2><div class="group">' + multi.map(evRow).join('') + '</div>' : '')
+    + (more ? '<button class="more" id="evmore">Weitere Termine anzeigen</button>' : '')
+    + `<p class="osm">Quellen: Gemeinde Vöhl, Stadt Korbach, Stadt Bad Wildungen${upd ? ' · Stand ' + fmtD(upd) : ''}. Termine bitte vorher prüfen.</p>`;
+}
+function renderNearby() {
+  if (!EV) { $('nearby').innerHTML = ''; return; }
+  const t = iso(now());
+  // Eintägige Termine zuerst, lange Ausstellungen nach hinten
+  const list = EV.events.filter(e => runsOn(e, t)).sort((a, b) => (!!a.end - !!b.end) || a.km - b.km || (a.time || '99').localeCompare(b.time || '99')).slice(0, 3);
+  $('nearby').innerHTML = list.length ? '<h2>Heute in der Nähe</h2><div class="group">' + list.map(evRow).join('') + '</div><a class="btn ghost" href="#ausfluege" style="margin-top:4px;text-decoration:none">Alle Veranstaltungen ›</a>' : '';
+}
+document.addEventListener('click', ev => {
+  if (ev.target.closest('#evmore')) { evDays += 14; renderEvents(); return; }
+  const b = ev.target.closest('[data-evsave]'); if (!b || !EV) return;
+  const e = EV.events.find(x => evKey(x) === b.dataset.evsave); if (!e) return;
+  if (evSaved(e)) S.events = S.events.filter(x => x.key !== evKey(e));
+  else { S.events.push({id: uid(), key: evKey(e), t: e.t + (e.time ? ' (' + e.time + ' Uhr)' : ''), date: e.date, p: [e.place, e.town].filter(Boolean).join(', ').slice(0, 60)}); toast('In „Meine Termine“ übernommen'); }
+  save();
+});
+
+function render() { renderToday(); renderRecent(); renderStats(); renderBadges(); renderPlaces(); renderSaved(); renderEvents(); renderNearby(); }
 
 // ---- Ereignisse ----
 $('acts').addEventListener('click', ev => {
@@ -800,9 +855,9 @@ const clean = o => ({
 });
 try { const l = localStorage.getItem(KEY); if (l) S = clean(JSON.parse(l)); } catch (e) {}
 try { navigator.storage?.persist?.(); } catch (e) {}
-renderPicks(); route(); render(); checkBadges(); loadWeather();
+renderPicks(); route(); render(); checkBadges(); loadWeather(); loadEvents();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); loadWeather(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); loadWeather(); loadEvents(); } });
 </script>
 </body>
 </html>
