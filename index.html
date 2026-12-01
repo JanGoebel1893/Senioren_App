@@ -366,16 +366,15 @@ async function geocode(q) {
   } catch (e) { errs.push('P ' + e.message); }
   throw new Error(errs.join(', '));
 }
+// Alle Server gleichzeitig fragen, die erste brauchbare Antwort gewinnt
 async function overpass(q) {
-  const errs = [];
-  for (const url of OVERPASS) {
-    try {
-      const j = await getJSON(url, {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'data=' + encodeURIComponent(q)}, 25000);
-      if (!Array.isArray(j.elements) || (j.remark && !j.elements.length)) throw new Error('Server ausgelastet');
-      return j.elements;
-    } catch (e) { errs.push(new URL(url).hostname.split('.')[0] + ' ' + e.message); }
-  }
-  throw new Error(errs.join(', '));
+  const ask = async url => {
+    const j = await getJSON(url, {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'data=' + encodeURIComponent(q)}, 15000);
+    if (!Array.isArray(j.elements) || (j.remark && !j.elements.length)) throw new Error('ausgelastet');
+    return j.elements;
+  };
+  try { return await Promise.any(OVERPASS.map(u => ask(u).catch(e => { throw new Error(new URL(u).hostname.split('.')[0] + ' ' + e.message); }))); }
+  catch (e) { throw new Error((e.errors || [e]).map(x => x.message).join(', ')); }
 }
 // Rückfallebene: Wikipedia-Artikel in der Nähe (max. 10 km), ohne Orte, Straßen und Gewässer
 async function wikipedia(lat, lon) {
@@ -402,11 +401,16 @@ const mapUrl = x => 'https://maps.apple.com/?q=' + encodeURIComponent(x.n) + '&l
 const isSaved = x => S.saved.some(s => s.key === x.key);
 function state(t) { $('results').innerHTML = `<h2>${esc(where?.label || 'Suche')}</h2><div class="group"><div class="state">${t}</div></div>`; }
 
+let searchId = 0;
 async function searchAround(lat, lon, label) {
+  const id = ++searchId;
   where = {lat, lon, label: 'Rund um ' + label + ' · ' + radius + ' km'};
   state('Suche läuft …');
-  const R = radius * 1000, A = `(around:${R},${lat},${lon})`;
-  const q = `[out:json][timeout:25];(nwr["tourism"~"^(museum|gallery|zoo|theme_park|viewpoint|attraction)$"]["name"]${A};nwr["historic"~"^(castle|ruins|monastery)$"]["name"]${A};nwr["leisure"~"^(park|garden|nature_reserve)$"]["name"]["wikidata"]${A};node["natural"="peak"]["name"]["wikidata"]${A};);out center tags qt 400;`;
+  const slow = setTimeout(() => { if (id === searchId && !where.src) state('Suche läuft … das dauert gerade etwas länger.'); }, 6000);
+  // Rechteck statt Kreis: für die Server viel schneller; die Entfernung wird danach hier berechnet
+  const dLat = radius / 111, dLon = radius / (111 * Math.cos(lat * Math.PI / 180));
+  const bb = [lat - dLat, lon - dLon, lat + dLat, lon + dLon].map(v => v.toFixed(4)).join(',');
+  const q = `[out:json][timeout:15][bbox:${bb}];(nwr["tourism"~"^(museum|zoo|theme_park|viewpoint|attraction)$"]["name"];nwr["historic"~"^(castle|ruins|monastery)$"]["name"];nwr["leisure"~"^(park|nature_reserve)$"]["name"]["wikidata"];node["natural"="peak"]["name"]["wikidata"];);out center tags qt 1500;`;
   let list, src = 'osm';
   try {
     list = (await overpass(q)).map(e => {
@@ -415,11 +419,14 @@ async function searchAround(lat, lon, label) {
     });
   } catch (e1) {
     try { list = await wikipedia(lat, lon); src = 'wp'; }
-    catch (e2) { state('Die Suche hat gerade nicht geklappt. Bitte in ein paar Minuten nochmal versuchen.<br><small>Fehler: ' + esc(e1.message + '; Wikipedia ' + e2.message) + '</small>'); return; }
+    catch (e2) { clearTimeout(slow); if (id === searchId) state('Die Suche hat gerade nicht geklappt. Bitte in ein paar Minuten nochmal versuchen.<br><small>Fehler: ' + esc(e1.message + '; Wikipedia ' + e2.message) + '</small>'); return; }
   }
+  clearTimeout(slow);
+  if (id !== searchId) return;   // inzwischen wurde neu gesucht
   const seen = new Set();
   found_ = list.filter(x => x.n && isFinite(x.lat) && isFinite(x.lon) && !seen.has(x.n) && seen.add(x.n))
-    .map(x => ({...x, km: dist(lat, lon, x.lat, x.lon)})).sort((a, b) => a.km - b.km).slice(0, 40);
+    .map(x => ({...x, km: dist(lat, lon, x.lat, x.lon)})).filter(x => src === 'wp' || x.km <= radius)
+    .sort((a, b) => a.km - b.km).slice(0, 40);
   where.src = src;
   renderResults();
 }

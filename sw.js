@@ -1,5 +1,5 @@
 // Offline-Betrieb. Nach Änderungen CACHE hochzählen.
-const CACHE = 'aktivwoche-v5';
+const CACHE = 'aktivwoche-v6';
 const FILES = ['./', 'index.html', 'shared.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
