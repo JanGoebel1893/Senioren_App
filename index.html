@@ -193,7 +193,7 @@ nav a[aria-current]{color:var(--accent)}
       <p class="soft">Deine Einträge sind nur auf diesem iPhone gespeichert.</p>
       <div class="two"><button id="exp">Sichern</button><label class="btn" for="imp" style="color:var(--ink);font-size:17px">Wiederherstellen<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
     </div>
-    <p class="osm" style="text-align:center;margin-top:24px">Version 7</p>
+    <p class="osm" style="text-align:center;margin-top:24px">Version 8</p>
   </section>
 </main>
 
@@ -421,7 +421,7 @@ async function searchAround(lat, lon, label) {
   const id = ++searchId;
   where = {lat, lon, label: 'Rund um ' + label + ' · ' + radius + ' km'};
   const t0 = Date.now(), status = {};
-  const show = () => { if (id === searchId && !where.src) state('Suche läuft … ' + Math.round((Date.now() - t0) / 1000) + ' s<br><small>' + Object.entries(status).map(([k, v]) => esc(k + ': ' + v)).join(' · ') + '</small>'); };
+  const show = () => { if (id === searchId && !where.src) state(Date.now() - t0 > 6000 ? 'Suche läuft … das dauert gerade etwas länger.' : 'Suche läuft …'); };
   show();
   const tick = setInterval(show, 1000);
   // Rechteck statt Kreis: für die Server viel schneller; die Entfernung wird danach hier berechnet
