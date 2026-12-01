@@ -193,6 +193,7 @@ nav a[aria-current]{color:var(--accent)}
       <p class="soft">Deine Einträge sind nur auf diesem iPhone gespeichert.</p>
       <div class="two"><button id="exp">Sichern</button><label class="btn" for="imp" style="color:var(--ink);font-size:17px">Wiederherstellen<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
     </div>
+    <p class="osm" style="text-align:center;margin-top:24px">Version 7</p>
   </section>
 </main>
 
@@ -346,10 +347,15 @@ $('links').innerHTML = [['Gemeinde Vöhl', 'https://www.voehl.de'], ['Edersee To
 // Mehrere Server, weil einzelne OpenStreetMap-Server oft überlastet sind
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 async function getJSON(url, opt = {}, ms = 20000) {
-  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
-  try { const r = await fetch(url, {...opt, signal: ctl.signal}); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
-  catch (e) { throw new Error(e.name === 'AbortError' ? 'Zeitüberschreitung' : e.message || 'Netzwerk'); }
-  finally { clearTimeout(t); }
+  const ctl = new AbortController();
+  let t;
+  const limit = new Promise((_, rej) => { t = setTimeout(() => { ctl.abort(); rej(new Error('Zeitüberschreitung')); }, ms); });
+  const work = (async () => {
+    const r = await fetch(url, {...opt, signal: ctl.signal, cache: 'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  })().catch(e => { throw new Error(e.name === 'AbortError' ? 'Zeitüberschreitung' : (e.message || 'Netzwerk')); });
+  try { return await Promise.race([work, limit]); } finally { clearTimeout(t); }
 }
 async function geocode(q) {
   const errs = [];
@@ -366,15 +372,24 @@ async function geocode(q) {
   } catch (e) { errs.push('P ' + e.message); }
   throw new Error(errs.join(', '));
 }
-// Alle Server gleichzeitig fragen, die erste brauchbare Antwort gewinnt
-async function overpass(q) {
+// Alle Server gleichzeitig fragen, die erste brauchbare Antwort gewinnt.
+// status: pro Server 'wartet', 'ok' oder Fehlertext (für die Anzeige während der Suche)
+const SRV = u => new URL(u).hostname.replace(/^(maps\.|overpass\.)/, '').split('.')[0];
+async function overpass(q, status) {
   const ask = async url => {
-    const j = await getJSON(url, {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'data=' + encodeURIComponent(q)}, 15000);
-    if (!Array.isArray(j.elements) || (j.remark && !j.elements.length)) throw new Error('ausgelastet');
-    return j.elements;
+    status[SRV(url)] = 'wartet';
+    try {
+      const j = await getJSON(url, {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'data=' + encodeURIComponent(q)}, 15000);
+      if (!Array.isArray(j.elements) || (j.remark && !j.elements.length)) throw new Error('ausgelastet');
+      status[SRV(url)] = 'ok';
+      return j.elements;
+    } catch (e) { status[SRV(url)] = e.message; throw new Error(SRV(url) + ' ' + e.message); }
   };
-  try { return await Promise.any(OVERPASS.map(u => ask(u).catch(e => { throw new Error(new URL(u).hostname.split('.')[0] + ' ' + e.message); }))); }
-  catch (e) { throw new Error((e.errors || [e]).map(x => x.message).join(', ')); }
+  const jobs = OVERPASS.map(ask);
+  return new Promise((res, rej) => {   // wie Promise.any, läuft aber auch auf älteren iPhones
+    let left = jobs.length; const errs = [];
+    jobs.forEach(j => j.then(res, e => { errs.push(e.message); if (!--left) rej(new Error(errs.join(', '))); }));
+  });
 }
 // Rückfallebene: Wikipedia-Artikel in der Nähe (max. 10 km), ohne Orte, Straßen und Gewässer
 async function wikipedia(lat, lon) {
@@ -405,23 +420,26 @@ let searchId = 0;
 async function searchAround(lat, lon, label) {
   const id = ++searchId;
   where = {lat, lon, label: 'Rund um ' + label + ' · ' + radius + ' km'};
-  state('Suche läuft …');
-  const slow = setTimeout(() => { if (id === searchId && !where.src) state('Suche läuft … das dauert gerade etwas länger.'); }, 6000);
+  const t0 = Date.now(), status = {};
+  const show = () => { if (id === searchId && !where.src) state('Suche läuft … ' + Math.round((Date.now() - t0) / 1000) + ' s<br><small>' + Object.entries(status).map(([k, v]) => esc(k + ': ' + v)).join(' · ') + '</small>'); };
+  show();
+  const tick = setInterval(show, 1000);
   // Rechteck statt Kreis: für die Server viel schneller; die Entfernung wird danach hier berechnet
   const dLat = radius / 111, dLon = radius / (111 * Math.cos(lat * Math.PI / 180));
   const bb = [lat - dLat, lon - dLon, lat + dLat, lon + dLon].map(v => v.toFixed(4)).join(',');
   const q = `[out:json][timeout:15][bbox:${bb}];(nwr["tourism"~"^(museum|zoo|theme_park|viewpoint|attraction)$"]["name"];nwr["historic"~"^(castle|ruins|monastery)$"]["name"];nwr["leisure"~"^(park|nature_reserve)$"]["name"]["wikidata"];node["natural"="peak"]["name"]["wikidata"];);out center tags qt 1500;`;
   let list, src = 'osm';
   try {
-    list = (await overpass(q)).map(e => {
+    list = (await overpass(q, status)).map(e => {
       const t = e.tags || {}, [k, i] = kind(t);
       return {key: e.type + e.id, n: t['name:de'] || t.name, k, i, lat: e.lat ?? e.center?.lat, lon: e.lon ?? e.center?.lon};
     });
   } catch (e1) {
+    status.wikipedia = 'wartet';
     try { list = await wikipedia(lat, lon); src = 'wp'; }
-    catch (e2) { clearTimeout(slow); if (id === searchId) state('Die Suche hat gerade nicht geklappt. Bitte in ein paar Minuten nochmal versuchen.<br><small>Fehler: ' + esc(e1.message + '; Wikipedia ' + e2.message) + '</small>'); return; }
+    catch (e2) { clearInterval(tick); if (id === searchId) state('Die Suche hat gerade nicht geklappt. Bitte in ein paar Minuten nochmal versuchen.<br><small>Fehler: ' + esc(e1.message + '; Wikipedia ' + e2.message) + '</small>'); return; }
   }
-  clearTimeout(slow);
+  clearInterval(tick);
   if (id !== searchId) return;   // inzwischen wurde neu gesucht
   const seen = new Set();
   found_ = list.filter(x => x.n && isFinite(x.lat) && isFinite(x.lon) && !seen.has(x.n) && seen.add(x.n))
