@@ -11,3 +11,4 @@ Auf dem iPhone über Safari → Teilen → „Zum Home-Bildschirm“ installiere
 Nach Änderungen an der App in `sw.js` die Versionsnummer in `CACHE` erhöhen.
 
 Die Ortssuche bei den Ausflügen nutzt OpenStreetMap (Nominatim für den Ort, Overpass für Ausflugsziele im Umkreis).
+Das Wetter für Basdorf kommt von Open-Meteo (kostenlos, ohne Anmeldung). Die Vorschläge richten sich nach dem Wetter beim ersten Öffnen des Tages.

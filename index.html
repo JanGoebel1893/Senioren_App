@@ -107,6 +107,17 @@ nav a[aria-current]{color:var(--accent)}
 .state{padding:18px 16px;color:var(--soft);font-size:16px;text-align:center}
 .osm{font-size:12px;color:var(--faint);margin:6px 4px 0}
 .osm a{color:inherit}
+.wx{display:grid;gap:12px;margin-bottom:12px}
+.wx .now{display:flex;align-items:center;gap:14px}
+.wx .now .tile{width:52px;height:52px;border-radius:14px}
+.wx .now .tile svg.i{width:30px;height:30px}
+.wx .temp{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.wx .lbl{font-size:16px;color:var(--soft);margin-top:4px}
+.hint{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:#3d4249;border-top:1px solid var(--line);padding-top:10px}
+.hint svg.i{width:20px;height:20px;color:var(--f);margin-top:1px}
+.hint.warn svg.i{color:#b8641a}
+.tip{display:flex;gap:8px;align-items:flex-start;color:#2c5aa8;background:var(--f-tint);border-radius:10px;padding:8px 10px;font-size:15px}
+.tip svg.i{width:18px;height:18px;margin-top:1px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#16181d;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;font-weight:600;z-index:10;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 </style>
 </head>
@@ -115,6 +126,7 @@ nav a[aria-current]{color:var(--accent)}
   <section id="v-heute">
     <div class="eyebrow" id="today"></div>
     <h1 id="greet">Guten Tag</h1>
+    <div id="wx"></div>
     <div class="card progress">
       <div class="top"><span class="soft" id="pmonth">November</span><span class="soft" id="pleft"></span></div>
       <div class="num"><span id="ppts">0</span> <small id="pgoal">von 250 Punkten</small></div>
@@ -192,14 +204,14 @@ nav a[aria-current]{color:var(--accent)}
       <p class="soft">Deine Einträge sind nur auf diesem iPhone gespeichert.</p>
       <div class="two"><button id="exp">Sichern</button><label class="btn" for="imp" style="color:var(--ink);font-size:17px">Wiederherstellen<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
     </div>
-    <p class="osm" style="text-align:center;margin-top:24px">Version 9</p>
+    <p class="osm" style="text-align:center;margin-top:24px">Version 10</p>
   </section>
 </main>
 
 <nav><div class="in" id="tabs"></div></nav>
 
 <script type="module">
-import {ACT, LEGACY, PLACES, plan, iso, season, kw} from './shared.js';
+import {ACT, LEGACY, PLACES, plan, wxClass, iso, season, kw} from './shared.js';
 
 // ---- Symbole (Strichgrafik, 24×24) ----
 const I = {
@@ -238,6 +250,17 @@ const I = {
   paw:'<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="8" r="2"/><path d="M8 14c0-2 2-4 4-4s4 2 4 4c0 2 2 3 2 5 0 1.5-1.5 2-3 2-1 0-2-.5-3-.5s-2 .5-3 .5c-1.5 0-3-.5-3-2 0-2 2-3 2-5z"/>',
   church:'<path d="M12 2v4M10 4h4M6 22V11l6-5 6 5v11M2 22h20M10 22v-4h4v4"/>',
   bookmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  cloudSun:'<path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>',
+  rain:'<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6M8 14v6M12 16v6"/>',
+  fog:'<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7M17 21H9"/>',
+  zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  drop:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+  thermo:'<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>',
+  wind:'<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+  pause:'<circle cx="12" cy="12" r="10"/><path d="M10 15V9M14 15V9"/>',
   home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
   plus:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/>',
   chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
@@ -263,9 +286,11 @@ const label = e => e.txt || info(e.act).n;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
-let S = {log: [], events: [], saved: [], goal: 250, swap: {}};
+let S = {log: [], events: [], saved: [], goal: 250, swap: {}, wx: null};
 
-const todayPlan = d => plan(d, S.swap[iso(d)] || [0, 0]);
+// Das Wetter wird beim ersten Laden des Tages festgehalten, damit sich die Vorschläge nicht ändern
+const dayWx = d => S.wx && S.wx.date === iso(d) && S.wx.plan ? wxClass(S.wx.w) : null;
+const todayPlan = d => plan(d, S.swap[iso(d)] || [0, 0], dayWx(d));
 const found = (date, slot) => S.log.find(e => e.date === date && e.slot === slot);
 const monthPts = () => { const mk = iso(now()).slice(0, 7); return S.log.filter(e => e.date.startsWith(mk)).reduce((a, e) => a + e.pts, 0); };
 
@@ -276,7 +301,69 @@ function save() {
 let tt; function toast(t) { document.querySelector('.toast')?.remove(); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.append(d); clearTimeout(tt); tt = setTimeout(() => d.remove(), 2200); }
 
 // ---- Heute ----
+// ---- Wetter (Open-Meteo, ohne Anmeldung) ----
+const WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=51.20&longitude=8.95&current=temperature_2m,weather_code'
+  + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,uv_index_max&timezone=Europe%2FBerlin&forecast_days=1';
+let live = null; try { live = JSON.parse(localStorage.getItem('wx-live')); } catch (e) {}
+const WXL = c => [56, 57, 66, 67].includes(c) ? ['Eisregen', 'rain'] : c === 0 ? ['Sonnig', 'sun'] : c <= 2 ? ['Heiter', 'cloudSun'] : c === 3 ? ['Bewölkt', 'cloud'] : c <= 48 ? ['Nebel', 'fog'] : c <= 57 ? ['Nieselregen', 'rain']
+  : c <= 67 ? ['Regen', 'rain'] : c <= 77 ? ['Schnee', 'snowflake'] : c <= 82 ? ['Regenschauer', 'rain'] : c <= 86 ? ['Schneeschauer', 'snowflake'] : ['Gewitter', 'zap'];
+const deg = t => Math.round(t) + '°';
+function wxHints(w, c) {
+  const h = [];
+  if (c.ice) h.push(['alert', 'Glättegefahr: feste Schuhe mit Profil. Lieber drinnen bleiben oder nur geräumte Wege nehmen.', 1]);
+  if (c.storm) h.push(['wind', 'Sturm: heute nicht in den Wald, es können Äste herunterfallen.', 1]);
+  if (c.snow && !c.ice) h.push(['snowflake', 'Schnee: langsam gehen, Stöcke geben Halt.', 1]);
+  if (c.wet && !c.ice) h.push(['rain', 'Regen erwartet. Die Vorschläge sind heute für drinnen.']);
+  if (c.veryHot) {
+    h.push(['sun', 'Hitze: Bewegung nur morgens vor 10 Uhr oder abends. Mittags drinnen bleiben und ausruhen.', 1]);
+    h.push(['drop', 'Heute mindestens 2 Liter trinken, auch ohne Durst: Wasser, Tee oder Saftschorle.']);
+    h.push(['pause', 'Viele Pausen im Schatten machen. Bei Schwindel sofort hinsetzen und trinken.']);
+  } else if (c.hot) {
+    h.push(['drop', 'Warm heute: über den Tag 1,5 bis 2 Liter trinken und eine Flasche Wasser mitnehmen.']);
+    h.push(['pause', 'Alle 20 bis 30 Minuten eine Pause im Schatten machen.']);
+  } else if (w.tmax >= 20) h.push(['drop', 'Bei Bewegung draußen eine Flasche Wasser mitnehmen.']);
+  if (c.cold) h.push(['thermo', 'Kalt: in Schichten anziehen, Mütze und Handschuhe. Auch im Winter genug trinken, z. B. warmen Tee.']);
+  if (w.uv >= 6 && !c.bad) h.push(['sun', 'Starke Sonne: Hut und Sonnencreme nicht vergessen.']);
+  if (!h.some(x => x[0] === 'drop')) h.push(['drop', 'Denk ans Trinken: ein Glas Wasser zu jeder Mahlzeit und eins zwischendurch.']);
+  return h.slice(0, 3);
+}
+function renderWx() {
+  if (!live || live.date !== iso(now())) { $('wx').innerHTML = ''; return; }
+  const w = live.w, c = wxClass(w), [lbl, icon] = WXL(live.cur.code);
+  $('wx').innerHTML = `<div class="card wx">
+    <div class="now"><div class="tile f">${ic(icon)}</div><div style="flex:1"><div class="temp">${deg(live.cur.temp)} <span style="font-size:19px;font-weight:600">${lbl}</span></div>
+      <div class="lbl">Basdorf · heute ${deg(w.tmin)} bis ${deg(w.tmax)}${w.rain >= 20 ? ' · Regen ' + w.rain + ' %' : ''}</div></div></div>
+    ${wxHints(w, c).map(([i, t, warn]) => `<div class="hint${warn ? ' warn' : ''}">${ic(i)}<span>${esc(t)}</span></div>`).join('')}
+  </div>`;
+}
+// Hinweis direkt an einer Aktivität
+function actTip(a, place) {
+  const c = live && live.date === iso(now()) ? wxClass(live.w) : null;
+  if (place) return c && c.hot ? 'Wasser mitnehmen und Pausen im Schatten machen.' : '';
+  if (!a.o && !a.x) return '';
+  if (c && c.hot && a.o) return 'Am besten morgens oder am frühen Abend. Wasser mitnehmen, Pausen im Schatten.';
+  if (c && c.cold && a.o) return 'Warm anziehen, auf glatte Stellen achten.';
+  if (a.x) return 'Zwischendurch kurz Pause machen und etwas trinken.';
+  return '';
+}
+async function loadWeather() {
+  const today = iso(now());
+  if (live && live.date === today && Date.now() - live.t < 3600e3) return;
+  try {
+    const j = await getJSON(WX_URL, {}, 10000), d = j.daily;
+    const w = {code: d.weather_code[0], tmax: d.temperature_2m_max[0], tmin: d.temperature_2m_min[0], rain: d.precipitation_probability_max?.[0] ?? 0, wind: d.wind_speed_10m_max?.[0] ?? 0, uv: d.uv_index_max?.[0] ?? 0};
+    live = {t: Date.now(), date: d.time[0], w, cur: {temp: j.current.temperature_2m, code: j.current.weather_code}};
+    localStorage.setItem('wx-live', JSON.stringify(live));
+    if (live.date === today && S.wx?.date !== today) {
+      // Nur für die Vorschläge nutzen, wenn heute noch nichts abgehakt oder getauscht wurde
+      S.wx = {date: today, w, plan: !S.log.some(e => e.date === today && e.slot) && !S.swap[today]};
+      save();
+    } else renderToday();
+  } catch (e) {}
+}
+
 function renderToday() {
+  renderWx();
   const n = now(), h = n.getHours(), k = iso(n);
   $('today').textContent = DN[n.getDay()] + ', ' + fmtD(n);
   $('greet').textContent = h < 11 ? 'Guten Morgen' : h < 17 ? 'Guten Tag' : 'Guten Abend';
@@ -294,6 +381,7 @@ function renderToday() {
     return `<div class="card act${ok ? ' ok' : ''}">
       <div class="head"><div class="tile ${a.k}">${ic(a.i)}</div><div class="main"><h3>${esc(name)}</h3><div class="cat">${esc(cat)}</div></div><span class="pts">+${a.p}</span></div>
       <p class="desc">${esc(desc)}</p>
+      ${!ok && actTip(a, p.place) ? `<div class="tip">${ic('drop')}<span>${esc(actTip(a, p.place))}</span></div>` : ''}
       <div class="btns"><button class="done" data-j="${j}" aria-pressed="${!!ok}">${ok ? ic('check') + 'Erledigt' : 'Als erledigt markieren'}</button>${ok ? '' : `<button class="swap" data-j="${j}" aria-label="Anderer Vorschlag">${ic('refresh')}</button>`}</div>
     </div>`;
   }).join('');
@@ -517,7 +605,7 @@ $('acts').addEventListener('click', ev => {
   if (b.classList.contains('swap')) { const s = S.swap[k] || [0, 0]; s[j]++; S.swap[k] = s; save(); return; }
   const slot = 's' + j, ex = found(k, slot);
   if (ex) S.log = S.log.filter(e => e !== ex);
-  else { const p = todayPlan(d)[j], a = ACT[p.id]; S.log.push({id: uid(), date: k, slot, act: p.id, txt: p.place ? 'Ausflug: ' + p.place.n : '', min: a.m, pts: a.p}); toast('+' + a.p + ' Punkte'); }
+  else { const p = todayPlan(d)[j], a = ACT[p.id]; S.log.push({id: uid(), date: k, slot, act: p.id, txt: p.place ? 'Ausflug: ' + p.place.n : '', min: a.m, pts: a.p}); const c = live && live.date === k ? wxClass(live.w) : null; toast('+' + a.p + ' Punkte' + ((a.k === 'b' || p.place) && (a.x || (c && c.hot)) ? ' · Jetzt ein Glas Wasser trinken' : '')); }
   save();
 });
 $('picks').addEventListener('click', ev => { const b = ev.target.closest('.pick'); if (!b) return; sel = b.dataset.k; $('f-pts').value = ACT[sel].p; renderPicks(); });
@@ -551,13 +639,14 @@ const clean = o => ({
   log: Array.isArray(o.log) ? o.log.filter(e => e && typeof e.date === 'string' && /^\d{4}-\d\d-\d\d$/.test(e.date)).map(e => ({...e, pts: +e.pts || 0, min: +e.min || 0})) : [],
   events: Array.isArray(o.events) ? o.events.filter(e => e && /^\d{4}-\d\d-\d\d$/.test(e.date)) : [],
   saved: Array.isArray(o.saved) ? o.saved.filter(x => x && typeof x.n === 'string' && isFinite(x.lat) && isFinite(x.lon)) : [],
+  wx: o.wx && typeof o.wx === 'object' && o.wx.w ? o.wx : null,
   goal: +o.goal || 250, swap: o.swap && typeof o.swap === 'object' ? o.swap : {}
 });
 try { const l = localStorage.getItem(KEY); if (l) S = clean(JSON.parse(l)); } catch (e) {}
 try { navigator.storage?.persist?.(); } catch (e) {}
-renderPicks(); route(); render();
+renderPicks(); route(); render(); loadWeather();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); loadWeather(); } });
 </script>
 </body>
 </html>
