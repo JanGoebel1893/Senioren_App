@@ -30,7 +30,7 @@ export const ACT = {
 };
 
 // Nicht mehr vorgeschlagen, aber alte Einträge sollen weiter richtig angezeigt werden
-export const LEGACY = {schwimm: {n: 'Schwimmen', i: 'activity'}};
+export const LEGACY = {schwimm: {n: 'Schwimmen', i: 'activity', k: 'b'}};
 
 // km: ungefähre Strecke mit dem Auto ab Basdorf. q: Suchbegriff für Apple Karten. in: auch bei schlechtem Wetter gut (drinnen).
 export const PLACES = [

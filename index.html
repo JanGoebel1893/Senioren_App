@@ -127,6 +127,19 @@ nav a[aria-current]{color:var(--accent)}
 .switch[aria-checked=true]{background:var(--accent)}
 .switch[aria-checked=true] span{left:27px}
 html.big body{zoom:1.22}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.badge{flex-direction:column;gap:6px;min-height:0;padding:12px 6px;border-radius:14px;font-weight:600;line-height:1.2}
+.badge b{font-size:14px;font-weight:600}
+.badge small{font-size:12px;font-weight:500;color:var(--soft)}
+.medal{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.medal svg.i{width:26px;height:26px}
+.medal.bronze{background:linear-gradient(145deg,#dba676,#ad6d3d)}
+.medal.silver{background:linear-gradient(145deg,#c9d0d7,#8b95a0)}
+.medal.gold{background:linear-gradient(145deg,#f3d26a,#cf981b)}
+.badge.off .medal{background:#eef0f2;color:#b5bac1;box-shadow:none}
+.badge.off b{color:var(--soft)}
+.mini{width:72%;height:4px;background:#edf0f2;border-radius:2px;overflow:hidden}
+.mini div{height:100%;background:var(--accent)}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#16181d;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;font-weight:600;z-index:10;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 </style>
 </head>
@@ -169,6 +182,8 @@ html.big body{zoom:1.22}
   <section id="v-statistik" hidden>
     <h1>Statistik</h1>
     <div class="kpis" id="kpis"></div>
+    <h2 id="btitle">Erfolge</h2>
+    <div class="badges" id="badges"></div>
     <h2>Punkte pro Woche</h2>
     <div class="card"><div class="cols" id="weeks"></div></div>
     <h2 id="caltitle">Aktive Tage</h2>
@@ -222,7 +237,7 @@ html.big body{zoom:1.22}
       <p class="soft">Deine Einträge sind nur auf diesem iPhone gespeichert.</p>
       <div class="two"><button id="exp">Sichern</button><label class="btn" for="imp" style="color:var(--ink);font-size:17px">Wiederherstellen<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
     </div>
-    <p class="osm" style="text-align:center;margin-top:24px">Version 11</p>
+    <p class="osm" style="text-align:center;margin-top:24px">Version 12</p>
   </section>
 </main>
 
@@ -281,6 +296,10 @@ const I = {
   pause:'<circle cx="12" cy="12" r="10"/><path d="M10 15V9M14 15V9"/>',
   volume:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>',
   stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
   home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
   plus:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/>',
   chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
@@ -316,8 +335,71 @@ const monthPts = () => { const mk = iso(now()).slice(0, 7); return S.log.filter(
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Speichern fehlgeschlagen'); }
-  render();
+  render(); checkBadges();
 }
+
+// ---- Erfolge und Abzeichen (werden aus den Einträgen berechnet) ----
+function badgeStats() {
+  const L = S.log, cnt = ids => L.filter(e => ids.includes(e.act)).length;
+  const days = [...new Set(L.map(e => e.date))].sort();
+  let best = 0, run = 0, prev = null;
+  for (const d of days) { run = prev && iso(addD(parse(prev), 1)) === d ? run + 1 : 1; best = Math.max(best, run); prev = d; }
+  const byDay = {}; L.forEach(e => { if (e.slot) (byDay[e.date] = byDay[e.date] || new Set()).add(e.slot); });
+  const months = {}; L.forEach(e => { const m = e.date.slice(0, 7); months[m] = (months[m] || 0) + e.pts; });
+  return {
+    n: L.length, streak: best,
+    perfect: Object.values(byDay).filter(x => x.size >= 2).length,
+    move: L.filter(e => info(e.act).k === 'b').length,
+    bike: cnt(['radtour', 'rad_in']), walk: cnt(['spaz', 'wspaz', 'nordic']),
+    winter: L.filter(e => ACT[e.act]?.o && ACT[e.act].k === 'b' && [11, 0, 1].includes(parse(e.date).getMonth())).length,
+    trips: cnt(['ausflug']), read: cnt(['lesen', 'hoerbuch']), family: cnt(['enkel', 'besuch']),
+    variety: new Set(L.map(e => e.act).filter(a => a !== 'sonst')).size,
+    goals: Object.values(months).filter(v => v >= S.goal).length,
+    pts: L.reduce((a, e) => a + e.pts, 0)
+  };
+}
+const BADGES = [
+  ['erste',    'Erster Schritt',     'Die erste Aktivität eingetragen.',          'check',      'bronze', 'n', 1],
+  ['serie3',   'Drei am Stück',      '3 Tage hintereinander aktiv.',              'flame',      'bronze', 'streak', 3],
+  ['serie7',   'Wochenserie',        '7 Tage hintereinander aktiv.',              'flame',      'silver', 'streak', 7],
+  ['serie30',  'Monatsserie',        '30 Tage hintereinander aktiv.',             'flame',      'gold',   'streak', 30],
+  ['perfekt1', 'Perfekter Tag',      'Beide Vorschläge an einem Tag erledigt.',   'star',       'bronze', 'perfect', 1],
+  ['perfekt10','Zehn perfekte Tage', 'An 10 Tagen beide Vorschläge erledigt.',    'star',       'gold',   'perfect', 10],
+  ['beweg10',  'In Bewegung',        '10-mal bewegt.',                            'footprints', 'bronze', 'move', 10],
+  ['beweg50',  'Bewegungsprofi',     '50-mal bewegt.',                            'footprints', 'silver', 'move', 50],
+  ['beweg150', 'Bewegungsmeister',   '150-mal bewegt.',                           'footprints', 'gold',   'move', 150],
+  ['rad',      'Radler',             '10-mal Radtour oder Heimtrainer.',          'bike',       'silver', 'bike', 10],
+  ['wander',   'Wanderer',           '20-mal spazieren oder Nordic Walking.',     'mountain',   'silver', 'walk', 20],
+  ['winter',   'Wind und Wetter',    '10-mal im Winter draußen bewegt.',          'snowflake',  'silver', 'winter', 10],
+  ['ausflug5', 'Entdecker',          '5 Ausflüge gemacht.',                       'car',        'bronze', 'trips', 5],
+  ['ausflug15','Weltenbummler',      '15 Ausflüge gemacht.',                      'map',        'gold',   'trips', 15],
+  ['buch',     'Bücherwurm',         '10-mal gelesen oder ein Hörbuch gehört.',   'book',       'bronze', 'read', 10],
+  ['familie',  'Familienmensch',     '10-mal die Enkel angerufen oder Besuch gemacht.', 'heart', 'silver', 'family', 10],
+  ['viel',     'Vielseitig',         '10 verschiedene Aktivitäten ausprobiert.',  'puzzle',     'silver', 'variety', 10],
+  ['ziel1',    'Monatsziel',         'Einmal das Monatsziel geschafft.',          'target',     'silver', 'goals', 1],
+  ['ziel3',    'Zielstrebig',        'Dreimal das Monatsziel geschafft.',         'target',     'gold',   'goals', 3],
+  ['p500',     '500 Punkte',         'Insgesamt 500 Punkte gesammelt.',           'trophy',     'bronze', 'pts', 500],
+  ['p2000',    '2000 Punkte',        'Insgesamt 2000 Punkte gesammelt.',          'trophy',     'gold',   'pts', 2000]
+].map(([id, n, d, i, tier, key, goal]) => ({id, n, d, i, tier, key, goal}));
+const earnedIds = st => BADGES.filter(b => st[b.key] >= b.goal).map(b => b.id);
+function renderBadges() {
+  const st = badgeStats(), list = BADGES.map(b => ({...b, v: Math.min(st[b.key], b.goal)})).map(b => ({...b, ok: b.v >= b.goal}));
+  list.sort((a, b) => (b.ok - a.ok) || (b.v / b.goal - a.v / a.goal));
+  $('btitle').textContent = 'Erfolge · ' + list.filter(b => b.ok).length + ' von ' + list.length;
+  $('badges').innerHTML = list.map(b => `<button type="button" class="btn badge${b.ok ? '' : ' off'}" data-badge="${b.id}" aria-label="${esc(b.n + ': ' + b.d + (b.ok ? ' Erreicht.' : ' ' + b.v + ' von ' + b.goal + '.'))}">
+    <span class="medal ${b.tier}">${ic(b.i)}</span><b>${esc(b.n)}</b>${b.ok ? '<small>Erreicht</small>' : `<small>${b.v} von ${b.goal}</small><span class="mini"><div style="width:${b.v / b.goal * 100}%"></div></span>`}</button>`).join('');
+}
+function checkBadges() {
+  const now_ = earnedIds(badgeStats());
+  let seen; try { seen = JSON.parse(localStorage.getItem('badges-seen')); } catch (e) {}
+  if (!Array.isArray(seen)) { localStorage.setItem('badges-seen', JSON.stringify(now_)); return; }  // beim ersten Mal still übernehmen
+  const fresh = now_.filter(id => !seen.includes(id));
+  if (!fresh.length) return;
+  localStorage.setItem('badges-seen', JSON.stringify([...new Set([...seen, ...now_])]));
+  const b = BADGES.find(x => x.id === fresh[0]);
+  setTimeout(() => toast('Neues Abzeichen: ' + b.n + (fresh.length > 1 ? ' (+' + (fresh.length - 1) + ' weitere)' : '')), 2300);
+}
+$('badges').addEventListener('click', ev => { const b = ev.target.closest('[data-badge]'); if (b) toast(BADGES.find(x => x.id === b.dataset.badge).d); });
 let tt; function toast(t) { document.querySelector('.toast')?.remove(); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.append(d); clearTimeout(tt); tt = setTimeout(() => d.remove(), 2200); }
 
 // ---- Heute ----
@@ -670,7 +752,7 @@ function route() {
   document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== 'v-' + v);
   document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v));
 }
-function render() { renderToday(); renderRecent(); renderStats(); renderPlaces(); renderSaved(); }
+function render() { renderToday(); renderRecent(); renderStats(); renderBadges(); renderPlaces(); renderSaved(); }
 
 // ---- Ereignisse ----
 $('acts').addEventListener('click', ev => {
@@ -718,7 +800,7 @@ const clean = o => ({
 });
 try { const l = localStorage.getItem(KEY); if (l) S = clean(JSON.parse(l)); } catch (e) {}
 try { navigator.storage?.persist?.(); } catch (e) {}
-renderPicks(); route(); render(); loadWeather();
+renderPicks(); route(); render(); checkBadges(); loadWeather();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); loadWeather(); } });
 </script>
