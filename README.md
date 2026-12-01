@@ -1,4 +1,4 @@
-# Opas Aktivwoche
+# Mittendrin
 
 Web-App mit täglichen Aktivitätsvorschlägen, Punkten und Statistik für Basdorf/Edersee.
 Läuft über GitHub Pages: https://jangoebel1893.github.io/Senioren_App/

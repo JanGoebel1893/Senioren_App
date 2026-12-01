@@ -11,7 +11,7 @@ import datetime as dt, html, json, re, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo('Europe/Berlin')
-UA = {'User-Agent': 'Mozilla/5.0 (compatible; Aktivwoche-Kalender/1.0)'}
+UA = {'User-Agent': 'Mozilla/5.0 (compatible; Mittendrin-Kalender/1.0)'}
 DAYS_AHEAD = 60
 
 # Für Opa uninteressant: Gremien, Kinder- und Jugendangebote, Dienstleistungen
