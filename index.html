@@ -144,6 +144,9 @@ html.big body{zoom:1.22}
 .evrow .main a{color:inherit;text-decoration:none}
 .evmeta{font-size:15px;color:var(--soft);margin-top:2px}
 .more{width:100%;margin-top:10px}
+.score{display:flex;align-items:center;gap:12px;background:var(--accent-tint);border-radius:12px;padding:12px 14px}
+.score b{font-size:26px;color:var(--accent);line-height:1}
+.score span{font-size:15px;color:#155c44}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#16181d;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;font-weight:600;z-index:10;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 </style>
 </head>
@@ -172,11 +175,12 @@ html.big body{zoom:1.22}
     <form id="f">
       <div id="picks"></div>
       <div class="card" style="display:grid;gap:14px">
+        <label for="f-txt" id="f-txtl">Notiz (optional)<input id="f-txt" maxlength="80" placeholder="z. B. mit Herbert"></label>
         <div class="two">
           <label for="f-date">Datum<input id="f-date" type="date"></label>
-          <label for="f-pts">Punkte<input id="f-pts" type="number" min="1" max="50" inputmode="numeric"></label>
+          <label for="f-min">Dauer (Minuten)<input id="f-min" type="number" min="5" max="600" step="5" inputmode="numeric"></label>
         </div>
-        <label for="f-txt">Notiz (optional)<input id="f-txt" maxlength="80" placeholder="z. B. mit Herbert"></label>
+        <div class="score" id="f-score" aria-live="polite"></div>
         <button class="pri" type="submit">Eintragen</button>
       </div>
     </form>
@@ -243,14 +247,14 @@ html.big body{zoom:1.22}
       <p class="soft">Deine Einträge sind nur auf diesem iPhone gespeichert.</p>
       <div class="two"><button id="exp">Sichern</button><label class="btn" for="imp" style="color:var(--ink);font-size:17px">Wiederherstellen<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
     </div>
-    <p class="osm" style="text-align:center;margin-top:24px">Version 13</p>
+    <p class="osm" style="text-align:center;margin-top:24px">Version 14</p>
   </section>
 </main>
 
 <nav><div class="in" id="tabs"></div></nav>
 
 <script type="module">
-import {ACT, LEGACY, PLACES, plan, wxClass, iso, season, kw} from './shared.js';
+import {ACT, LEGACY, PLACES, plan, wxClass, score, iso, season, kw} from './shared.js';
 
 // ---- Symbole (Strichgrafik, 24×24) ----
 const I = {
@@ -819,13 +823,28 @@ $('acts').addEventListener('click', ev => {
   else { const p = todayPlan(d)[j], a = ACT[p.id]; S.log.push({id: uid(), date: k, slot, act: p.id, txt: p.place ? 'Ausflug: ' + p.place.n : '', min: a.m, pts: a.p}); const c = live && live.date === k ? wxClass(live.w) : null; toast('+' + a.p + ' Punkte' + ((a.k === 'b' || p.place) && (a.x || (c && c.hot)) ? ' · Jetzt ein Glas Wasser trinken' : '')); }
   save();
 });
-$('picks').addEventListener('click', ev => { const b = ev.target.closest('.pick'); if (!b) return; sel = b.dataset.k; $('f-pts').value = ACT[sel].p; renderPicks(); });
-$('f-date').value = iso(now()); $('f-pts').value = ACT[sel].p;
+// Punkte werden aus der Aktivität (bzw. der Beschreibung bei „Sonstiges“) und der Dauer berechnet
+function updateScore() {
+  const txt = $('f-txt').value.trim(), r = score(sel, $('f-min').value, txt), refA = ACT[r.ref];
+  $('f-txtl').firstChild.textContent = sel === 'sonst' ? 'Was hast du gemacht?' : 'Notiz (optional)';
+  $('f-txt').placeholder = sel === 'sonst' ? 'z. B. Schwimmen, Chorprobe, Kegeln' : 'z. B. mit Herbert';
+  const how = sel === 'sonst'
+    ? (r.ref === 'sonst' ? (txt ? 'Keine passende Aktivität erkannt' : 'Beschreibe kurz, was du gemacht hast') : 'Bewertet wie ' + refA.n)
+    : refA.n;
+  $('f-score').innerHTML = `<b>+${r.pts}</b><span>Punkte · ${esc(how)}<br>Maßstab: ${refA.p} Punkte für ${refA.m} Min.</span>`;
+  return r;
+}
+$('picks').addEventListener('click', ev => { const b = ev.target.closest('.pick'); if (!b) return; sel = b.dataset.k; $('f-min').value = ACT[sel].m; renderPicks(); updateScore(); });
+$('f-min').addEventListener('input', updateScore);
+$('f-txt').addEventListener('input', updateScore);
+$('f-date').value = iso(now()); $('f-min').value = ACT[sel].m; updateScore();
 $('f').onsubmit = ev => {
   ev.preventDefault();
-  const date = $('f-date').value || iso(now()), pts = Math.max(1, Math.min(50, +$('f-pts').value || 5));
-  S.log.push({id: uid(), date, act: sel, txt: $('f-txt').value.trim().slice(0, 80), min: ACT[sel].m, pts});
-  $('f-txt').value = ''; save(); toast('Eingetragen: +' + pts + ' Punkte');
+  const date = $('f-date').value || iso(now()), txt = $('f-txt').value.trim().slice(0, 80), r = updateScore();
+  if (sel === 'sonst' && !txt) { toast('Bitte kurz beschreiben, was du gemacht hast'); $('f-txt').focus(); return; }
+  // Bei „Sonstiges“ als erkannte Aktivität speichern, damit Statistik und Abzeichen richtig zählen
+  S.log.push({id: uid(), date, act: sel === 'sonst' ? r.ref : sel, txt, min: r.min, pts: r.pts});
+  $('f-txt').value = ''; $('f-min').value = ACT[sel].m; save(); updateScore(); toast('Eingetragen: +' + r.pts + ' Punkte');
 };
 $('recent').addEventListener('click', ev => { const b = ev.target.closest('.del'); if (b && confirm('Eintrag löschen?')) { S.log = S.log.filter(e => e.id !== b.dataset.id); save(); } });
 $('gform').onsubmit = ev => { ev.preventDefault(); S.goal = Math.max(80, Math.min(800, +$('goal').value || 250)); save(); toast('Monatsziel: ' + S.goal + ' Punkte'); };

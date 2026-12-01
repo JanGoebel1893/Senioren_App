@@ -115,3 +115,36 @@ export function plan(d, swap = [0, 0], wx = null) {
 }
 
 export const title = p => p.place ? p.place.n : ACT[p.id].n;
+
+// ---- Punkte für selbst eingetragene Aktivitäten ----
+// Freitext wird einer Standard-Aktivität zugeordnet; deren Punkte gelten als Maßstab.
+const MATCH = [
+  [/schwimm|aqua|wassergym|wandern|wanderung|bergtour|nordic/i, 'nordic'],
+  [/rad|fahrrad|e-?bike|velo/i, 'radtour'],
+  [/heimtrainer|ergometer|crosstrainer|laufband/i, 'rad_in'],
+  [/garten|rasen|holz|hecke|laub|schnee schipp|schnee räum|umgraben/i, 'garten'],
+  [/tanz|kegel|boule|boccia|golf|tischtennis|fitness|kraft|sport|turn|walking|joggen|laufen/i, 'spaz'],
+  [/spazier|hund|gassi|zu fuß|fußweg|runde/i, 'spaz'],
+  [/yoga|gymnastik|reha|physio|stretch|dehn|übung|qi ?gong|tai ?chi|sitzgym/i, 'gym'],
+  [/museum|ausstellung|konzert|theater|kino|vortrag|kurs|seminar|vhs|führung/i, 'vhs'],
+  [/chor|singen|musik|instrument|verein|stammtisch|treffen|feier|fest|kirche|gottesdienst|ehrenamt|besuch|nachbar|freund/i, 'besuch'],
+  [/koch|back|kuchen|marmelade|einmach/i, 'kochen'],
+  [/café|cafe|kaffee|essen gehen|restaurant/i, 'kaffee'],
+  [/telefon|anruf|angerufen|videoanruf|skype|whatsapp/i, 'enkel'],
+  [/lesen|gelesen|buch|zeitung|zeitschrift/i, 'lesen'],
+  [/rätsel|sudoku|schach|karten|skat|doppelkopf|spiel|puzzle/i, 'kopf'],
+  [/hörbuch/i, 'hoerbuch'], [/podcast|radio/i, 'podcast'],
+  [/foto|album|dias?\b/i, 'fotos'],
+  [/fernseh|tv|doku|film|mediathek/i, 'doku'],
+  [/youtube|video/i, 'youtube'],
+  [/ausflug|fahrt|tour/i, 'ausflug']
+];
+export const guessAct = text => (MATCH.find(([re]) => re.test(text || '')) || [, 'sonst'])[1];
+
+// Punkte = Punkte der Referenz-Aktivität, angepasst an die Dauer (halb bis doppelt so viel)
+export function score(id, minutes, text = '') {
+  const ref = id === 'sonst' ? guessAct(text) : id, a = ACT[ref];
+  const min = Math.max(5, Math.min(600, Math.round(+minutes || a.m)));
+  const factor = Math.max(0.5, Math.min(2, min / a.m));
+  return {ref, min, pts: Math.max(1, Math.round(a.p * factor))};
+}
