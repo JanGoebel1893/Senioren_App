@@ -89,7 +89,7 @@ export function wxClass(w) {
 // Zwei Vorschläge pro Tag: eine Bewegung und eine Freizeitidee; an einem Wochenendtag ein Ausflug.
 // swap: [n, m] = wie oft der Vorschlag 1 bzw. 2 weitergeschaltet wurde
 // wx: Ergebnis von wxClass für diesen Tag (oder null ohne Wetterdaten)
-export function plan(d, swap = [0, 0], wx = null) {
+export function plan(d, swap = [0, 0], wx = null, avoid = []) {
   const key = iso(d), r = rnd(Number(key.replace(/-/g, '')) * 31 + 7), wd = (d.getDay() + 6) % 7;
   const ok = a => {
     if (!wx) return true;
@@ -100,7 +100,9 @@ export function plan(d, swap = [0, 0], wx = null) {
   };
   const pick = (k, i) => {
     const all = Object.keys(ACT).filter(x => ACT[x].k === k && fits(ACT[x], d));
-    const pool = all.filter(x => ok(ACT[x])).length ? all.filter(x => ok(ACT[x])) : all;
+    const good = all.filter(x => ok(ACT[x]));
+    const liked = good.filter(x => !avoid.includes(x));   // was wiederholt nicht gefallen hat, seltener vorschlagen
+    const pool = liked.length ? liked : good.length ? good : all;
     const base = Math.floor(r() * pool.length); return pool[(base + swap[i]) % pool.length];
   };
   const wkR = rnd(kw(d) * 97 + d.getFullYear()), outDay = 5 + Math.floor(wkR() * 2);
@@ -148,3 +150,9 @@ export function score(id, minutes, text = '') {
   const factor = Math.max(0.5, Math.min(2, min / a.m));
   return {ref, min, pts: Math.max(1, Math.round(a.p * factor))};
 }
+
+// ---- Bewertung nach der Aktivität ----
+// Anstrengung passt die Punkte an: leicht weniger, anstrengend mehr.
+export const EFFORT = {1: {n: 'Leicht', f: 0.8, d: '−20 %'}, 2: {n: 'Mittel', f: 1, d: '±0'}, 3: {n: 'Anstrengend', f: 1.25, d: '+25 %'}};
+export const FUN = {3: 'Gut', 2: 'Geht so', 1: 'Nicht so'};
+export const withEffort = (base, eff) => Math.max(1, Math.round(base * (EFFORT[eff] ? EFFORT[eff].f : 1)));

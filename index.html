@@ -147,6 +147,21 @@ html.big body{zoom:1.22}
 .score{display:flex;align-items:center;gap:12px;background:var(--accent-tint);border-radius:12px;padding:12px 14px}
 .score b{font-size:26px;color:var(--accent);line-height:1}
 .score span{font-size:15px;color:#155c44}
+.sheet-bg{position:fixed;inset:0;z-index:20;background:rgba(22,24,29,.4);display:flex;align-items:flex-end;justify-content:center}
+.sheet-bg[hidden]{display:none}
+.sheet{background:var(--bg);width:100%;max-width:600px;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));display:grid;gap:16px;max-height:92vh;overflow:auto}
+.rate{display:grid;gap:8px}
+.rate .q{font-size:16px;font-weight:600;color:var(--ink)}
+.rate .q small{font-weight:400;color:var(--soft)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt{flex-direction:column;gap:4px;min-height:70px;padding:8px 4px;font-size:16px;line-height:1.15}
+.opt small{font-size:12px;font-weight:500;color:var(--soft)}
+.opt svg.i{width:26px;height:26px;color:var(--soft)}
+.opt[aria-pressed=true]{border:2px solid var(--accent);background:var(--accent-tint)}
+.opt[aria-pressed=true] svg.i{color:var(--accent)}
+.rated{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:15px}
+.rated svg.i{width:20px;height:20px;color:var(--accent)}
+.rated span{flex:1}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#16181d;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;font-weight:600;z-index:10;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 </style>
 </head>
@@ -180,6 +195,8 @@ html.big body{zoom:1.22}
           <label for="f-date">Datum<input id="f-date" type="date"></label>
           <label for="f-min">Dauer (Minuten)<input id="f-min" type="number" min="5" max="600" step="5" inputmode="numeric"></label>
         </div>
+        <div class="rate"><span class="q">Wie hat es dir gefallen? <small>(freiwillig)</small></span><div class="opts" id="f-fun"></div></div>
+        <div class="rate"><span class="q">Wie anstrengend war es?</span><div class="opts" id="f-eff"></div></div>
         <div class="score" id="f-score" aria-live="polite"></div>
         <button class="pri" type="submit">Eintragen</button>
       </div>
@@ -247,14 +264,15 @@ html.big body{zoom:1.22}
       <p class="soft">Deine Einträge sind nur auf diesem iPhone gespeichert.</p>
       <div class="two"><button id="exp">Sichern</button><label class="btn" for="imp" style="color:var(--ink);font-size:17px">Wiederherstellen<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
     </div>
-    <p class="osm" style="text-align:center;margin-top:24px">Version 14</p>
+    <p class="osm" style="text-align:center;margin-top:24px">Version 15</p>
   </section>
 </main>
 
 <nav><div class="in" id="tabs"></div></nav>
+<div id="sheet" class="sheet-bg" hidden></div>
 
 <script type="module">
-import {ACT, LEGACY, PLACES, plan, wxClass, score, iso, season, kw} from './shared.js';
+import {ACT, LEGACY, PLACES, plan, wxClass, score, EFFORT, FUN, withEffort, iso, season, kw} from './shared.js';
 
 // ---- Symbole (Strichgrafik, 24×24) ----
 const I = {
@@ -310,6 +328,9 @@ const I = {
   trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
   heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
   target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',
+  meh:'<circle cx="12" cy="12" r="10"/><path d="M8 15h8M9 9h.01M15 9h.01"/>',
+  frown:'<circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><path d="M9 9h.01M15 9h.01"/>',
   home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
   plus:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/>',
   chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
@@ -339,7 +360,13 @@ let S = {log: [], events: [], saved: [], goal: 250, swap: {}, wx: null};
 
 // Das Wetter wird beim ersten Laden des Tages festgehalten, damit sich die Vorschläge nicht ändern
 const dayWx = d => S.wx && S.wx.date === iso(d) && S.wx.plan ? wxClass(S.wx.w) : null;
-const todayPlan = d => plan(d, S.swap[iso(d)] || [0, 0], dayWx(d));
+// Aktivitäten, die (vor heute) öfter „Nicht so“ als „Gut“ bekommen haben – mindestens zweimal
+function disliked(d) {
+  const c = {}, t = iso(d);
+  S.log.forEach(e => { if (e.date < t && e.fun) c[e.act] = (c[e.act] || 0) + (e.fun === 1 ? 1 : e.fun === 3 ? -1 : 0); });
+  return Object.keys(c).filter(k => c[k] >= 2);
+}
+const todayPlan = d => plan(d, S.swap[iso(d)] || [0, 0], dayWx(d), disliked(d));
 const found = (date, slot) => S.log.find(e => e.date === date && e.slot === slot);
 const monthPts = () => { const mk = iso(now()).slice(0, 7); return S.log.filter(e => e.date.startsWith(mk)).reduce((a, e) => a + e.pts, 0); };
 
@@ -495,6 +522,7 @@ function renderToday() {
       <p class="desc">${esc(desc)}</p>
       ${!ok && actTip(a, p.place) ? `<div class="tip">${ic('drop')}<span>${esc(actTip(a, p.place))}</span></div>` : ''}
       <div class="btns"><button class="done" data-j="${j}" aria-pressed="${!!ok}">${ok ? ic('check') + 'Erledigt' : 'Als erledigt markieren'}</button>${ok ? '' : `<button class="swap" data-j="${j}" aria-label="Anderer Vorschlag">${ic('refresh')}</button>`}</div>
+      ${ok ? rateLine(ok) : ''}
     </div>`;
   }).join('');
   const extra = S.log.filter(e => e.date === k && !e.slot);
@@ -511,7 +539,7 @@ function renderPicks() {
 }
 function renderRecent() {
   const L = [...S.log].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8);
-  $('recent').innerHTML = L.length ? L.map(e => `<div class="row"><div class="tile ${info(e.act).k || 'o'}">${ic(info(e.act).i)}</div><div class="main">${esc(label(e))}<div class="soft">${fmtD(parse(e.date))}</div></div><span class="pts">+${e.pts}</span><button class="del" data-id="${esc(e.id)}" aria-label="Eintrag löschen">${ic('x')}</button></div>`).join('') : '<div class="row soft">Noch keine Einträge.</div>';
+  $('recent').innerHTML = L.length ? L.map(e => `<div class="row"><div class="tile ${info(e.act).k || 'o'}">${ic(info(e.act).i)}</div><div class="main">${esc(label(e))}<div class="soft">${fmtD(parse(e.date))}${e.fun ? ' · ' + FUN[e.fun] + ', ' + EFFORT[e.eff || 2].n.toLowerCase() : ''}</div></div><span class="pts">+${e.pts}</span>${e.fun ? '' : `<button class="ib" data-rate="${esc(e.id)}" aria-label="Bewerten">${ic('smile')}</button>`}<button class="del" data-id="${esc(e.id)}" aria-label="Eintrag löschen">${ic('x')}</button></div>`).join('') : '<div class="row soft">Noch keine Einträge.</div>';
 }
 
 // ---- Statistik ----
@@ -815,23 +843,85 @@ function render() { renderToday(); renderRecent(); renderStats(); renderBadges()
 
 // ---- Ereignisse ----
 $('acts').addEventListener('click', ev => {
-  const b = ev.target.closest('button'); if (!b) return;
+  const b = ev.target.closest('button'); if (!b || b.dataset.rate) return;
   const d = now(), k = iso(d), j = +b.dataset.j;
   if (b.classList.contains('swap')) { const s = S.swap[k] || [0, 0]; s[j]++; S.swap[k] = s; save(); return; }
   const slot = 's' + j, ex = found(k, slot);
   if (ex) S.log = S.log.filter(e => e !== ex);
-  else { const p = todayPlan(d)[j], a = ACT[p.id]; S.log.push({id: uid(), date: k, slot, act: p.id, txt: p.place ? 'Ausflug: ' + p.place.n : '', min: a.m, pts: a.p}); const c = live && live.date === k ? wxClass(live.w) : null; toast('+' + a.p + ' Punkte' + ((a.k === 'b' || p.place) && (a.x || (c && c.hot)) ? ' · Jetzt ein Glas Wasser trinken' : '')); }
+  else {
+    const p = todayPlan(d)[j], a = ACT[p.id], id = uid(), c = live && live.date === k ? wxClass(live.w) : null;
+    S.log.push({id, date: k, slot, act: p.id, txt: p.place ? 'Ausflug: ' + p.place.n : '', min: a.m, pts: a.p, base: a.p});
+    save();
+    openRate(id, (a.k === 'b' || p.place) && (a.x || (c && c.hot)) ? 'Jetzt ein Glas Wasser trinken' : '');
+    return;
+  }
   save();
 });
+// ---- Bewertung: Gefallen und Anstrengung ----
+const FUN_IC = {3: 'smile', 2: 'meh', 1: 'frown'};
+const optsFun = v => [3, 2, 1].map(f => `<button type="button" class="btn opt" data-fun="${f}" aria-pressed="${v === f}">${ic(FUN_IC[f])}${FUN[f]}</button>`).join('');
+const optsEff = v => [1, 2, 3].map(f => `<button type="button" class="btn opt" data-eff="${f}" aria-pressed="${v === f}"><span>${EFFORT[f].n}</span><small>${f === 2 ? 'Punkte wie immer' : EFFORT[f].d + ' Punkte'}</small></button>`).join('');
+let fFun = 0, fEff = 2;   // Auswahl im Formular „Eintragen“
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('#f-fun [data-fun], #f-eff [data-eff]'); if (!b) return;
+  if (b.dataset.fun) fFun = fFun === +b.dataset.fun ? 0 : +b.dataset.fun; else fEff = +b.dataset.eff;
+  updateScore();
+});
+function rateLine(e) {
+  return e.fun ? `<div class="rated">${ic(FUN_IC[e.fun])}<span>${FUN[e.fun]} · ${EFFORT[e.eff || 2].n}${e.base && e.pts !== e.base ? ' · ' + (e.pts > e.base ? '+' : '') + (e.pts - e.base) + ' Punkte' : ''}</span><button class="ghost" data-rate="${esc(e.id)}">Ändern</button></div>`
+    : `<button class="ghost" data-rate="${esc(e.id)}" style="justify-self:start">${ic('smile')}Wie war's? Bewerten</button>`;
+}
+let rateState = null;
+function openRate(id, hint = '') {
+  const e = S.log.find(x => x.id === id); if (!e) return;
+  rateState = {id, fun: e.fun || 0, eff: e.eff || 0, hint};
+  drawRate();
+  $('sheet').hidden = false; document.body.style.overflow = 'hidden';
+  setTimeout(() => $('sheet').querySelector('.opt')?.focus(), 50);
+}
+function drawRate() {
+  const e = S.log.find(x => x.id === rateState.id), base = e.base ?? e.pts, pts = withEffort(base, rateState.eff || 2);
+  $('sheet').innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rt">
+    <h3 id="rt">${esc(label(e))} – wie war's?</h3>
+    <div class="rate"><span class="q">Wie hat es dir gefallen?</span><div class="opts" id="r-fun">${optsFun(rateState.fun)}</div></div>
+    <div class="rate"><span class="q">Wie anstrengend war es?</span><div class="opts" id="r-eff">${optsEff(rateState.eff)}</div></div>
+    <div class="score"><b>+${pts}</b><span>Punkte${rateState.eff && rateState.eff !== 2 ? ' (' + EFFORT[rateState.eff].d + ')' : ''}${rateState.eff === 3 ? '<br>Gut gemacht! Denk an Pausen und trink etwas.' : ''}</span></div>
+    <div class="two"><button type="button" id="r-skip">Überspringen</button><button type="button" class="pri" id="r-save">Speichern</button></div>
+  </div>`;
+}
+function closeRate(saveIt) {
+  const st = rateState, e = S.log.find(x => x.id === st?.id);
+  $('sheet').hidden = true; $('sheet').innerHTML = ''; document.body.style.overflow = ''; rateState = null;
+  if (!e) return;
+  if (saveIt && (st.fun || st.eff)) {
+    e.base = e.base ?? e.pts; e.eff = st.eff || 2; if (st.fun) e.fun = st.fun;
+    e.pts = withEffort(e.base, e.eff);
+    save();
+  }
+  toast('+' + e.pts + ' Punkte' + (st.hint ? ' · ' + st.hint : ''));
+}
+$('sheet').addEventListener('click', ev => {
+  if (ev.target === $('sheet')) return closeRate(false);
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.fun) { rateState.fun = +b.dataset.fun; drawRate(); }
+  else if (b.dataset.eff) { rateState.eff = +b.dataset.eff; drawRate(); }
+  else if (b.id === 'r-save') closeRate(true);
+  else if (b.id === 'r-skip') closeRate(false);
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && rateState) closeRate(false); });
+document.addEventListener('click', ev => { const b = ev.target.closest('main [data-rate]'); if (b) openRate(b.dataset.rate); });
+
 // Punkte werden aus der Aktivität (bzw. der Beschreibung bei „Sonstiges“) und der Dauer berechnet
 function updateScore() {
   const txt = $('f-txt').value.trim(), r = score(sel, $('f-min').value, txt), refA = ACT[r.ref];
+  r.base = r.pts; r.pts = withEffort(r.base, fEff);
   $('f-txtl').firstChild.textContent = sel === 'sonst' ? 'Was hast du gemacht?' : 'Notiz (optional)';
   $('f-txt').placeholder = sel === 'sonst' ? 'z. B. Schwimmen, Chorprobe, Kegeln' : 'z. B. mit Herbert';
   const how = sel === 'sonst'
     ? (r.ref === 'sonst' ? (txt ? 'Keine passende Aktivität erkannt' : 'Beschreibe kurz, was du gemacht hast') : 'Bewertet wie ' + refA.n)
     : refA.n;
-  $('f-score').innerHTML = `<b>+${r.pts}</b><span>Punkte · ${esc(how)}<br>Maßstab: ${refA.p} Punkte für ${refA.m} Min.</span>`;
+  $('f-score').innerHTML = `<b>+${r.pts}</b><span>Punkte · ${esc(how)}<br>Maßstab: ${refA.p} Punkte für ${refA.m} Min.${fEff !== 2 ? ' · ' + EFFORT[fEff].n + ' ' + EFFORT[fEff].d : ''}</span>`;
+  $('f-fun').innerHTML = optsFun(fFun); $('f-eff').innerHTML = optsEff(fEff);
   return r;
 }
 $('picks').addEventListener('click', ev => { const b = ev.target.closest('.pick'); if (!b) return; sel = b.dataset.k; $('f-min').value = ACT[sel].m; renderPicks(); updateScore(); });
@@ -843,8 +933,8 @@ $('f').onsubmit = ev => {
   const date = $('f-date').value || iso(now()), txt = $('f-txt').value.trim().slice(0, 80), r = updateScore();
   if (sel === 'sonst' && !txt) { toast('Bitte kurz beschreiben, was du gemacht hast'); $('f-txt').focus(); return; }
   // Bei „Sonstiges“ als erkannte Aktivität speichern, damit Statistik und Abzeichen richtig zählen
-  S.log.push({id: uid(), date, act: sel === 'sonst' ? r.ref : sel, txt, min: r.min, pts: r.pts});
-  $('f-txt').value = ''; $('f-min').value = ACT[sel].m; save(); updateScore(); toast('Eingetragen: +' + r.pts + ' Punkte');
+  S.log.push({id: uid(), date, act: sel === 'sonst' ? r.ref : sel, txt, min: r.min, pts: r.pts, base: r.base, eff: fEff, ...(fFun ? {fun: fFun} : {})});
+  $('f-txt').value = ''; $('f-min').value = ACT[sel].m; fFun = 0; fEff = 2; save(); updateScore(); toast('Eingetragen: +' + r.pts + ' Punkte');
 };
 $('recent').addEventListener('click', ev => { const b = ev.target.closest('.del'); if (b && confirm('Eintrag löschen?')) { S.log = S.log.filter(e => e.id !== b.dataset.id); save(); } });
 $('gform').onsubmit = ev => { ev.preventDefault(); S.goal = Math.max(80, Math.min(800, +$('goal').value || 250)); save(); toast('Monatsziel: ' + S.goal + ' Punkte'); };
