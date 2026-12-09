@@ -1,138 +1,18 @@
 {
-"updated": "2026-12-08T15:42+01:00",
+"updated": "2026-12-09T18:03+01:00",
 "missing": [],
 "events": [
 {
-"t": "Keramik und Malerei in der Töpferei Frebershausen",
-"date": "2026-12-08",
+"t": "Weihnachtszauber im Nikolai-Vörtel",
+"date": "2026-12-09",
 "time": "10:00",
-"place": "Töpferei Frebershausen-Frebershausen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/keramik-und-malerei-in-der-toepferei-frebershausen/1796724000",
-"src": "Stadt Bad Wildungen",
-"end": "2026-12-22",
-"i": "cal"
-},
-{
-"t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
-"date": "2026-12-08",
-"time": "10:00",
-"place": "Wandelhalle Bad Wildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1796724000",
-"src": "Stadt Bad Wildungen",
-"end": "2026-12-27",
-"i": "landmark"
-},
-{
-"t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
-"date": "2026-12-08",
-"time": "10:00",
-"place": "Wandelhalle Bad Wildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1796724000",
-"src": "Stadt Bad Wildungen",
-"end": "2026-12-26",
-"i": "landmark"
-},
-{
-"t": "Bad Wildunger Eis-Zeit",
-"date": "2026-12-08",
-"time": "11:00",
-"place": "Parkplatz Brunnenallee 1",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1796727600",
-"src": "Stadt Bad Wildungen",
-"end": "2026-12-26",
-"i": "cal"
-},
-{
-"t": "Weihnachtsmarkt Korbach",
-"date": "2026-12-08",
-"time": "12:00",
 "place": "",
 "town": "Korbach",
 "km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtsmarkt-Korbach.php?object=tx,3889.4.1&ModID=11&FID=3889.170906.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtszauber-im-Nikolai-V%C3%B6rtel.php?object=tx,3889.4.1&ModID=11&FID=3889.174914.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2026-12-13",
+"end": "2026-12-18",
 "i": "tree"
-},
-{
-"t": "Ausstellung - Minirock und Motorroller",
-"date": "2026-12-08",
-"time": "14:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174039.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2027-02-06",
-"i": "landmark"
-},
-{
-"t": "Seniorenuniversität: „Stille Nacht, eilige Nacht – Mit der (Quanten-) Physik dem Weihnachtsmann hinterher",
-"date": "2026-12-08",
-"time": "15:00",
-"place": "Wandelhalle Bad Wildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/seniorenuniversitaet-stille-nacht-eilige-nacht/1796742000",
-"src": "Stadt Bad Wildungen",
-"end": "",
-"i": "tree"
-},
-{
-"t": "Kunstmarkt 2026",
-"date": "2026-12-08",
-"time": "16:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175254.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2026-12-30",
-"i": "star"
-},
-{
-"t": "Kunstmarkt 2027",
-"date": "2026-12-08",
-"time": "16:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2027.php?object=tx,3889.4.1&ModID=11&FID=3889.175292.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2026-12-30",
-"i": "star"
-},
-{
-"t": "Kino: Oh la la 2 – Neue Tests, neues Chaos",
-"date": "2026-12-08",
-"time": "19:30",
-"place": "Bürgerhaus Reinhardshausen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/kino-oh-la-la-2-neue-tests-neues-chaos/1796758200",
-"src": "Stadt Bad Wildungen",
-"end": "",
-"i": "tv"
-},
-{
-"t": "\"Es ist nur eine Phase, Hase\"",
-"date": "2026-12-08",
-"time": "20:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/-Es-ist-nur-eine-Phase-Hase-.php?object=tx,3889.4.1&ModID=11&FID=3889.173957.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "",
-"i": "cal"
 },
 {
 "t": "Kleiner Mittwochsmarkt",
@@ -147,16 +27,76 @@
 "i": "star"
 },
 {
-"t": "Weihnachtszauber im Nikolai-Vörtel",
+"t": "Keramik und Malerei in der Töpferei Frebershausen",
 "date": "2026-12-09",
 "time": "10:00",
+"place": "Töpferei Frebershausen-Frebershausen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/keramik-und-malerei-in-der-toepferei-frebershausen/1796810400",
+"src": "Stadt Bad Wildungen",
+"end": "2026-12-22",
+"i": "cal"
+},
+{
+"t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
+"date": "2026-12-09",
+"time": "10:00",
+"place": "Wandelhalle Bad Wildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1796810400",
+"src": "Stadt Bad Wildungen",
+"end": "2026-12-27",
+"i": "landmark"
+},
+{
+"t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
+"date": "2026-12-09",
+"time": "10:00",
+"place": "Wandelhalle Bad Wildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1796810400",
+"src": "Stadt Bad Wildungen",
+"end": "2026-12-27",
+"i": "landmark"
+},
+{
+"t": "Bad Wildunger Eis-Zeit",
+"date": "2026-12-09",
+"time": "11:00",
+"place": "Parkplatz Brunnenallee 1",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1796814000",
+"src": "Stadt Bad Wildungen",
+"end": "2026-12-27",
+"i": "cal"
+},
+{
+"t": "Weihnachtsmarkt Korbach",
+"date": "2026-12-09",
+"time": "12:00",
 "place": "",
 "town": "Korbach",
 "km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtszauber-im-Nikolai-V%C3%B6rtel.php?object=tx,3889.4.1&ModID=11&FID=3889.174914.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtsmarkt-Korbach.php?object=tx,3889.4.1&ModID=11&FID=3889.170907.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2026-12-18",
+"end": "2026-12-13",
 "i": "tree"
+},
+{
+"t": "Ausstellung - Minirock und Motorroller",
+"date": "2026-12-09",
+"time": "14:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174040.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2027-02-07",
+"i": "landmark"
 },
 {
 "t": "Monatstreffen Seniorenkreis Lelbach",
@@ -181,6 +121,30 @@
 "src": "Stadt Korbach",
 "end": "2027-01-27",
 "i": "cal"
+},
+{
+"t": "Kunstmarkt 2026",
+"date": "2026-12-09",
+"time": "16:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175255.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2026-12-30",
+"i": "star"
+},
+{
+"t": "Kunstmarkt 2027",
+"date": "2026-12-09",
+"time": "16:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2027.php?object=tx,3889.4.1&ModID=11&FID=3889.175293.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2026-12-30",
+"i": "star"
 },
 {
 "t": "Spieletreff auf dem \"Pauli\"",
@@ -335,7 +299,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1797069600",
 "src": "Stadt Bad Wildungen",
-"end": "2026-12-26",
+"end": "2026-12-28",
 "i": "landmark"
 },
 {
@@ -443,7 +407,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/kostuemfuehrung-eine-reise-in-die-vergangenheit-2/1797174000",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2026-12-27",
 "i": "footprints"
 },
 {
@@ -539,7 +503,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/bunkerfuehrung/1797604200",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2026-12-27",
 "i": "footprints"
 },
 {
@@ -598,6 +562,18 @@
 "town": "Korbach",
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtsmarkt-in-Helmscheid.php?object=tx,3889.4.1&ModID=11&FID=3889.174281.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "",
+"i": "tree"
+},
+{
+"t": "Ukrainisches Weihnachtsfest",
+"date": "2026-12-19",
+"time": "14:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ukrainisches-Weihnachtsfest.php?object=tx,3889.4.1&ModID=11&FID=3889.175404.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
 "end": "",
 "i": "tree"
@@ -899,7 +875,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Marina-Krasnitskaya.php?object=tx,3889.4.1&ModID=11&FID=3889.175206.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-02-06",
+"end": "2027-02-07",
 "i": "landmark"
 },
 {
