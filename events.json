@@ -1,174 +1,78 @@
 {
-"updated": "2026-12-09T18:03+01:00",
+"updated": "2026-12-10T19:36+01:00",
 "missing": [],
 "events": [
 {
 "t": "Weihnachtszauber im Nikolai-Vörtel",
-"date": "2026-12-09",
+"date": "2026-12-10",
 "time": "10:00",
 "place": "",
 "town": "Korbach",
 "km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtszauber-im-Nikolai-V%C3%B6rtel.php?object=tx,3889.4.1&ModID=11&FID=3889.174914.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtszauber-im-Nikolai-V%C3%B6rtel.php?object=tx,3889.4.1&ModID=11&FID=3889.174916.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
 "end": "2026-12-18",
 "i": "tree"
 },
 {
-"t": "Kleiner Mittwochsmarkt",
-"date": "2026-12-09",
-"time": "10:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kleiner-Mittwochsmarkt-.php?object=tx,3889.4.1&ModID=11&FID=3889.174259.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2027-01-13",
-"i": "star"
-},
-{
 "t": "Keramik und Malerei in der Töpferei Frebershausen",
-"date": "2026-12-09",
+"date": "2026-12-10",
 "time": "10:00",
 "place": "Töpferei Frebershausen-Frebershausen",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/keramik-und-malerei-in-der-toepferei-frebershausen/1796810400",
+"url": "https://www.bad-wildungen.de/events/keramik-und-malerei-in-der-toepferei-frebershausen/1796896800",
 "src": "Stadt Bad Wildungen",
 "end": "2026-12-22",
 "i": "cal"
 },
 {
 "t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
-"date": "2026-12-09",
+"date": "2026-12-10",
 "time": "10:00",
 "place": "Wandelhalle Bad Wildungen",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1796810400",
+"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1796896800",
 "src": "Stadt Bad Wildungen",
-"end": "2026-12-27",
+"end": "2026-12-29",
 "i": "landmark"
 },
 {
 "t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
-"date": "2026-12-09",
+"date": "2026-12-10",
 "time": "10:00",
 "place": "Wandelhalle Bad Wildungen",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1796810400",
+"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1796896800",
 "src": "Stadt Bad Wildungen",
-"end": "2026-12-27",
+"end": "2026-12-28",
 "i": "landmark"
 },
 {
 "t": "Bad Wildunger Eis-Zeit",
-"date": "2026-12-09",
+"date": "2026-12-10",
 "time": "11:00",
 "place": "Parkplatz Brunnenallee 1",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1796814000",
+"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1796900400",
 "src": "Stadt Bad Wildungen",
-"end": "2026-12-27",
+"end": "2026-12-28",
 "i": "cal"
 },
 {
 "t": "Weihnachtsmarkt Korbach",
-"date": "2026-12-09",
+"date": "2026-12-10",
 "time": "12:00",
 "place": "",
 "town": "Korbach",
 "km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtsmarkt-Korbach.php?object=tx,3889.4.1&ModID=11&FID=3889.170907.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtsmarkt-Korbach.php?object=tx,3889.4.1&ModID=11&FID=3889.170908.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
 "end": "2026-12-13",
 "i": "tree"
-},
-{
-"t": "Ausstellung - Minirock und Motorroller",
-"date": "2026-12-09",
-"time": "14:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174040.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2027-02-07",
-"i": "landmark"
-},
-{
-"t": "Monatstreffen Seniorenkreis Lelbach",
-"date": "2026-12-09",
-"time": "15:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Monatstreffen-Seniorenkreis-Lelbach.php?object=tx,3889.4.1&ModID=11&FID=3889.166397.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "",
-"i": "coffee"
-},
-{
-"t": "Offener Spieletreff für Alt und Jung",
-"date": "2026-12-09",
-"time": "15:30",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Offener-Spieletreff-f%C3%BCr-Alt-und-Jung.php?object=tx,3889.4.1&ModID=11&FID=3889.166375.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2027-01-27",
-"i": "cal"
-},
-{
-"t": "Kunstmarkt 2026",
-"date": "2026-12-09",
-"time": "16:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175255.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2026-12-30",
-"i": "star"
-},
-{
-"t": "Kunstmarkt 2027",
-"date": "2026-12-09",
-"time": "16:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2027.php?object=tx,3889.4.1&ModID=11&FID=3889.175293.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2026-12-30",
-"i": "star"
-},
-{
-"t": "Spieletreff auf dem \"Pauli\"",
-"date": "2026-12-09",
-"time": "17:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Spieletreff-auf-dem-Pauli-.php?object=tx,3889.4.1&ModID=11&FID=3889.165828.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2027-02-03",
-"i": "cal"
-},
-{
-"t": "Öffentliche Führungen durch die Sonderausstellung \"Korbach und die 60er Jahre\"",
-"date": "2026-12-09",
-"time": "18:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/%C3%96ffentliche-F%C3%BChrungen-durch-die-Sonderausstellung-Korbach-und-die-60er-Jahre-.php?object=tx,3889.4.1&ModID=11&FID=3889.174880.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2027-01-13",
-"i": "landmark"
 },
 {
 "t": "Bürgercafé",
@@ -183,6 +87,18 @@
 "i": "coffee"
 },
 {
+"t": "Ausstellung - Minirock und Motorroller",
+"date": "2026-12-10",
+"time": "14:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174041.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2027-02-07",
+"i": "landmark"
+},
+{
 "t": "Lieblings-Weihnachtsgarten 2026",
 "date": "2026-12-10",
 "time": "15:00",
@@ -193,6 +109,30 @@
 "src": "Stadt Bad Wildungen",
 "end": "2026-12-19",
 "i": "tree"
+},
+{
+"t": "Kunstmarkt 2027",
+"date": "2026-12-10",
+"time": "16:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2027.php?object=tx,3889.4.1&ModID=11&FID=3889.175294.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2026-12-30",
+"i": "star"
+},
+{
+"t": "Kunstmarkt 2026",
+"date": "2026-12-10",
+"time": "16:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175256.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2026-12-30",
+"i": "star"
 },
 {
 "t": "Musik in der Kirche",
@@ -300,6 +240,18 @@
 "url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1797069600",
 "src": "Stadt Bad Wildungen",
 "end": "2026-12-28",
+"i": "landmark"
+},
+{
+"t": "Öffentliche Führungen durch die Sonderausstellung \"Korbach und die 60er Jahre\"",
+"date": "2026-12-12",
+"time": "14:30",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/%C3%96ffentliche-F%C3%BChrungen-durch-die-Sonderausstellung-Korbach-und-die-60er-Jahre-.php?object=tx,3889.4.1&ModID=11&FID=3889.174881.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2027-01-13",
 "i": "landmark"
 },
 {
@@ -469,6 +421,30 @@
 "src": "Stadt Bad Wildungen",
 "end": "",
 "i": "coffee"
+},
+{
+"t": "Offener Spieletreff für Alt und Jung",
+"date": "2026-12-16",
+"time": "15:30",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Offener-Spieletreff-f%C3%BCr-Alt-und-Jung.php?object=tx,3889.4.1&ModID=11&FID=3889.166376.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2027-01-27",
+"i": "cal"
+},
+{
+"t": "Spieletreff auf dem \"Pauli\"",
+"date": "2026-12-16",
+"time": "17:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Spieletreff-auf-dem-Pauli-.php?object=tx,3889.4.1&ModID=11&FID=3889.165829.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2027-02-03",
+"i": "cal"
 },
 {
 "t": "Piano-Rock-Abend mit Ulf Gottschalk",
@@ -903,6 +879,18 @@
 "i": "tree"
 },
 {
+"t": "Kleiner Mittwochsmarkt",
+"date": "2027-01-13",
+"time": "10:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kleiner-Mittwochsmarkt-.php?object=tx,3889.4.1&ModID=11&FID=3889.174260.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "",
+"i": "star"
+},
+{
 "t": "Tannenbaumeinsammeln in Lengefeld",
 "date": "2027-01-16",
 "time": "10:00",
@@ -921,7 +909,7 @@
 "place": "",
 "town": "Korbach",
 "km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Sounds-of-Hollywood-Neujahrskonzert-des-Waldeckischen-Kammerorchesters.php?object=tx,3889.4.1&ModID=11&FID=3889.175277.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Sounds-of-Hollywood-Neujahrskonzert-des-Waldeckischen-Kammerorchesters.php?object=tx,3889.4.1&ModID=11&FID=3889.175409.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
 "end": "",
 "i": "mic"
@@ -1043,7 +1031,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Sonderf%C3%BChrung-am-Karnevalswochenende-Fachwerk-Kalkstein-F%C3%BChrungen-durch-die-Korbacher-Altstadt.php?object=tx,3889.4.1&ModID=11&FID=3889.174753.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "",
+"end": "2027-02-08",
 "i": "footprints"
 }
 ]
