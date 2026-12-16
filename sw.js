@@ -1,5 +1,5 @@
 // Offline-Betrieb. Nach Änderungen CACHE hochzählen.
-const CACHE = 'mittendrin-v16';
+const CACHE = 'mittendrin-v17';
 const FILES = ['./', 'index.html', 'shared.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -248,7 +248,17 @@ html.big body{zoom:1.22}
 
   <section id="v-mehr" hidden>
     <h1>Einstellungen</h1>
-    <h2 style="margin-top:0">Darstellung</h2>
+    <h2 style="margin-top:0">Übungsvideos</h2>
+    <div class="group" id="videos"></div>
+    <div class="card" style="margin-top:12px">
+      <form id="vf">
+        <label for="v-url">YouTube-Link hinzufügen<input id="v-url" type="url" inputmode="url" required placeholder="https://www.youtube.com/watch?v=…"></label>
+        <label for="v-t">Name (optional)<input id="v-t" maxlength="60" placeholder="z. B. Gymnastik im Sitzen"></label>
+        <button type="submit">Video speichern</button>
+        <p class="soft" style="font-size:14px">Tipp: In YouTube beim Video auf „Teilen“ und „Link kopieren“ tippen, dann hier einfügen. Die App schlägt die Videos dann abwechselnd vor.</p>
+      </form>
+    </div>
+    <h2>Darstellung</h2>
     <div class="group">
       <div class="row"><div class="main"><h3 style="font-size:17px">Große Schrift</h3><div class="soft">Alles wird größer angezeigt.</div></div>
         <button class="switch" id="bigfont" role="switch" aria-checked="false" aria-label="Große Schrift"><span></span></button></div>
@@ -264,7 +274,7 @@ html.big body{zoom:1.22}
       <p class="soft">Deine Einträge sind nur auf diesem iPhone gespeichert.</p>
       <div class="two"><button id="exp">Sichern</button><label class="btn" for="imp" style="color:var(--ink);font-size:17px">Wiederherstellen<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
     </div>
-    <p class="osm" style="text-align:center;margin-top:24px">Mittendrin · Version 16</p>
+    <p class="osm" style="text-align:center;margin-top:24px">Mittendrin · Version 17</p>
   </section>
 </main>
 
@@ -356,7 +366,7 @@ const label = e => e.txt || info(e.act).n;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
-let S = {log: [], events: [], saved: [], goal: 250, swap: {}, wx: null};
+let S = {log: [], events: [], saved: [], videos: [], goal: 250, swap: {}, wx: null};
 
 // Das Wetter wird beim ersten Laden des Tages festgehalten, damit sich die Vorschläge nicht ändern
 const dayWx = d => S.wx && S.wx.date === iso(d) && S.wx.plan ? wxClass(S.wx.w) : null;
@@ -520,6 +530,7 @@ function renderToday() {
     return `<div class="card act${ok ? ' ok' : ''}">
       <div class="head"><div class="tile ${a.k}">${ic(a.i)}</div><div class="main"><h3>${esc(name)}</h3><div class="cat">${esc(cat)}</div></div><span class="pts">+${a.p}</span></div>
       <p class="desc">${esc(desc)}</p>
+      ${p.id === 'ytgym' && !ok ? videoBtn(n) : ''}
       ${!ok && actTip(a, p.place) ? `<div class="tip">${ic('drop')}<span>${esc(actTip(a, p.place))}</span></div>` : ''}
       <div class="btns"><button class="done" data-j="${j}" aria-pressed="${!!ok}">${ok ? ic('check') + 'Erledigt' : 'Als erledigt markieren'}</button>${ok ? '' : `<button class="swap" data-j="${j}" aria-label="Anderer Vorschlag">${ic('refresh')}</button>`}</div>
       ${ok ? rateLine(ok) : ''}
@@ -727,6 +738,32 @@ document.getElementById('v-ausfluege').addEventListener('click', ev => {
   }
 });
 
+// ---- Übungsvideos (YouTube) ----
+function isYT(u) { try { const h = new URL(u).hostname.replace(/^www\.|^m\./, ''); return ['youtube.com', 'youtu.be', 'music.youtube.com'].includes(h); } catch (e) { return false; } }
+const YT_SEARCH = 'https://www.youtube.com/results?search_query=' + encodeURIComponent('Gymnastik für Senioren');
+// Jeden Tag ein anderes Lieblingsvideo; ohne gespeicherte Videos eine passende YouTube-Suche
+function todayVideo() {
+  if (!S.videos.length) return {url: YT_SEARCH, t: ''};
+  const n = Math.floor(parse(iso(now())).getTime() / 864e5);
+  return S.videos[n % S.videos.length];
+}
+function videoBtn() {
+  const v = todayVideo();
+  return `<a class="btn pri" href="${esc(v.url)}" target="_blank" rel="noopener" style="text-decoration:none">${ic('play')}${v.t ? esc(v.t) + ' öffnen' : 'Übungsvideo suchen'}</a>`;
+}
+function renderVideos() {
+  $('videos').innerHTML = S.videos.length ? S.videos.map(v => `<div class="row"><div class="tile b">${ic('play')}</div><div class="main"><a href="${esc(v.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><h3 style="font-size:17px">${esc(v.t || 'Übungsvideo')}</h3></a></div><button class="del" data-vid="${esc(v.id)}" aria-label="Video entfernen">${ic('x')}</button></div>`).join('')
+    : '<div class="row soft">Noch keine Videos gespeichert. Bis dahin öffnet die App eine YouTube-Suche nach „Gymnastik für Senioren“.</div>';
+}
+$('vf').onsubmit = ev => {
+  ev.preventDefault();
+  const url = $('v-url').value.trim();
+  if (!isYT(url)) { toast('Bitte einen YouTube-Link einfügen'); return; }
+  S.videos.push({id: uid(), url, t: $('v-t').value.trim().slice(0, 60) || 'Übungsvideo ' + (S.videos.length + 1)});
+  $('v-url').value = ''; $('v-t').value = ''; save(); toast('Video gespeichert');
+};
+$('videos').addEventListener('click', ev => { const b = ev.target.closest('[data-vid]'); if (b && confirm('Video entfernen?')) { S.videos = S.videos.filter(v => v.id !== b.dataset.vid); save(); } });
+
 // ---- Große Schrift ----
 const setBig = on => { document.documentElement.classList.toggle('big', on); $('bigfont').setAttribute('aria-checked', on); localStorage.setItem('big-font', on ? '1' : ''); };
 setBig(localStorage.getItem('big-font') === '1');
@@ -839,7 +876,7 @@ document.addEventListener('click', ev => {
   save();
 });
 
-function render() { renderToday(); renderRecent(); renderStats(); renderBadges(); renderPlaces(); renderSaved(); renderEvents(); renderNearby(); }
+function render() { renderVideos(); renderToday(); renderRecent(); renderStats(); renderBadges(); renderPlaces(); renderSaved(); renderEvents(); renderNearby(); }
 
 // ---- Ereignisse ----
 $('acts').addEventListener('click', ev => {
@@ -958,6 +995,7 @@ $('imp').onchange = async ev => {
 const clean = o => ({
   log: Array.isArray(o.log) ? o.log.filter(e => e && typeof e.date === 'string' && /^\d{4}-\d\d-\d\d$/.test(e.date)).map(e => ({...e, pts: +e.pts || 0, min: +e.min || 0})) : [],
   events: Array.isArray(o.events) ? o.events.filter(e => e && /^\d{4}-\d\d-\d\d$/.test(e.date)) : [],
+  videos: Array.isArray(o.videos) ? o.videos.filter(v => v && typeof v.url === 'string' && isYT(v.url)) : [],
   saved: Array.isArray(o.saved) ? o.saved.filter(x => x && typeof x.n === 'string' && isFinite(x.lat) && isFinite(x.lon)) : [],
   wx: o.wx && typeof o.wx === 'object' && o.wx.w ? o.wx : null,
   goal: +o.goal || 250, swap: o.swap && typeof o.swap === 'object' ? o.swap : {}

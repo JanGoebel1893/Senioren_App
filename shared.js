@@ -11,6 +11,7 @@ export const ACT = {
   spaz:    {n: 'Spaziergang',        i: 'footprints', d: 'Eine halbe Stunde durchs Dorf oder am See.',            m: 30, p: 10, s: 'wfsh', k: 'b', o: 1},
   wspaz:   {n: 'Winterspaziergang',  i: 'snowflake',  d: 'Warm anziehen, kurze Runde bei Tageslicht.',            m: 30, p: 10, s: 'w',    k: 'b', o: 1},
   garten:  {n: 'Gartenarbeit',       i: 'sprout',     d: 'Beete pflegen, nicht zu schwer heben.',                 m: 45, p: 10, s: 'fsh',  k: 'b', o: 1, x: 1},
+  ytgym:   {n: 'Übungen mit YouTube', i: 'play',       d: 'Bei einem Übungsvideo mitmachen, z. B. Gymnastik im Sitzen.', m: 20, p: 10, s: 'wfsh', k: 'b'},
   gym:     {n: 'Gymnastik',          i: 'activity',   d: '15 Minuten für Gleichgewicht und Beweglichkeit.',       m: 15, p: 8,  s: 'wfsh', k: 'b'},
   weihn:   {n: 'Weihnachtsmarkt',    i: 'tree',       d: 'Über einen Weihnachtsmarkt bummeln, z. B. in Korbach.', m: 120, p: 8, s: 'x',    k: 'f', o: 1},
   kochen:  {n: 'Kochen',             i: 'pot',        d: 'Nimm dir Zeit und koch etwas Leckeres.',                m: 60, p: 6,  s: 'wfsh', k: 'f'},
@@ -71,7 +72,13 @@ export const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pa
 export const season = d => { const m = d.getMonth(); return m < 2 || m === 11 ? 'w' : m < 5 ? 'f' : m < 8 ? 's' : 'h'; };
 const fits = (a, d) => a.s.includes(season(d)) || (a.s === 'x' && d.getMonth() === 11 && d.getDate() < 24);
 export const kw = d => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7)); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - y) / 864e5 + 1) / 7); };
-const rnd = seed => { let s = seed % 2147483647 || 7; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+// Zufallszahlen pro Tag (immer gleich für dasselbe Datum). Der Startwert wird erst gut durchmischt,
+// sonst liefern aufeinanderfolgende Tage fast dieselben Vorschläge.
+const rnd = seed => {
+  let a = (seed ^ 0x2545F491) >>> 0;
+  a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); a = (a ^ (a >>> 16)) >>> 0;
+  return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+};
 
 // Wetter einordnen. w: {code, tmax, tmin, rain (Regenwahrscheinlichkeit %), wind (km/h), uv}
 const WET = c => (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95;
@@ -127,6 +134,7 @@ const MATCH = [
   [/garten|rasen|holz|hecke|laub|schnee schipp|schnee räum|umgraben/i, 'garten'],
   [/tanz|kegel|boule|boccia|golf|tischtennis|fitness|kraft|sport|turn|walking|joggen|laufen/i, 'spaz'],
   [/spazier|hund|gassi|zu fuß|fußweg|runde/i, 'spaz'],
+  [/(übung|gymnastik|yoga|sport|training|fitness|workout).*(youtube|video)|(youtube|video).*(übung|gymnastik|yoga|sport|training|fitness|workout|mitgemacht)/i, 'ytgym'],
   [/yoga|gymnastik|reha|physio|stretch|dehn|übung|qi ?gong|tai ?chi|sitzgym/i, 'gym'],
   [/museum|ausstellung|konzert|theater|kino|vortrag|kurs|seminar|vhs|führung/i, 'vhs'],
   [/chor|singen|musik|instrument|verein|stammtisch|treffen|feier|fest|kirche|gottesdienst|ehrenamt|besuch|nachbar|freund/i, 'besuch'],
