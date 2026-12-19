@@ -1,177 +1,7 @@
 {
-"updated": "2026-12-18T10:57+01:00",
-"missing": [
-"Vöhl"
-],
+"updated": "2026-12-19T10:27+01:00",
+"missing": [],
 "events": [
-{
-"t": "Führung durch Schloss Friedrichstein",
-"date": "2026-12-18",
-"time": "10:00",
-"place": "Schloss Friedrichstein, Altwildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/fuehrung-durch-schloss-friedrichstein-4/1797588000",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-03",
-"i": "footprints"
-},
-{
-"t": "Keramik und Malerei in der Töpferei Frebershausen",
-"date": "2026-12-18",
-"time": "10:00",
-"place": "Töpferei Frebershausen-Frebershausen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/keramik-und-malerei-in-der-toepferei-frebershausen/1797588000",
-"src": "Stadt Bad Wildungen",
-"end": "2026-12-22",
-"i": "cal"
-},
-{
-"t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
-"date": "2026-12-18",
-"time": "10:00",
-"place": "Wandelhalle Bad Wildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1797588000",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-08",
-"i": "landmark"
-},
-{
-"t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
-"date": "2026-12-18",
-"time": "10:00",
-"place": "Wandelhalle Bad Wildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1797588000",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-08",
-"i": "landmark"
-},
-{
-"t": "Kunstausstellung: „Augen auf",
-"date": "2026-12-18",
-"time": "10:00",
-"place": "Göbel´s Hotel Quellenhof",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1797588000",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-07",
-"i": "landmark"
-},
-{
-"t": "Bad Wildunger Eis-Zeit",
-"date": "2026-12-18",
-"time": "11:00",
-"place": "Parkplatz Brunnenallee 1",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1797591600",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-07",
-"i": "cal"
-},
-{
-"t": "Weihnachtsmarkt",
-"date": "2026-12-18",
-"time": "12:00",
-"place": "Parkplatz Edeka Markt Rommel",
-"town": "Vöhl",
-"km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1185:weihnachtsmarkt",
-"src": "Gemeinde Vöhl",
-"end": "",
-"i": "tree"
-},
-{
-"t": "Ausstellung - Minirock und Motorroller",
-"date": "2026-12-18",
-"time": "14:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174048.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2027-02-16",
-"i": "landmark"
-},
-{
-"t": "Bunkerführung",
-"date": "2026-12-18",
-"time": "14:30",
-"place": "Vorplatz Touristinformation, Brunnenallee 1",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/bunkerfuehrung/1797604200",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-03",
-"i": "footprints"
-},
-{
-"t": "Weihnachtszauber im Nikolai-Vörtel",
-"date": "2026-12-18",
-"time": "15:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtszauber-im-Nikolai-V%C3%B6rtel.php?object=tx,3889.4.1&ModID=11&FID=3889.174925.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "",
-"i": "tree"
-},
-{
-"t": "Lieblings-Weihnachtsgarten 2026",
-"date": "2026-12-18",
-"time": "15:00",
-"place": "Lieblingsgarten, Brunnenstr. 46",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/lieblings-weihnachtsgarten-2026/1797606000",
-"src": "Stadt Bad Wildungen",
-"end": "2026-12-19",
-"i": "tree"
-},
-{
-"t": "Kunstmarkt 2026",
-"date": "2026-12-18",
-"time": "16:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175301.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2026-12-30",
-"i": "star"
-},
-{
-"t": "Abendkonzert: Es weihnachtet sehr",
-"date": "2026-12-18",
-"time": "19:30",
-"place": "Lukaskirche Reinhardshausen, Reinhardshausen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/abendkonzert-es-weihnachtet-sehr-2/1797622200",
-"src": "Stadt Bad Wildungen",
-"end": "",
-"i": "tree"
-},
-{
-"t": "Nachtwächterführung",
-"date": "2026-12-18",
-"time": "19:30",
-"place": "Marktplatzbrunnen vor dem Rathaus",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/nachtwaechterfuehrung/1797622200",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-01",
-"i": "footprints"
-},
 {
 "t": "Kleiner Bad Wildunger Wochenmarkt",
 "date": "2026-12-19",
@@ -181,8 +11,68 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/bad-wildunger-landmarkt/1797670800",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-02",
+"end": "2027-01-09",
 "i": "star"
+},
+{
+"t": "Führung durch Schloss Friedrichstein",
+"date": "2026-12-19",
+"time": "10:00",
+"place": "Schloss Friedrichstein, Altwildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/fuehrung-durch-schloss-friedrichstein-4/1797674400",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-09",
+"i": "footprints"
+},
+{
+"t": "Keramik und Malerei in der Töpferei Frebershausen",
+"date": "2026-12-19",
+"time": "10:00",
+"place": "Töpferei Frebershausen-Frebershausen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/keramik-und-malerei-in-der-toepferei-frebershausen/1797674400",
+"src": "Stadt Bad Wildungen",
+"end": "2026-12-22",
+"i": "cal"
+},
+{
+"t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
+"date": "2026-12-19",
+"time": "10:00",
+"place": "Wandelhalle Bad Wildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1797674400",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-08",
+"i": "landmark"
+},
+{
+"t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
+"date": "2026-12-19",
+"time": "10:00",
+"place": "Wandelhalle Bad Wildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1797674400",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-08",
+"i": "landmark"
+},
+{
+"t": "Kunstausstellung: „Augen auf",
+"date": "2026-12-19",
+"time": "10:00",
+"place": "Göbel´s Hotel Quellenhof",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1797674400",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-08",
+"i": "landmark"
 },
 {
 "t": "Stadtführung mit kleinen nordhessischen Köstlichkeiten in Reinhardshausen",
@@ -195,6 +85,42 @@
 "src": "Stadt Bad Wildungen",
 "end": "",
 "i": "footprints"
+},
+{
+"t": "Ausstellung - Minirock und Motorroller",
+"date": "2026-12-19",
+"time": "11:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174049.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2027-02-17",
+"i": "landmark"
+},
+{
+"t": "Bad Wildunger Eis-Zeit",
+"date": "2026-12-19",
+"time": "11:00",
+"place": "Parkplatz Brunnenallee 1",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1797678000",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-08",
+"i": "cal"
+},
+{
+"t": "Lieblings-Weihnachtsgarten 2026",
+"date": "2026-12-19",
+"time": "12:00",
+"place": "Lieblingsgarten, Brunnenstr. 46",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/lieblings-weihnachtsgarten-2026/1797681600",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "tree"
 },
 {
 "t": "Ukrainisches Weihnachtsfest",
@@ -233,6 +159,18 @@
 "i": "footprints"
 },
 {
+"t": "Kunstmarkt 2026",
+"date": "2026-12-19",
+"time": "15:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175302.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2026-12-30",
+"i": "star"
+},
+{
 "t": "KellerWaldKids: Weihnachtsfeier mit Lagerfeuer und Plätzchen backen",
 "date": "2026-12-19",
 "time": "15:30",
@@ -265,7 +203,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/handball-vipers-game-day/1797706800",
 "src": "Stadt Bad Wildungen",
-"end": "2026-12-19",
+"end": "",
 "i": "users"
 },
 {
@@ -293,18 +231,6 @@
 "i": "cal"
 },
 {
-"t": "Altstadtführung",
-"date": "2026-12-20",
-"time": "14:30",
-"place": "Vorplatz Touristinformation, Brunnenallee 1",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/altstadtfuehrung/1797777000",
-"src": "Stadt Bad Wildungen",
-"end": "2026-12-24",
-"i": "footprints"
-},
-{
 "t": "Tanztee",
 "date": "2026-12-20",
 "time": "14:30",
@@ -315,6 +241,18 @@
 "src": "Stadt Bad Wildungen",
 "end": "",
 "i": "users"
+},
+{
+"t": "Altstadtführung",
+"date": "2026-12-20",
+"time": "14:30",
+"place": "Vorplatz Touristinformation, Brunnenallee 1",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/altstadtfuehrung/1797777000",
+"src": "Stadt Bad Wildungen",
+"end": "2026-12-24",
+"i": "footprints"
 },
 {
 "t": "Weihnachtskino",
@@ -363,6 +301,18 @@
 "src": "Stadt Korbach",
 "end": "",
 "i": "mic"
+},
+{
+"t": "Nachtwächterführung",
+"date": "2026-12-23",
+"time": "19:30",
+"place": "Marktplatzbrunnen vor dem Rathaus",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/nachtwaechterfuehrung/1798054200",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-08",
+"i": "footprints"
 },
 {
 "t": "Kurrendeblasen des Posaunenchors Meineringhausen",
@@ -433,7 +383,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/kunst-und-genuss-im-schloss-friedrichstein/1798279200",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2026-12-26",
 "i": "cal"
 },
 {
@@ -445,7 +395,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/die-schoensten-saiten-klaenge-zur-weihnachtszeit/1798295400",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2026-12-26",
 "i": "tree"
 },
 {
@@ -459,6 +409,18 @@
 "src": "Stadt Korbach",
 "end": "",
 "i": "tree"
+},
+{
+"t": "Bunkerführung",
+"date": "2026-12-27",
+"time": "14:30",
+"place": "Vorplatz Touristinformation, Brunnenallee 1",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/bunkerfuehrung/1798381800",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-03",
+"i": "footprints"
 },
 {
 "t": "Kostümführung: Eine Reise in die Vergangenheit",
@@ -625,7 +587,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Spieletreff-auf-dem-Pauli-.php?object=tx,3889.4.1&ModID=11&FID=3889.174927.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-02-10",
+"end": "2027-02-17",
 "i": "cal"
 },
 {
@@ -649,7 +611,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Marina-Krasnitskaya.php?object=tx,3889.4.1&ModID=11&FID=3889.175206.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-02-16",
+"end": "2027-02-17",
 "i": "landmark"
 },
 {
@@ -709,7 +671,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/%C3%96ffentliche-F%C3%BChrungen-durch-die-Sonderausstellung-Korbach-und-die-60er-Jahre-.php?object=tx,3889.4.1&ModID=11&FID=3889.174882.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-02-13",
+"end": "2027-02-17",
 "i": "landmark"
 },
 {
@@ -817,7 +779,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Offener-Spieletreff-f%C3%BCr-Alt-und-Jung.php?object=tx,3889.4.1&ModID=11&FID=3889.174646.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-02-10",
+"end": "2027-02-17",
 "i": "cal"
 },
 {
@@ -1229,6 +1191,54 @@
 "i": "cal"
 },
 {
+"t": "Winterwanderung Freizeitsportgruppe Dorfitter",
+"date": "2027-02-07",
+"time": "11:00",
+"place": "",
+"town": "Vöhl",
+"km": 7,
+"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1355:winterwanderung-der-freizeitsportgruppe-dorfitter",
+"src": "Gemeinde Vöhl",
+"end": "",
+"i": "footprints"
+},
+{
+"t": "Seniorennachmittag",
+"date": "2027-02-11",
+"time": "14:30",
+"place": "DGH Dorfitter",
+"town": "Dorfitter",
+"km": 7,
+"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1356:seniorennachmittag",
+"src": "Gemeinde Vöhl",
+"end": "",
+"i": "coffee"
+},
+{
+"t": "JHV Waldinteressenten Dorfitter",
+"date": "2027-02-12",
+"time": "19:30",
+"place": "DGH Dorfitter",
+"town": "Dorfitter",
+"km": 7,
+"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1357:jhv-waldinteressenten-dorfitter",
+"src": "Gemeinde Vöhl",
+"end": "",
+"i": "cal"
+},
+{
+"t": "Tag der sauberen Landschaft",
+"date": "2027-02-13",
+"time": "10:00",
+"place": "",
+"town": "Vöhl",
+"km": 7,
+"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1359:tag-der-sauberen-landschaft",
+"src": "Gemeinde Vöhl",
+"end": "",
+"i": "cal"
+},
+{
 "t": "Winterschießen SSV 1377 Korbach e. V.",
 "date": "2027-02-13",
 "time": "14:00",
@@ -1253,6 +1263,30 @@
 "i": "book"
 },
 {
+"t": "JHV Schützenverein Schmittlotheim",
+"date": "2027-02-13",
+"time": "19:00",
+"place": "Landgasthaus Elsebach",
+"town": "Schmittlotheim",
+"km": 7,
+"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1360:jhv-schuetzenverein-schmittlotheim",
+"src": "Gemeinde Vöhl",
+"end": "",
+"i": "cal"
+},
+{
+"t": "JHV Gemischter Chor Obernburg",
+"date": "2027-02-13",
+"time": "20:00",
+"place": "DGH Obernburg",
+"town": "Obernburg",
+"km": 7,
+"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1358:jhv-gemischter-chor-obernburg",
+"src": "Gemeinde Vöhl",
+"end": "",
+"i": "mic"
+},
+{
 "t": "18. Lelbacher Eiermarkt",
 "date": "2027-02-14",
 "time": "10:30",
@@ -1263,6 +1297,18 @@
 "src": "Stadt Korbach",
 "end": "",
 "i": "star"
+},
+{
+"t": "15 Jahre Chorifeen",
+"date": "2027-02-14",
+"time": "",
+"place": "Henkelhalle",
+"town": "Vöhl",
+"km": 7,
+"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1361:15-jahre-chorifeen",
+"src": "Gemeinde Vöhl",
+"end": "",
+"i": "mic"
 }
 ]
 }
