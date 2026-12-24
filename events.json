@@ -1,92 +1,42 @@
 {
-"updated": "2026-12-23T11:35+01:00",
-"missing": [
-"Vöhl"
-],
+"updated": "2026-12-24T11:43+01:00",
+"missing": [],
 "events": [
 {
 "t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
-"date": "2026-12-23",
+"date": "2026-12-24",
 "time": "10:00",
 "place": "Wandelhalle Bad Wildungen",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798020000",
+"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798106400",
 "src": "Stadt Bad Wildungen",
 "end": "2027-01-16",
 "i": "landmark"
 },
 {
 "t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
-"date": "2026-12-23",
+"date": "2026-12-24",
 "time": "10:00",
 "place": "Wandelhalle Bad Wildungen",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798020000",
+"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798106400",
 "src": "Stadt Bad Wildungen",
 "end": "2027-01-16",
 "i": "landmark"
 },
 {
 "t": "Kunstausstellung: „Augen auf",
-"date": "2026-12-23",
+"date": "2026-12-24",
 "time": "10:00",
 "place": "Göbel´s Hotel Quellenhof",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798020000",
+"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798106400",
 "src": "Stadt Bad Wildungen",
 "end": "2027-01-16",
 "i": "landmark"
-},
-{
-"t": "Bad Wildunger Eis-Zeit",
-"date": "2026-12-23",
-"time": "11:00",
-"place": "Parkplatz Brunnenallee 1",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1798023600",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-10",
-"i": "cal"
-},
-{
-"t": "Ausstellung - Minirock und Motorroller",
-"date": "2026-12-23",
-"time": "14:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174052.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2027-02-21",
-"i": "landmark"
-},
-{
-"t": "Kunstmarkt 2026",
-"date": "2026-12-23",
-"time": "16:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175305.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2026-12-30",
-"i": "star"
-},
-{
-"t": "Nachtwächterführung",
-"date": "2026-12-23",
-"time": "19:30",
-"place": "Marktplatzbrunnen vor dem Rathaus",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/nachtwaechterfuehrung/1798054200",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-15",
-"i": "footprints"
 },
 {
 "t": "Altstadtführung",
@@ -123,6 +73,18 @@
 "src": "Stadt Korbach",
 "end": "",
 "i": "cal"
+},
+{
+"t": "Kunstmarkt 2026",
+"date": "2026-12-24",
+"time": "16:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175306.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2026-12-30",
+"i": "star"
 },
 {
 "t": "Christkindwiegen",
@@ -169,7 +131,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/fuehrung-durch-schloss-friedrichstein-4/1798279200",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-16",
+"end": "2027-01-17",
 "i": "footprints"
 },
 {
@@ -182,6 +144,30 @@
 "url": "https://www.bad-wildungen.de/events/kunst-und-genuss-im-schloss-friedrichstein/1798279200",
 "src": "Stadt Bad Wildungen",
 "end": "",
+"i": "cal"
+},
+{
+"t": "Ausstellung - Minirock und Motorroller",
+"date": "2026-12-26",
+"time": "11:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174053.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2027-02-21",
+"i": "landmark"
+},
+{
+"t": "Bad Wildunger Eis-Zeit",
+"date": "2026-12-26",
+"time": "13:00",
+"place": "Parkplatz Brunnenallee 1",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1798290000",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-10",
 "i": "cal"
 },
 {
@@ -241,7 +227,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Reparatur-Caf%C3%A9-Korbach.php?object=tx,3889.4.1&ModID=11&FID=3889.172718.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-01-25",
+"end": "2027-02-22",
 "i": "coffee"
 },
 {
@@ -277,7 +263,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/stadtfuehrung-mit-der-altstadthexe-oder-dem-kraeuterweiblein-2/1798727400",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-09",
+"end": "2027-01-16",
 "i": "footprints"
 },
 {
@@ -361,8 +347,20 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/musikalischer-jahresbeginn/1798813800",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-01",
+"end": "",
 "i": "mic"
+},
+{
+"t": "Nachtwächterführung",
+"date": "2027-01-01",
+"time": "19:30",
+"place": "Marktplatzbrunnen vor dem Rathaus",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/nachtwaechterfuehrung/1798831800",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-15",
+"i": "footprints"
 },
 {
 "t": "Kleiner Bad Wildunger Wochenmarkt",
@@ -449,18 +447,6 @@
 "i": "cal"
 },
 {
-"t": "Weihnachtsbaumsammlung in Nieder-Schleidern",
-"date": "2027-01-09",
-"time": "10:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtsbaumsammlung-in-Nieder-Schleidern.php?object=tx,3889.4.1&ModID=11&FID=3889.174854.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "",
-"i": "tree"
-},
-{
 "t": "Einsammeln der Weihnachtsbäume in Lelbach",
 "date": "2027-01-09",
 "time": "10:00",
@@ -468,6 +454,18 @@
 "town": "Korbach",
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Einsammeln-der-Weihnachtsb%C3%A4ume-in-Lelbach.php?object=tx,3889.4.1&ModID=11&FID=3889.175480.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "",
+"i": "tree"
+},
+{
+"t": "Weihnachtsbaumsammlung in Nieder-Schleidern",
+"date": "2027-01-09",
+"time": "10:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtsbaumsammlung-in-Nieder-Schleidern.php?object=tx,3889.4.1&ModID=11&FID=3889.174854.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
 "end": "",
 "i": "tree"
@@ -689,6 +687,18 @@
 "i": "footprints"
 },
 {
+"t": "KellerWaldKids: Neujahrsspaziergang im Feuerschein",
+"date": "2027-01-16",
+"time": "17:00",
+"place": "Grillhütte Hundsdorf, Zum Obersten Wäldchen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/kellerwaldkids-neujahrsspaziergang-im-feuerschein/1800118800",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "footprints"
+},
+{
 "t": "JHV Feuerwehr Schmittlotheim",
 "date": "2027-01-16",
 "time": "19:30",
@@ -711,6 +721,18 @@
 "src": "Stadt Korbach",
 "end": "",
 "i": "mic"
+},
+{
+"t": "ThalentBude – die Bad Wildunger Kleinkunstbühne",
+"date": "2027-01-16",
+"time": "19:30",
+"place": "Theater im Kurpark Bad Wildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/thalentbude-die-bad-wildunger-kleinkunstbuehne/1800127800",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "cal"
 },
 {
 "t": "JHV Feuerwehr Kirchlotheim",
@@ -1190,6 +1212,66 @@
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Internationale-Klaviertage.php?object=tx,3889.4.1&ModID=11&FID=3889.174861.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
 "end": "2027-02-21",
+"i": "cal"
+},
+{
+"t": "JHV Feuerwehr Dorfitter",
+"date": "2027-02-19",
+"time": "20:00",
+"place": "DGH Dorfitter",
+"town": "Dorfitter",
+"km": 7,
+"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1362:jhv-feuerwehr-dorfitter",
+"src": "Gemeinde Vöhl",
+"end": "",
+"i": "cal"
+},
+{
+"t": "JHV Männergesangsverein Herzhausen",
+"date": "2027-02-20",
+"time": "19:00",
+"place": "Gasthaus Kellerwald",
+"town": "Herzhausen",
+"km": 7,
+"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1363:jhv-maennergesangsverein-herzhausen",
+"src": "Gemeinde Vöhl",
+"end": "",
+"i": "cal"
+},
+{
+"t": "JHV Feuerwehr Obernburg",
+"date": "2027-02-20",
+"time": "20:00",
+"place": "DGH Obernburg",
+"town": "Obernburg",
+"km": 7,
+"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1365:jhv-feuerwehr-obernburg",
+"src": "Gemeinde Vöhl",
+"end": "",
+"i": "cal"
+},
+{
+"t": "JHV Adrana Voices Ederbringhausen",
+"date": "2027-02-21",
+"time": "10:00",
+"place": "Orketalhalle Ederbringhausen",
+"town": "Ederbringhausen",
+"km": 7,
+"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1367:jhv-adrana-voices-ederbringhausen",
+"src": "Gemeinde Vöhl",
+"end": "",
+"i": "cal"
+},
+{
+"t": "Skat- und Knobelturnier",
+"date": "2027-02-21",
+"time": "13:00",
+"place": "Sportplatz Dorfitter",
+"town": "Vöhl",
+"km": 7,
+"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1366:skat-und-knobelturnier",
+"src": "Gemeinde Vöhl",
+"end": "",
 "i": "cal"
 }
 ]
