@@ -1,114 +1,56 @@
 {
-"updated": "2026-12-24T11:43+01:00",
-"missing": [],
+"updated": "2026-12-25T11:56+01:00",
+"missing": [
+"Vöhl"
+],
 "events": [
 {
+"t": "Christkindwiegen",
+"date": "2026-12-25",
+"time": "07:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Christkindwiegen.php?object=tx,3889.4.1&ModID=11&FID=3889.169324.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "",
+"i": "tree"
+},
+{
 "t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
-"date": "2026-12-24",
+"date": "2026-12-25",
 "time": "10:00",
 "place": "Wandelhalle Bad Wildungen",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798106400",
+"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798192800",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-16",
+"end": "2027-01-17",
 "i": "landmark"
 },
 {
 "t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
-"date": "2026-12-24",
+"date": "2026-12-25",
 "time": "10:00",
 "place": "Wandelhalle Bad Wildungen",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798106400",
+"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798192800",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-16",
+"end": "2027-01-17",
 "i": "landmark"
 },
 {
 "t": "Kunstausstellung: „Augen auf",
-"date": "2026-12-24",
+"date": "2026-12-25",
 "time": "10:00",
 "place": "Göbel´s Hotel Quellenhof",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798106400",
+"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798192800",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-16",
+"end": "2027-01-17",
 "i": "landmark"
-},
-{
-"t": "Altstadtführung",
-"date": "2026-12-24",
-"time": "10:30",
-"place": "Vorplatz Touristinformation, Brunnenallee 1",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/altstadtfuehrung/1798108200",
-"src": "Stadt Bad Wildungen",
-"end": "",
-"i": "footprints"
-},
-{
-"t": "Kurrendeblasen des Posaunenchors Meineringhausen",
-"date": "2026-12-24",
-"time": "12:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kurrendeblasen-des-Posaunenchors-Meineringhausen.php?object=tx,3889.4.1&ModID=11&FID=3889.174870.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "",
-"i": "mic"
-},
-{
-"t": "Christvesper in Meineringhausen",
-"date": "2026-12-24",
-"time": "15:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Christvesper-in-Meineringhausen.php?object=tx,3889.4.1&ModID=11&FID=3889.174383.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "",
-"i": "cal"
-},
-{
-"t": "Kunstmarkt 2026",
-"date": "2026-12-24",
-"time": "16:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175306.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2026-12-30",
-"i": "star"
-},
-{
-"t": "Christkindwiegen",
-"date": "2026-12-24",
-"time": "20:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Christkindwiegen.php?object=tx,3889.4.1&ModID=11&FID=3889.169323.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2026-12-25",
-"i": "tree"
-},
-{
-"t": "Weihnachtsliederblasen in Rhena",
-"date": "2026-12-24",
-"time": "22:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtsliederblasen-in-Rhena.php?object=tx,3889.4.1&ModID=11&FID=3889.174874.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "",
-"i": "tree"
 },
 {
 "t": "Weihnachtslieder nach Wunsch in Meineringhausen",
@@ -155,7 +97,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174053.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-02-21",
+"end": "2027-02-23",
 "i": "landmark"
 },
 {
@@ -205,6 +147,18 @@
 "src": "Stadt Bad Wildungen",
 "end": "2027-01-15",
 "i": "footprints"
+},
+{
+"t": "Kunstmarkt 2026",
+"date": "2026-12-27",
+"time": "15:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175307.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2026-12-30",
+"i": "star"
 },
 {
 "t": "Kostümführung: Eine Reise in die Vergangenheit",
@@ -383,7 +337,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/stadtfuehrung-mit-kleinen-nordhessischen-koestlichkeiten/1798885800",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2027-01-02",
 "i": "footprints"
 },
 {
@@ -419,7 +373,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Marina-Krasnitskaya.php?object=tx,3889.4.1&ModID=11&FID=3889.175206.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-02-21",
+"end": "2027-02-23",
 "i": "landmark"
 },
 {
@@ -757,6 +711,30 @@
 "src": "Stadt Korbach",
 "end": "2027-02-21",
 "i": "landmark"
+},
+{
+"t": "Nationalparkführung: „Wer hat Angst vorm bösen Wolf?",
+"date": "2027-01-17",
+"time": "11:00",
+"place": "Wanderparkplatz Quernstgrund, Frebershausen-Frebershausen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/nationalparkfuehrung-wer-hat-angst-vorm-boesen-wolf/1800183600",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "footprints"
+},
+{
+"t": "Märchenhaftes Friedrichstein",
+"date": "2027-01-17",
+"time": "14:00",
+"place": "Schloss Friedrichstein, Altwildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/maerchenspaziergang-maerchenhaftes-friedrichstein/1800194400",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "cal"
 },
 {
 "t": "Kneipenquiz der besonderen Art – Ein Wissensabenteuer für Jung und Alt",
@@ -1271,6 +1249,18 @@
 "km": 7,
 "url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1366:skat-und-knobelturnier",
 "src": "Gemeinde Vöhl",
+"end": "",
+"i": "cal"
+},
+{
+"t": "Die Nacht der Musicals",
+"date": "2027-02-23",
+"time": "20:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Die-Nacht-der-Musicals-.php?object=tx,3889.4.1&ModID=11&FID=3889.174579.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
 "end": "",
 "i": "cal"
 }
