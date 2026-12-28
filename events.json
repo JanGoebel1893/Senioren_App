@@ -1,116 +1,56 @@
 {
-"updated": "2026-12-27T11:37+01:00",
+"updated": "2026-12-28T13:01+01:00",
 "missing": [
 "Vöhl"
 ],
 "events": [
 {
-"t": "Führung durch Schloss Friedrichstein",
-"date": "2026-12-27",
-"time": "10:00",
-"place": "Schloss Friedrichstein, Altwildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/fuehrung-durch-schloss-friedrichstein-4/1798365600",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-17",
-"i": "footprints"
-},
-{
 "t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
-"date": "2026-12-27",
+"date": "2026-12-28",
 "time": "10:00",
 "place": "Wandelhalle Bad Wildungen",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798365600",
+"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798452000",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-19",
+"end": "2027-01-21",
 "i": "landmark"
 },
 {
 "t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
-"date": "2026-12-27",
+"date": "2026-12-28",
 "time": "10:00",
 "place": "Wandelhalle Bad Wildungen",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798365600",
+"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798452000",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-19",
+"end": "2027-01-20",
 "i": "landmark"
 },
 {
 "t": "Kunstausstellung: „Augen auf",
-"date": "2026-12-27",
+"date": "2026-12-28",
 "time": "10:00",
 "place": "Göbel´s Hotel Quellenhof",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798365600",
+"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798452000",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-18",
-"i": "landmark"
-},
-{
-"t": "Ausstellung - Minirock und Motorroller",
-"date": "2026-12-27",
-"time": "11:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174054.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2027-02-25",
+"end": "2027-01-20",
 "i": "landmark"
 },
 {
 "t": "Bad Wildunger Eis-Zeit",
-"date": "2026-12-27",
+"date": "2026-12-28",
 "time": "11:00",
 "place": "Parkplatz Brunnenallee 1",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1798369200",
+"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1798455600",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-10",
+"end": "2027-01-09",
 "i": "cal"
-},
-{
-"t": "Bunkerführung",
-"date": "2026-12-27",
-"time": "14:30",
-"place": "Vorplatz Touristinformation, Brunnenallee 1",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/bunkerfuehrung/1798381800",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-15",
-"i": "footprints"
-},
-{
-"t": "Kunstmarkt 2026",
-"date": "2026-12-27",
-"time": "15:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175307.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2026-12-30",
-"i": "star"
-},
-{
-"t": "Kostümführung: Eine Reise in die Vergangenheit",
-"date": "2026-12-27",
-"time": "15:00",
-"place": "Schloss Friedrichstein, Altwildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/kostuemfuehrung-eine-reise-in-die-vergangenheit-2/1798383600",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-10",
-"i": "footprints"
 },
 {
 "t": "Reparatur-Café Korbach",
@@ -123,6 +63,30 @@
 "src": "Stadt Korbach",
 "end": "2027-02-22",
 "i": "coffee"
+},
+{
+"t": "Ausstellung - Minirock und Motorroller",
+"date": "2026-12-29",
+"time": "14:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174055.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2027-02-26",
+"i": "landmark"
+},
+{
+"t": "Kunstmarkt 2026",
+"date": "2026-12-29",
+"time": "16:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175308.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2026-12-30",
+"i": "star"
 },
 {
 "t": "Christina Rommel: Schokolade – Das Konzert",
@@ -147,6 +111,18 @@
 "src": "Stadt Bad Wildungen",
 "end": "2027-01-02",
 "i": "cal"
+},
+{
+"t": "Bunkerführung",
+"date": "2026-12-31",
+"time": "10:30",
+"place": "Vorplatz Touristinformation, Brunnenallee 1",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/bunkerfuehrung/1798713000",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-15",
+"i": "footprints"
 },
 {
 "t": "Stadtführung mit der Altstadthexe oder dem Kräuterweiblein",
@@ -233,6 +209,18 @@
 "i": "cal"
 },
 {
+"t": "Führung durch Schloss Friedrichstein",
+"date": "2027-01-01",
+"time": "12:00",
+"place": "Schloss Friedrichstein, Altwildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/fuehrung-durch-schloss-friedrichstein-4/1798804800",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-17",
+"i": "footprints"
+},
+{
 "t": "Musikalischer Jahresbeginn",
 "date": "2027-01-01",
 "time": "14:30",
@@ -313,7 +301,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Marina-Krasnitskaya.php?object=tx,3889.4.1&ModID=11&FID=3889.175206.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-02-25",
+"end": "2027-02-26",
 "i": "landmark"
 },
 {
@@ -461,18 +449,6 @@
 "i": "cal"
 },
 {
-"t": "Führung durch die Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
-"date": "2027-01-10",
-"time": "14:00",
-"place": "Wandelhalle Bad Wildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/fuehrung-durch-die-ausstellung-2006-2026-stolper-steine-der-erinnerung-an-juedisches-leben-in-bad-wildungen/1799589600",
-"src": "Stadt Bad Wildungen",
-"end": "",
-"i": "landmark"
-},
-{
 "t": "Kleiner Mittwochsmarkt",
 "date": "2027-01-13",
 "time": "10:00",
@@ -565,7 +541,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/stadtfuehrung-mit-kleinen-nordhessischen-koestlichkeiten-in-reinhardshausen-2/1800095400",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2027-01-16",
 "i": "footprints"
 },
 {
@@ -589,7 +565,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/kellerwaldkids-neujahrsspaziergang-im-feuerschein/1800118800",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2027-01-16",
 "i": "footprints"
 },
 {
@@ -625,7 +601,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/thalentbude-die-bad-wildunger-kleinkunstbuehne/1800127800",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2027-01-16",
 "i": "cal"
 },
 {
@@ -711,6 +687,30 @@
 "src": "Stadt Korbach",
 "end": "2027-02-16",
 "i": "cal"
+},
+{
+"t": "Kino im Bürgerhaus Reinhardshausen",
+"date": "2027-01-19",
+"time": "19:30",
+"place": "Bürgerhaus Reinhardshausen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/kino-im-buergerhaus-reinhardshausen/1800387000",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "tv"
+},
+{
+"t": "Spielenachmittag im Mehrgenerationenhaus",
+"date": "2027-01-20",
+"time": "15:00",
+"place": "Mehrgenerationenhaus Bad Wildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/spielenachmittag-im-mehrgenerationenhaus/1800457200",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "coffee"
 },
 {
 "t": "Nessi Tausendschön",
