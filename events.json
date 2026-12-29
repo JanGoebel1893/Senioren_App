@@ -1,68 +1,56 @@
 {
-"updated": "2026-12-28T13:01+01:00",
+"updated": "2026-12-29T12:26+01:00",
 "missing": [
 "Vöhl"
 ],
 "events": [
 {
 "t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
-"date": "2026-12-28",
+"date": "2026-12-29",
 "time": "10:00",
 "place": "Wandelhalle Bad Wildungen",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798452000",
+"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798538400",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-21",
+"end": "2027-01-22",
 "i": "landmark"
 },
 {
 "t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
-"date": "2026-12-28",
+"date": "2026-12-29",
 "time": "10:00",
 "place": "Wandelhalle Bad Wildungen",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798452000",
+"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798538400",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-20",
+"end": "2027-01-22",
 "i": "landmark"
 },
 {
 "t": "Kunstausstellung: „Augen auf",
-"date": "2026-12-28",
+"date": "2026-12-29",
 "time": "10:00",
 "place": "Göbel´s Hotel Quellenhof",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798452000",
+"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798538400",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-20",
+"end": "2027-01-22",
 "i": "landmark"
 },
 {
 "t": "Bad Wildunger Eis-Zeit",
-"date": "2026-12-28",
+"date": "2026-12-29",
 "time": "11:00",
 "place": "Parkplatz Brunnenallee 1",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1798455600",
+"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1798542000",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-09",
+"end": "2027-01-10",
 "i": "cal"
-},
-{
-"t": "Reparatur-Café Korbach",
-"date": "2026-12-28",
-"time": "16:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Reparatur-Caf%C3%A9-Korbach.php?object=tx,3889.4.1&ModID=11&FID=3889.172718.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2027-02-22",
-"i": "coffee"
 },
 {
 "t": "Ausstellung - Minirock und Motorroller",
@@ -73,7 +61,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174055.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-02-26",
+"end": "2027-02-27",
 "i": "landmark"
 },
 {
@@ -217,7 +205,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/fuehrung-durch-schloss-friedrichstein-4/1798804800",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-17",
+"end": "2027-01-22",
 "i": "footprints"
 },
 {
@@ -329,18 +317,6 @@
 "i": "cal"
 },
 {
-"t": "Weihnachtsbaumsammlung in Nieder-Schleidern",
-"date": "2027-01-09",
-"time": "10:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtsbaumsammlung-in-Nieder-Schleidern.php?object=tx,3889.4.1&ModID=11&FID=3889.174854.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "",
-"i": "tree"
-},
-{
 "t": "Einsammeln der Weihnachtsbäume in Lelbach",
 "date": "2027-01-09",
 "time": "10:00",
@@ -348,6 +324,18 @@
 "town": "Korbach",
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Einsammeln-der-Weihnachtsb%C3%A4ume-in-Lelbach.php?object=tx,3889.4.1&ModID=11&FID=3889.175480.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "",
+"i": "tree"
+},
+{
+"t": "Weihnachtsbaumsammlung in Nieder-Schleidern",
+"date": "2027-01-09",
+"time": "10:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtsbaumsammlung-in-Nieder-Schleidern.php?object=tx,3889.4.1&ModID=11&FID=3889.174854.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
 "end": "",
 "i": "tree"
@@ -449,6 +437,30 @@
 "i": "cal"
 },
 {
+"t": "Führung durch die Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
+"date": "2027-01-10",
+"time": "14:00",
+"place": "Wandelhalle Bad Wildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/fuehrung-durch-die-ausstellung-2006-2026-stolper-steine-der-erinnerung-an-juedisches-leben-in-bad-wildungen/1799589600",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "landmark"
+},
+{
+"t": "Kostümführung: Eine Reise in die Vergangenheit",
+"date": "2027-01-10",
+"time": "15:00",
+"place": "Schloss Friedrichstein, Altwildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/kostuemfuehrung-eine-reise-in-die-vergangenheit-2/1799593200",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "footprints"
+},
+{
 "t": "Kleiner Mittwochsmarkt",
 "date": "2027-01-13",
 "time": "10:00",
@@ -541,7 +553,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/stadtfuehrung-mit-kleinen-nordhessischen-koestlichkeiten-in-reinhardshausen-2/1800095400",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-16",
+"end": "",
 "i": "footprints"
 },
 {
@@ -565,7 +577,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/kellerwaldkids-neujahrsspaziergang-im-feuerschein/1800118800",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-16",
+"end": "",
 "i": "footprints"
 },
 {
@@ -601,7 +613,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/thalentbude-die-bad-wildunger-kleinkunstbuehne/1800127800",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-16",
+"end": "",
 "i": "cal"
 },
 {
@@ -737,6 +749,18 @@
 "i": "coffee"
 },
 {
+"t": "Musik in der Kirche",
+"date": "2027-01-21",
+"time": "16:00",
+"place": "Stadtkirche Bad Wildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/musik-in-der-kirche/1800547200",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "mic"
+},
+{
 "t": "JHV SV 1929 Ittertal e. V.",
 "date": "2027-01-22",
 "time": "19:29",
@@ -817,6 +841,30 @@
 "km": 7,
 "url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1346:verabschiedung-pfarrer-reichwein",
 "src": "Gemeinde Vöhl",
+"end": "",
+"i": "cal"
+},
+{
+"t": "Reparatur-Café Korbach",
+"date": "2027-01-25",
+"time": "16:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Reparatur-Caf%C3%A9-Korbach.php?object=tx,3889.4.1&ModID=11&FID=3889.172719.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2027-02-22",
+"i": "coffee"
+},
+{
+"t": "Gemeinsam erinnern – Gedenken an die Opfer des Nationalsozialismus",
+"date": "2027-01-27",
+"time": "10:30",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Gemeinsam-erinnern-x2013-Gedenken-an-die-Opfer-des-Nationalsozialismus-.php?object=tx,3889.4.1&ModID=11&FID=3889.175988.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
 "end": "",
 "i": "cal"
 },
