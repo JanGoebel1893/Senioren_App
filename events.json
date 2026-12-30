@@ -1,92 +1,80 @@
 {
-"updated": "2026-12-29T12:26+01:00",
+"updated": "2026-12-30T12:02+01:00",
 "missing": [
 "Vöhl"
 ],
 "events": [
 {
 "t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
-"date": "2026-12-29",
+"date": "2026-12-30",
 "time": "10:00",
 "place": "Wandelhalle Bad Wildungen",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798538400",
+"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798624800",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-22",
+"end": "2027-01-23",
 "i": "landmark"
 },
 {
 "t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
-"date": "2026-12-29",
+"date": "2026-12-30",
 "time": "10:00",
 "place": "Wandelhalle Bad Wildungen",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798538400",
+"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798624800",
 "src": "Stadt Bad Wildungen",
 "end": "2027-01-22",
 "i": "landmark"
 },
 {
 "t": "Kunstausstellung: „Augen auf",
-"date": "2026-12-29",
+"date": "2026-12-30",
 "time": "10:00",
 "place": "Göbel´s Hotel Quellenhof",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798538400",
+"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798624800",
 "src": "Stadt Bad Wildungen",
 "end": "2027-01-22",
 "i": "landmark"
 },
 {
 "t": "Bad Wildunger Eis-Zeit",
-"date": "2026-12-29",
+"date": "2026-12-30",
 "time": "11:00",
 "place": "Parkplatz Brunnenallee 1",
 "town": "Bad Wildungen",
 "km": 32,
-"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1798542000",
+"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1798628400",
 "src": "Stadt Bad Wildungen",
 "end": "2027-01-10",
 "i": "cal"
 },
 {
 "t": "Ausstellung - Minirock und Motorroller",
-"date": "2026-12-29",
+"date": "2026-12-30",
 "time": "14:00",
 "place": "",
 "town": "Korbach",
 "km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174055.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174056.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-02-27",
+"end": "2027-02-28",
 "i": "landmark"
 },
 {
 "t": "Kunstmarkt 2026",
-"date": "2026-12-29",
+"date": "2026-12-30",
 "time": "16:00",
 "place": "",
 "town": "Korbach",
 "km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175308.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Kunstmarkt-2026.php?object=tx,3889.4.1&ModID=11&FID=3889.175309.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2026-12-30",
-"i": "star"
-},
-{
-"t": "Christina Rommel: Schokolade – Das Konzert",
-"date": "2026-12-29",
-"time": "19:30",
-"place": "Wandelhalle Bad Wildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/christina-rommel-schokolade-das-konzert/1798572600",
-"src": "Stadt Bad Wildungen",
 "end": "",
-"i": "mic"
+"i": "star"
 },
 {
 "t": "Trekkingtour mit Maultieren",
@@ -197,18 +185,6 @@
 "i": "cal"
 },
 {
-"t": "Führung durch Schloss Friedrichstein",
-"date": "2027-01-01",
-"time": "12:00",
-"place": "Schloss Friedrichstein, Altwildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/fuehrung-durch-schloss-friedrichstein-4/1798804800",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-22",
-"i": "footprints"
-},
-{
 "t": "Musikalischer Jahresbeginn",
 "date": "2027-01-01",
 "time": "14:30",
@@ -229,7 +205,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/nachtwaechterfuehrung/1798831800",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-15",
+"end": "2027-01-22",
 "i": "footprints"
 },
 {
@@ -241,8 +217,20 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/bad-wildunger-landmarkt/1798880400",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-16",
+"end": "2027-01-23",
 "i": "star"
+},
+{
+"t": "Führung durch Schloss Friedrichstein",
+"date": "2027-01-02",
+"time": "10:00",
+"place": "Schloss Friedrichstein, Altwildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/fuehrung-durch-schloss-friedrichstein-2/1798884000",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-23",
+"i": "footprints"
 },
 {
 "t": "Stadtführung mit kleinen nordhessischen Köstlichkeiten in Bad Wildungen",
@@ -253,7 +241,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/stadtfuehrung-mit-kleinen-nordhessischen-koestlichkeiten/1798885800",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2027-01-02",
 "i": "footprints"
 },
 {
@@ -317,18 +305,6 @@
 "i": "cal"
 },
 {
-"t": "Einsammeln der Weihnachtsbäume in Lelbach",
-"date": "2027-01-09",
-"time": "10:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Einsammeln-der-Weihnachtsb%C3%A4ume-in-Lelbach.php?object=tx,3889.4.1&ModID=11&FID=3889.175480.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "",
-"i": "tree"
-},
-{
 "t": "Weihnachtsbaumsammlung in Nieder-Schleidern",
 "date": "2027-01-09",
 "time": "10:00",
@@ -336,6 +312,18 @@
 "town": "Korbach",
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Weihnachtsbaumsammlung-in-Nieder-Schleidern.php?object=tx,3889.4.1&ModID=11&FID=3889.174854.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "",
+"i": "tree"
+},
+{
+"t": "Einsammeln der Weihnachtsbäume in Lelbach",
+"date": "2027-01-09",
+"time": "10:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Einsammeln-der-Weihnachtsb%C3%A4ume-in-Lelbach.php?object=tx,3889.4.1&ModID=11&FID=3889.175480.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
 "end": "",
 "i": "tree"
@@ -641,18 +629,6 @@
 "i": "landmark"
 },
 {
-"t": "Nationalparkführung: „Wer hat Angst vorm bösen Wolf?",
-"date": "2027-01-17",
-"time": "11:00",
-"place": "Wanderparkplatz Quernstgrund, Frebershausen-Frebershausen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/nationalparkfuehrung-wer-hat-angst-vorm-boesen-wolf/1800183600",
-"src": "Stadt Bad Wildungen",
-"end": "",
-"i": "footprints"
-},
-{
 "t": "Märchenhaftes Friedrichstein",
 "date": "2027-01-17",
 "time": "14:00",
@@ -771,6 +747,18 @@
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
+},
+{
+"t": "Abendkonzert: Über den Dächern von Paris",
+"date": "2027-01-22",
+"time": "19:30",
+"place": "Lukaskirche Reinhardshausen, Reinhardshausen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/abendkonzert-ueber-den-daechern-von-paris/1800646200",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "mic"
 },
 {
 "t": "JHV Gemischter Chor Marienhagen",
@@ -1275,6 +1263,18 @@
 "src": "Stadt Korbach",
 "end": "",
 "i": "cal"
+},
+{
+"t": "... Was ist Wahrheit...? Werkeinführung zu Bachs Johannespassion",
+"date": "2027-02-28",
+"time": "17:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/-Was-ist-Wahrheit-Werkeinf%C3%BChrung-zu-Bachs-Johannespassion-.php?object=tx,3889.4.1&ModID=11&FID=3889.174973.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "",
+"i": "footprints"
 }
 ]
 }
