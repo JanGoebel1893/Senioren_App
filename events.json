@@ -1,153 +1,9 @@
 {
-"updated": "2026-12-31T12:22+01:00",
+"updated": "2027-01-01T12:33+01:00",
 "missing": [
 "Vöhl"
 ],
 "events": [
-{
-"t": "Trekkingtour mit Maultieren",
-"date": "2026-12-31",
-"time": "10:00",
-"place": "Maultierhof Wega, Am Silbergraben 1",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/trekkingtour-mit-maultieren/1798711200",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-02",
-"i": "cal"
-},
-{
-"t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
-"date": "2026-12-31",
-"time": "10:00",
-"place": "Wandelhalle Bad Wildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798711200",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-23",
-"i": "landmark"
-},
-{
-"t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
-"date": "2026-12-31",
-"time": "10:00",
-"place": "Wandelhalle Bad Wildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798711200",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-23",
-"i": "landmark"
-},
-{
-"t": "Kunstausstellung: „Augen auf",
-"date": "2026-12-31",
-"time": "10:00",
-"place": "Göbel´s Hotel Quellenhof",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798711200",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-23",
-"i": "landmark"
-},
-{
-"t": "Bunkerführung",
-"date": "2026-12-31",
-"time": "10:30",
-"place": "Vorplatz Touristinformation, Brunnenallee 1",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/bunkerfuehrung/1798713000",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-23",
-"i": "footprints"
-},
-{
-"t": "Bad Wildunger Eis-Zeit",
-"date": "2026-12-31",
-"time": "11:00",
-"place": "Parkplatz Brunnenallee 1",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1798714800",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-10",
-"i": "cal"
-},
-{
-"t": "Stadtführung mit der Altstadthexe oder dem Kräuterweiblein",
-"date": "2026-12-31",
-"time": "14:30",
-"place": "Marktplatzbrunnen vor dem Rathaus",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/stadtfuehrung-mit-der-altstadthexe-oder-dem-kraeuterweiblein-2/1798727400",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-16",
-"i": "footprints"
-},
-{
-"t": "Silvesterkonzert der Berliner Philharmonika",
-"date": "2026-12-31",
-"time": "17:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Silvesterkonzert-der-Berliner-Philharmonika.php?object=tx,3889.4.1&ModID=11&FID=3889.174209.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "",
-"i": "tree"
-},
-{
-"t": "Jahresabschlussgottesdienst mit Abendmahl",
-"date": "2026-12-31",
-"time": "18:30",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Jahresabschlussgottesdienst-mit-Abendmahl.php?object=tx,3889.4.1&ModID=11&FID=3889.174322.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "",
-"i": "church"
-},
-{
-"t": "Silvester-Hüttenzauber im Chez Martin",
-"date": "2026-12-31",
-"time": "19:00",
-"place": "Chez Martin",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/silvester-huettenzauber-im-chez-martin/1798743600",
-"src": "Stadt Bad Wildungen",
-"end": "",
-"i": "tree"
-},
-{
-"t": "Silvesterfeier",
-"date": "2026-12-31",
-"time": "",
-"place": "DGH Dorfitter",
-"town": "Dorfitter",
-"km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1184:silvesterfeier",
-"src": "Gemeinde Vöhl",
-"end": "",
-"i": "tree"
-},
-{
-"t": "Silvesterparty Ederbringhausen",
-"date": "2026-12-31",
-"time": "",
-"place": "Orketalhalle Ederbringhausen",
-"town": "Ederbringhausen",
-"km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1319:silvesterparty-ederbringhausen",
-"src": "Gemeinde Vöhl",
-"end": "",
-"i": "tree"
-},
 {
 "t": "Neujahrswünschen",
 "date": "2027-01-01",
@@ -161,6 +17,42 @@
 "i": "cal"
 },
 {
+"t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
+"date": "2027-01-01",
+"time": "10:00",
+"place": "Wandelhalle Bad Wildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798797600",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-24",
+"i": "landmark"
+},
+{
+"t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
+"date": "2027-01-01",
+"time": "10:00",
+"place": "Wandelhalle Bad Wildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798797600",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-24",
+"i": "landmark"
+},
+{
+"t": "Kunstausstellung: „Augen auf",
+"date": "2027-01-01",
+"time": "10:00",
+"place": "Göbel´s Hotel Quellenhof",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798797600",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-23",
+"i": "landmark"
+},
+{
 "t": "Ausstellung - Minirock und Motorroller",
 "date": "2027-01-01",
 "time": "11:00",
@@ -169,7 +61,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174057.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-02-28",
+"end": "2027-03-02",
 "i": "landmark"
 },
 {
@@ -221,6 +113,18 @@
 "i": "footprints"
 },
 {
+"t": "Trekkingtour mit Maultieren",
+"date": "2027-01-02",
+"time": "10:00",
+"place": "Maultierhof Wega, Am Silbergraben 1",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/trekkingtour-mit-maultieren-2/1798884000",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "cal"
+},
+{
 "t": "Stadtführung mit kleinen nordhessischen Köstlichkeiten in Bad Wildungen",
 "date": "2027-01-02",
 "time": "10:30",
@@ -230,6 +134,42 @@
 "url": "https://www.bad-wildungen.de/events/stadtfuehrung-mit-kleinen-nordhessischen-koestlichkeiten/1798885800",
 "src": "Stadt Bad Wildungen",
 "end": "",
+"i": "footprints"
+},
+{
+"t": "Bad Wildunger Eis-Zeit",
+"date": "2027-01-02",
+"time": "11:00",
+"place": "Parkplatz Brunnenallee 1",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/bad-wildunger-eis-zeit-2/1798887600",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-10",
+"i": "cal"
+},
+{
+"t": "Stadtführung mit der Altstadthexe oder dem Kräuterweiblein",
+"date": "2027-01-02",
+"time": "14:30",
+"place": "Marktplatzbrunnen vor dem Rathaus",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/stadtfuehrung-mit-der-altstadthexe-oder-dem-kraeuterweiblein-2/1798900200",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-16",
+"i": "footprints"
+},
+{
+"t": "Bunkerführung",
+"date": "2027-01-03",
+"time": "14:30",
+"place": "Vorplatz Touristinformation, Brunnenallee 1",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/bunkerfuehrung/1798986600",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-23",
 "i": "footprints"
 },
 {
@@ -469,7 +409,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Offener-Spieletreff-f%C3%BCr-Alt-und-Jung.php?object=tx,3889.4.1&ModID=11&FID=3889.174646.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-02-17",
+"end": "2027-02-24",
 "i": "cal"
 },
 {
@@ -483,18 +423,6 @@
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
-},
-{
-"t": "Abendkonzert: Around The World",
-"date": "2027-01-15",
-"time": "19:30",
-"place": "Lukaskirche Reinhardshausen, Reinhardshausen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/abendkonzert-around-the-world/1800041400",
-"src": "Stadt Bad Wildungen",
-"end": "",
-"i": "mic"
 },
 {
 "t": "JHV CHORifeen",
@@ -685,7 +613,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/kino-im-buergerhaus-reinhardshausen/1800387000",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2027-01-19",
 "i": "tv"
 },
 {
@@ -697,7 +625,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/spielenachmittag-im-mehrgenerationenhaus/1800457200",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2027-01-20",
 "i": "coffee"
 },
 {
@@ -785,6 +713,18 @@
 "i": "footprints"
 },
 {
+"t": "Handball: Vipers Game Day",
+"date": "2027-01-23",
+"time": "19:00",
+"place": "Ense-Halle",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/handball-vipers-game-day/1800730800",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "users"
+},
+{
 "t": "JHV Gemischter Chor Marienhagen",
 "date": "2027-01-23",
 "time": "19:30",
@@ -843,6 +783,18 @@
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "coffee"
+},
+{
+"t": "RegionalMarkt",
+"date": "2027-01-24",
+"time": "10:00",
+"place": "Wandelhalle Bad Wildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/regionalmarkt/1800784800",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "star"
 },
 {
 "t": "Verabschiedung Pfarrer Reichwein",
