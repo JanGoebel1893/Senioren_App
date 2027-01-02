@@ -1,93 +1,7 @@
 {
-"updated": "2027-01-01T12:33+01:00",
-"missing": [
-"Vöhl"
-],
+"updated": "2027-01-02T11:38+01:00",
+"missing": [],
 "events": [
-{
-"t": "Neujahrswünschen",
-"date": "2027-01-01",
-"time": "09:30",
-"place": "Vereinsheim 'Speckhäuschen'",
-"town": "Ederbringhausen",
-"km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1324:neujahrswuenschen",
-"src": "Gemeinde Vöhl",
-"end": "",
-"i": "cal"
-},
-{
-"t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
-"date": "2027-01-01",
-"time": "10:00",
-"place": "Wandelhalle Bad Wildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798797600",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-24",
-"i": "landmark"
-},
-{
-"t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
-"date": "2027-01-01",
-"time": "10:00",
-"place": "Wandelhalle Bad Wildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798797600",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-24",
-"i": "landmark"
-},
-{
-"t": "Kunstausstellung: „Augen auf",
-"date": "2027-01-01",
-"time": "10:00",
-"place": "Göbel´s Hotel Quellenhof",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798797600",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-23",
-"i": "landmark"
-},
-{
-"t": "Ausstellung - Minirock und Motorroller",
-"date": "2027-01-01",
-"time": "11:00",
-"place": "",
-"town": "Korbach",
-"km": 16,
-"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174057.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
-"src": "Stadt Korbach",
-"end": "2027-03-02",
-"i": "landmark"
-},
-{
-"t": "Musikalischer Jahresbeginn",
-"date": "2027-01-01",
-"time": "14:30",
-"place": "Wandelhalle Bad Wildungen",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/musikalischer-jahresbeginn/1798813800",
-"src": "Stadt Bad Wildungen",
-"end": "",
-"i": "mic"
-},
-{
-"t": "Nachtwächterführung",
-"date": "2027-01-01",
-"time": "19:30",
-"place": "Marktplatzbrunnen vor dem Rathaus",
-"town": "Bad Wildungen",
-"km": 32,
-"url": "https://www.bad-wildungen.de/events/nachtwaechterfuehrung/1798831800",
-"src": "Stadt Bad Wildungen",
-"end": "2027-01-22",
-"i": "footprints"
-},
 {
 "t": "Kleiner Bad Wildunger Wochenmarkt",
 "date": "2027-01-02",
@@ -109,7 +23,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/fuehrung-durch-schloss-friedrichstein-2/1798884000",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-23",
+"end": "2027-01-24",
 "i": "footprints"
 },
 {
@@ -125,6 +39,42 @@
 "i": "cal"
 },
 {
+"t": "Ausstellung: „Erinnerung an die Verlorenen, eine Mahnung und Lehre",
+"date": "2027-01-02",
+"time": "10:00",
+"place": "Wandelhalle Bad Wildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/ausstellung-erinnerung-an-die-verlorenen-eine-mahnung-und-lehre/1798884000",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-25",
+"i": "landmark"
+},
+{
+"t": "Ausstellung: „2006-2026: (Stolper-) Steine der Erinnerung an jüdisches Leben in Bad Wildungen",
+"date": "2027-01-02",
+"time": "10:00",
+"place": "Wandelhalle Bad Wildungen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/ausstellung-2006-2026-stolpersteine-der-erinnerung-an-juedisches-leben/1798884000",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-25",
+"i": "landmark"
+},
+{
+"t": "Kunstausstellung: „Augen auf",
+"date": "2027-01-02",
+"time": "10:00",
+"place": "Göbel´s Hotel Quellenhof",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/kunstausstellung-augen-auf/1798884000",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-25",
+"i": "landmark"
+},
+{
 "t": "Stadtführung mit kleinen nordhessischen Köstlichkeiten in Bad Wildungen",
 "date": "2027-01-02",
 "time": "10:30",
@@ -135,6 +85,18 @@
 "src": "Stadt Bad Wildungen",
 "end": "",
 "i": "footprints"
+},
+{
+"t": "Ausstellung - Minirock und Motorroller",
+"date": "2027-01-02",
+"time": "11:00",
+"place": "",
+"town": "Korbach",
+"km": 16,
+"url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Ausstellung-Minirock-und-Motorroller.php?object=tx,3889.4.1&ModID=11&FID=3889.174058.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
+"src": "Stadt Korbach",
+"end": "2027-03-03",
+"i": "landmark"
 },
 {
 "t": "Bad Wildunger Eis-Zeit",
@@ -181,7 +143,7 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Spieletreff-auf-dem-Pauli-.php?object=tx,3889.4.1&ModID=11&FID=3889.174927.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
-"end": "2027-02-24",
+"end": "2027-03-03",
 "i": "cal"
 },
 {
@@ -221,13 +183,25 @@
 "i": "landmark"
 },
 {
+"t": "Nachtwächterführung",
+"date": "2027-01-08",
+"time": "19:30",
+"place": "Marktplatzbrunnen vor dem Rathaus",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/nachtwaechterfuehrung/1799436600",
+"src": "Stadt Bad Wildungen",
+"end": "2027-01-22",
+"i": "footprints"
+},
+{
 "t": "Weihnachstbäume einsammeln",
 "date": "2027-01-09",
 "time": "10:00",
 "place": "",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1326:weihnachstbaeume-einsammeln",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1326:weihnachstbaeume-einsammeln",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -265,7 +239,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/auf-den-spuren-der-brueder-grimm-mit-graf-korff/1799490600",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2027-01-24",
 "i": "cal"
 },
 {
@@ -287,7 +261,7 @@
 "place": "Feuerwehrhaus Herzhausen",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1329:winterfeuer",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1329:winterfeuer",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -299,7 +273,7 @@
 "place": "Bergklause",
 "town": "Ederbringhausen",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1327:jhv-angelverein-ederbringhausen",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1327:jhv-angelverein-ederbringhausen",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -311,7 +285,7 @@
 "place": "",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1328:neujahrsempfang",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1328:neujahrsempfang",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -323,7 +297,7 @@
 "place": "Sportplatz Basdorf",
 "town": "Basdorf",
 "km": 0,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1325:jhv-fsv-basdorf-e-v",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1325:jhv-fsv-basdorf-e-v",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -335,7 +309,7 @@
 "place": "Treffpunkt Marienhagen",
 "town": "Marienhagen",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1330:jhv-unser-dorf-marienhagen",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1330:jhv-unser-dorf-marienhagen",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -373,7 +347,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/kostuemfuehrung-eine-reise-in-die-vergangenheit-2/1799593200",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2027-01-24",
 "i": "footprints"
 },
 {
@@ -419,10 +393,22 @@
 "place": "Treffpunkt Marienhagen",
 "town": "Marienhagen",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1333:jhv-feuerwehr-marienhagen",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1333:jhv-feuerwehr-marienhagen",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
+},
+{
+"t": "Abendkonzert: Around The World",
+"date": "2027-01-15",
+"time": "19:30",
+"place": "Lukaskirche Reinhardshausen, Reinhardshausen",
+"town": "Bad Wildungen",
+"km": 32,
+"url": "https://www.bad-wildungen.de/events/abendkonzert-around-the-world/1800041400",
+"src": "Stadt Bad Wildungen",
+"end": "",
+"i": "mic"
 },
 {
 "t": "JHV CHORifeen",
@@ -431,7 +417,7 @@
 "place": "DGH Buchenberg",
 "town": "Buchenberg",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1332:jhv-chorifeen",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1332:jhv-chorifeen",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "mic"
@@ -467,7 +453,7 @@
 "place": "",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1334:rammelsberg-wanderung",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1334:rammelsberg-wanderung",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "footprints"
@@ -491,7 +477,7 @@
 "place": "Feuerwehrgerätehaus Schmittlotheim",
 "town": "Schmittlotheim",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1337:jhv-feuerwehr-schmittlotheim",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1337:jhv-feuerwehr-schmittlotheim",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -527,7 +513,7 @@
 "place": "",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1335:jhv-feuerwehr-kirchlotheim",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1335:jhv-feuerwehr-kirchlotheim",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -589,7 +575,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/tanztee-3/1800196200",
 "src": "Stadt Bad Wildungen",
-"end": "",
+"end": "2027-01-24",
 "i": "users"
 },
 {
@@ -613,7 +599,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/kino-im-buergerhaus-reinhardshausen/1800387000",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-19",
+"end": "",
 "i": "tv"
 },
 {
@@ -625,7 +611,7 @@
 "km": 32,
 "url": "https://www.bad-wildungen.de/events/spielenachmittag-im-mehrgenerationenhaus/1800457200",
 "src": "Stadt Bad Wildungen",
-"end": "2027-01-20",
+"end": "",
 "i": "coffee"
 },
 {
@@ -647,7 +633,7 @@
 "place": "DGH Dorfitter",
 "town": "Dorfitter",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1338:neujahrsfruehstueck-seniorenclub-dorfitter",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1338:neujahrsfruehstueck-seniorenclub-dorfitter",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "coffee"
@@ -671,7 +657,7 @@
 "place": "DGH Dorfitter",
 "town": "Dorfitter",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1339:jhv-sv-1929-ittertal-e-v",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1339:jhv-sv-1929-ittertal-e-v",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -731,7 +717,7 @@
 "place": "Treffpunkt Marienhagen",
 "town": "Marienhagen",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1342:jhv-gemischter-chor-marienhagen",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1342:jhv-gemischter-chor-marienhagen",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "mic"
@@ -743,7 +729,7 @@
 "place": "DGH Obernburg",
 "town": "Obernburg",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1343:jhv-obernburg-aktiv-e-v",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1343:jhv-obernburg-aktiv-e-v",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -755,7 +741,7 @@
 "place": "Gasthaus Kellerwald",
 "town": "Herzhausen",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1341:jhv-sv-1921-herzhausen",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1341:jhv-sv-1921-herzhausen",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -767,7 +753,7 @@
 "place": "DGH Thalitter",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1344:jhv-feuerwehr-thalitter",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1344:jhv-feuerwehr-thalitter",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -779,7 +765,7 @@
 "place": "DGH Dorfitter",
 "town": "Dorfitter",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1345:neujahrsfruehstueck-ittertaler-dorfliebe",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1345:neujahrsfruehstueck-ittertaler-dorfliebe",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "coffee"
@@ -803,7 +789,7 @@
 "place": "DGH Viermünden",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1346:verabschiedung-pfarrer-reichwein",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1346:verabschiedung-pfarrer-reichwein",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -863,7 +849,7 @@
 "place": "Gasthaus Eierdanz",
 "town": "Buchenberg",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1347:jhv-gesangverein-bucheberg",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1347:jhv-gesangverein-bucheberg",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -875,7 +861,7 @@
 "place": "Orketalhalle Ederbringhausen",
 "town": "Ederbringhausen",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1348:jhv-feuerwehr-ederbringhausen",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1348:jhv-feuerwehr-ederbringhausen",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -899,7 +885,7 @@
 "place": "Gaststätte zur Linde (Muh)",
 "town": "Dorfitter",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1349:sparfachfete",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1349:sparfachfete",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -923,7 +909,7 @@
 "place": "",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1350:jhv-grillverein-kirchlotheim",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1350:jhv-grillverein-kirchlotheim",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -935,7 +921,7 @@
 "place": "",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1351:winterwanderung",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1351:winterwanderung",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "footprints"
@@ -971,7 +957,7 @@
 "place": "Feuerwehrgerätehaus Buchenberg",
 "town": "Buchenberg",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1352:jhv-feuerwehr-buchenberg",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1352:jhv-feuerwehr-buchenberg",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -1007,7 +993,7 @@
 "place": "Feuerwehrhaus Herzhausen",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1353:jhv-feuerwehr-herzhausen",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1353:jhv-feuerwehr-herzhausen",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -1019,7 +1005,7 @@
 "place": "DGH Thalitter",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1354:jhv-glueck-auf-thalitter-2022-e-v",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1354:jhv-glueck-auf-thalitter-2022-e-v",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -1031,7 +1017,7 @@
 "place": "",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1355:winterwanderung-der-freizeitsportgruppe-dorfitter",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1355:winterwanderung-der-freizeitsportgruppe-dorfitter",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "footprints"
@@ -1043,7 +1029,7 @@
 "place": "DGH Dorfitter",
 "town": "Dorfitter",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1356:seniorennachmittag",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1356:seniorennachmittag",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "coffee"
@@ -1055,7 +1041,7 @@
 "place": "DGH Dorfitter",
 "town": "Dorfitter",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1357:jhv-waldinteressenten-dorfitter",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1357:jhv-waldinteressenten-dorfitter",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -1067,7 +1053,7 @@
 "place": "",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1359:tag-der-sauberen-landschaft",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1359:tag-der-sauberen-landschaft",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -1103,7 +1089,7 @@
 "place": "Landgasthaus Elsebach",
 "town": "Schmittlotheim",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1360:jhv-schuetzenverein-schmittlotheim",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1360:jhv-schuetzenverein-schmittlotheim",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -1115,7 +1101,7 @@
 "place": "DGH Obernburg",
 "town": "Obernburg",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1358:jhv-gemischter-chor-obernburg",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1358:jhv-gemischter-chor-obernburg",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "mic"
@@ -1139,7 +1125,7 @@
 "place": "Henkelhalle",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1361:15-jahre-chorifeen",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1361:15-jahre-chorifeen",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "mic"
@@ -1175,7 +1161,7 @@
 "place": "DGH Dorfitter",
 "town": "Dorfitter",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1362:jhv-feuerwehr-dorfitter",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1362:jhv-feuerwehr-dorfitter",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -1187,7 +1173,7 @@
 "place": "Gasthaus Kellerwald",
 "town": "Herzhausen",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1363:jhv-maennergesangsverein-herzhausen",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1363:jhv-maennergesangsverein-herzhausen",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -1199,7 +1185,7 @@
 "place": "DGH Obernburg",
 "town": "Obernburg",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1365:jhv-feuerwehr-obernburg",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1365:jhv-feuerwehr-obernburg",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -1211,7 +1197,7 @@
 "place": "Orketalhalle Ederbringhausen",
 "town": "Ederbringhausen",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1367:jhv-adrana-voices-ederbringhausen",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1367:jhv-adrana-voices-ederbringhausen",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -1223,7 +1209,7 @@
 "place": "Sportplatz Dorfitter",
 "town": "Vöhl",
 "km": 7,
-"url": "https://www.voehl.de/index.php?option=com_jem&view=event&id=1366:skat-und-knobelturnier",
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1366:skat-und-knobelturnier",
 "src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
@@ -1237,6 +1223,42 @@
 "km": 16,
 "url": "https://www.korbach.de/Tourismus/Erlebnisse/Veranstaltungen/Die-Nacht-der-Musicals-.php?object=tx,3889.4.1&ModID=11&FID=3889.174579.1&NavID=3889.65&La=1&sfvort=1&sfreg=1&sfort=1",
 "src": "Stadt Korbach",
+"end": "",
+"i": "cal"
+},
+{
+"t": "JHV SV 1921 Buchenberg",
+"date": "2027-02-26",
+"time": "19:00",
+"place": "Sportplatz Buchenberg",
+"town": "Vöhl",
+"km": 7,
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1368:jhv-sv-1921-buchenberg",
+"src": "Gemeinde Vöhl",
+"end": "",
+"i": "cal"
+},
+{
+"t": "Chor Workshop Adrana Voices Ederbringhausen",
+"date": "2027-02-27",
+"time": "10:00",
+"place": "Orketalhalle Ederbringhausen",
+"town": "Ederbringhausen",
+"km": 7,
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1370:chor-workshop-adrana-voices-ederbringhausen",
+"src": "Gemeinde Vöhl",
+"end": "",
+"i": "mic"
+},
+{
+"t": "JHV Männergesangsverein Dorfitter",
+"date": "2027-02-27",
+"time": "20:00",
+"place": "DGH Dorfitter",
+"town": "Dorfitter",
+"km": 7,
+"url": "https://www.voehl.de/index.php/veranstaltungskalender/event/1369:jhv-maennergesangsverein-dorfitter",
+"src": "Gemeinde Vöhl",
 "end": "",
 "i": "cal"
 },
